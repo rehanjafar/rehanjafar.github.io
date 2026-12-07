@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" class="personal">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Rehan Jafar’s portfolio: software, simulations, and generative art at Waterloo.">
+<meta name="theme-color" content="#191c1c">
+<title>Rehan Jafar · Projects &amp; experiments</title>
+<link rel="icon" href="folio-media/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="atlas.css"><link rel="stylesheet" href="personal.css?v=8"><link rel="stylesheet" href="koi-entrance.css">
+<script src="commits/snapshot.js" defer></script><script src="personal.js?v=4" defer></script>
+<link rel="stylesheet" href="quiet-pond.css">
+<script src="quiet-pond.js?v=3" defer></script>
+</head>
+<body id="top">
+<svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" focusable="false">
+<symbol id="i-waterloo" viewBox="0 0 24 24"><path d="M4 4h16v8c0 4-4 7-8 9-4-2-8-5-8-9Z"/><path d="m7 9 2 5 3-4 3 4 2-5"/></symbol>
+<symbol id="i-resume" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h8"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+<symbol id="i-git" viewBox="0 0 24 24"><circle cx="7" cy="5" r="2"/><circle cx="7" cy="19" r="2"/><circle cx="17" cy="7" r="2"/><path d="M7 7v10m0-3c5 0 10-2 10-5"/></symbol>
+<symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M8 11v6m0-10v.5M12 17v-6m0 2.5c0-3.2 5-3.4 5 0V17"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M4 4h4l12 16h-4zM5 20l6-7m2-2 6-7"/></symbol>
+</svg>
+<dialog class="koi-entrance" aria-label="Portfolio introduction"><canvas aria-hidden="true"></canvas><button type="button" autofocus>Skip intro</button></dialog>
+<script src="koi-entrance.js?v=3" async></script>
+<a class="skip" href="#main">Skip to content</a>
+<header class="home-header">
+<a href="./" class="home-mark" aria-label="Rehan Jafar, home"><img src="https://avatars.githubusercontent.com/u/242868412?v=4" width="34" height="34" alt=""></a>
+<nav aria-label="Main navigation"><a href="#work">Projects</a><a href="#lab">Demos</a><a href="#about">Contact</a></nav>
+<a href="mailto:rjafar@uwaterloo.ca" class="header-contact">Email</a>
+</header>
+<canvas id="quiet-pond" aria-hidden="true" hidden></canvas>
+<main id="main">
+<section class="personal-home" aria-labelledby="personal-name">
+<div class="personal-intro">
+<h1 id="personal-name">Rehan Jafar</h1>
+<p>I’m an Honours Computer Science co-op student at the <a class="school-link" href="https://uwaterloo.ca/"><svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-waterloo"></use></svg>University of Waterloo</a>. I like building tools that leave me in control of my work.</p>
+<p>My <a href="work/waterloo-safari-reader/">Safari extension for LEARN</a> pulls course dates and announcements without exporting my browser credentials. I took the same approach with <a href="work/local-engineer/">Local Engineer</a>: it gives me a Git patch to read before I decide whether to apply it.</p>
+<p>In my independent <a href="work/pedot-multiphysics/">electrochemical polymer simulation</a>, I model how a growing deposit changes the electric field around it. The project <a href="https://news.samsung.com/ca/samsung-canada-announces-winners-of-the-2025-2026-solve-for-tomorrow-contest">placed third nationally and won Fan Favourite</a> in Samsung Canada’s Solve for Tomorrow contest. Together, the two awards brought $15,000 in Samsung technology investment to my school.</p>
+<p>Before Waterloo, I worked on solar-power sizing and thermal budgets for an 11-student team. Our design won the <a href="https://settlement.nss.org/Contest/Results/2026/">2026 Space Settlement Contest Grand Prize</a> out of 4,920 entries from 31 countries.</p>
+<nav class="home-links" aria-label="Find me"><a class="icon-link" href="resume.pdf"><svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-resume"></use></svg><span>Résumé</span></a><a class="icon-link" href="mailto:rjafar@uwaterloo.ca"><svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-mail"></use></svg><span>Email</span></a><a class="icon-link" href="https://github.com/rehanjafar"><svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-git"></use></svg><span>GitHub</span></a><a class="icon-link" href="https://www.linkedin.com/in/rehan-jafar"><svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-linkedin"></use></svg><span>LinkedIn</span></a><a class="icon-link" href="https://x.com/rehanjfr"><svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-x"></use></svg><span>X</span></a></nav>
+</div>
+<aside class="home-art" aria-label="GitHub activity and procedural koi">
+<a class="activity-link" href="commits/">
+<span class="activity-label"><span class="icon-link"><svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-git"></use></svg><span>GitHub activity</span></span><span id="activity-period">Commit Reef</span></span>
+<svg id="activity-grid" viewBox="0 0 317 41" role="img" aria-label="Recorded public commit activity" hidden></svg>
+</a>
+<figure class="koi-study">
+<canvas id="koi-study" width="288" height="318" aria-hidden="true" hidden></canvas>
+<img id="koi-fallback" src="images/pond-still.webp" decoding="async" loading="lazy" alt="" width="950" height="480">
+<figcaption><a href="work/after-the-rain/">Koi study</a><button type="button" id="art-motion" hidden>Pause</button><button type="button" id="quiet-pond-motion" hidden>Pause ambient pond</button></figcaption>
+</figure>
+</aside>
+</section>
+<section class="section" id="work" aria-labelledby="work-heading">
+<h2 id="work-heading">Projects</h2>
+<ul class="project-index">
+<li><div><h3><a href="work/waterloo-safari-reader/">Waterloo Safari Reader</a></h3><p>Pulls assignment dates and announcements from a signed-in Safari tab. A local Python broker gets only the requested course fields, never the browser’s session cookies.</p></div><div class="project-source"><span>Browser extension</span><a href="https://github.com/rehanjafar/waterloo-safari-mcp" aria-label="Waterloo Safari Reader source on GitHub">GitHub</a></div></li>
+<li><div><h3><a href="work/wasp-workspaces/">Wasp Workspaces</a></h3><p>Adds shared workspaces to a Wasp starter without losing existing project history. The job queue checks membership before reading task data and again before it publishes a result.</p></div><div class="project-source"><span>Reference app</span><a href="https://github.com/rehanjafar/multi-tenancy-privileged-wasp" aria-label="Wasp Workspaces source on GitHub">GitHub</a></div></li>
+<li><div><h3><a href="work/pedot-multiphysics/">PEDOT Multiphysics</a></h3><p>Simulates polymer branching between electrodes and recalculates the electric field as the deposit grows. Seeded runs track when a conducting bridge forms. The model is not calibrated against lab measurements.</p></div><div class="project-source"><span>Research software</span><a href="https://github.com/rehanjafar/pedot-multiphysics" aria-label="PEDOT Multiphysics source on GitHub">GitHub</a></div></li>
+<li><div><h3><a href="https://github.com/rehanjafar/motion-injection/releases/tag/v0.3.1">Ghost Transit</a></h3><p>A macOS tool for rehearsing trips without leaving your desk. Queue routes, add stop durations, and schedule departures to test a whole itinerary. It builds on the open-source Ghost project.</p></div><div class="project-source"><span>macOS release</span><a href="https://github.com/rehanjafar/motion-injection" aria-label="Ghost Transit source on GitHub">GitHub</a></div></li>
+<li><div><h3><a href="work/local-engineer/">Local Engineer</a></h3><p>Queues inspection and maintenance jobs against committed Git snapshots. An Ollama worker runs in a disposable checkout, and you get a patch to review instead of changes to your working tree.</p></div><div class="project-source"><span>Experimental CLI</span><a href="https://github.com/rehanjafar/local-engineer" aria-label="Local Engineer source on GitHub">GitHub</a></div></li>
+</ul>
+</section>
+<section class="section" id="lab" aria-labelledby="lab-heading">
+<h2 id="lab-heading">Demos</h2>
+<ul class="project-index">
+<li><div><h3><a href="work/iris/">Iris</a></h3><p>A team-built Figma prototype that shows cursors assembling a multi-page template. The demo leaves editable layers behind so you can continue the design in Figma.</p></div><div class="project-source"><span>Team project</span><a href="https://github.com/Festyve/iris" aria-label="Iris source on GitHub">GitHub</a></div></li>
+<li><div><h3><a href="work/access-relay/">Access Relay</a></h3><p>Rehearses what happens when a route is blocked in a fictional venue. A coordinator verifies the replacement before publishing, and a newer incident invalidates an outdated approval.</p></div><div class="project-source"><span>Local demo</span><a href="https://github.com/rehanjafar/access-relay" aria-label="Access Relay source on GitHub">GitHub</a></div></li>
+<li><div><h3><a href="work/window-test/">Window Test</a></h3><p>Compares two versions of a notice on deadlines, required actions, and exceptions. The built-in example replays fixed answers against the text; it does not measure comprehension by real readers.</p></div><div class="project-source"><span>Local demo</span><a href="https://github.com/rehanjafar/window-test" aria-label="Window Test source on GitHub">GitHub</a></div></li>
+</ul>
+</section>
+<section class="section about" id="about" aria-labelledby="about-heading">
+<h2 id="about-heading">Contact</h2>
+<nav class="home-links" aria-label="Contact links"><a class="icon-link" href="resume.pdf"><svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-resume"></use></svg><span>Résumé</span></a><a class="icon-link" href="mailto:rjafar@uwaterloo.ca"><svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-mail"></use></svg><span>Email</span></a><a class="icon-link" href="https://github.com/rehanjafar"><svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-git"></use></svg><span>GitHub</span></a><a class="icon-link" href="https://www.linkedin.com/in/rehan-jafar"><svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-linkedin"></use></svg><span>LinkedIn</span></a><a class="icon-link" href="https://x.com/rehanjfr"><svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-x"></use></svg><span>X</span></a></nav>
+</section>
+</main>
+<footer class="bar end"><span>Rehan Jafar / Waterloo</span><a href="#top">Back to top ↑</a></footer>
+</body></html>
