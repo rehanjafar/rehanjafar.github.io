@@ -1,0 +1,23 @@
+/* Companion styling for the existing project pages, without changing their diagrams. */
+:root{color-scheme:light}
+body{background:#fbfbf8;color:#151f30}
+.head,.foot{background:#fbfbf8;color:#151f30;border-color:#d7dce1}
+.head .wrap,.foot .wrap{max-width:1120px}
+.case{max-width:1000px}
+.case h1,.case h2,.foot h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.052em;color:#151f30}
+.case h1{max-width:17ch}
+.case .lead,.case p,.case dd,.case .flow,.foot a,.foot p,.head a{color:#455061}
+.case .label,.foot .label{color:#58657a}
+.case a,.case .back{color:#164eb0}
+.case a:hover,.head a:hover,.foot a:hover{color:#10377b}
+.case .case-meta,.case .flow li,.case .next,.case nav,.case section,.foot *{border-color:#d7dce1}
+.case .flow li,.case .case-links a{background:#eff3f7;border-color:#d7dce1;color:#164eb0}
+.case-art figcaption{color:#455061;background:#eff3f7}
+.case .case-outline a{font-size:13px}
+:focus-visible{outline-color:#10377b}
+:root{--bg:#fbfbf8;--ink:#151f30;--muted:#455061;--line:#d7dce1;--blue:#164eb0;--blue-dark:#10377b;--blue-wash:#eff3f7}
+.head .wordmark{font:400 17px/1 Georgia,serif;letter-spacing:0}.head .mark{width:10px;height:10px;border:1px solid #10377b;rotate:45deg;border-radius:0;background:none;margin-right:3px}.head .nav a{font-weight:500}
+.case .case-head .label,.case .case-meta .label,.case .case-outline .label,.case .next .label{color:#164eb0}
+.case .case-art img,.case .case-art video{background:#eff3f7;border-radius:0}
+.case .case-art figcaption{padding:8px 12px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
