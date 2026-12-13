@@ -7,7 +7,7 @@ function sea(p,level,coast){
  void main(){
  vec2 q=pos.xz;float t=u*.45;
  float n=noise(q*.26+t*.2),s=noise(q*vec2(2.,1.)+t);
- float d=(q.x+26.+n*1.8+sin(q.y*.7+t)*.48);
+ float d=length(max(abs(q-vec2(-38.,0.))-vec2(12.,21.),vec2(0.)))+n*1.8+sin(q.y*.7+t)*.48;
  float r=noise(vec2(q.x-q.y,(q.x+q.y)*6.)+t);
  vec3 col=mix(vec3(.047,.238,.30),vec3(.2,.53,.48),.4*n+.35*s+.25*r);
  float foam=1.-smoothstep(.08,.44,abs(sin(d*1.85+t*2.+s*.36)));
@@ -60,7 +60,7 @@ function beach(p){
  for(let j=-12;j<=12;j+=2){B(p,cream,27.85,.5,j,.15,1.1,.13);B(p,cream,27.85,.95,j,.1,.12,2.2)}
  for(let j of [-10,-6,6,10]){bench(p,26,j,-Math.PI/2);hit(26,j,.7,2.15)}
  for(let i=0;i<4;i++){L(p,'#504038',[27,.3,i-2],[30,2.8,i-2],.038);L(p,cream,[30,2.8,i-2],[30,-2.6,i-2],.012)}
- rides(p);midway(p);hit(3,-8.1,31,10.1);hit(-20,-8,9,9);hit(1,8.5,32,9.5)
+ shoreDetails(p);rides(p);midway(p);hit(3,-8.1,31,10.1);hit(-20,-8,9,9);hit(1,8.5,32,9.5)
  for(let z of [-3,3]){C(p,teal,-25,2.45,z,.2,.29,4.9);C(p,cream,-25,4.89,z,.33,.33,.15)}
  for(let k of [-1,1])hit(-25,3*k,.45,.45);let gate=G(p,-25,4.26,0);gate.rotation.y=Math.PI/2;B(gate,teal,0,0,0,6.8,1.2,.32,.12)
  txt(gate,'SANTA MONICA',0,.14,.17,6.16,.73,teal,cream);txt(gate,'YACHT HARBOR  •  SPORT FISHING',0,-.37,.17,5,.29,teal,cream)
@@ -86,4 +86,46 @@ function beach(p){
  B(hut,'#314665',0,2.99,.82,2.47,.88,.1);B(hut,cream,0,3.72,-.36,3.35,.18,2.97)
  B(hut,'#84c4cd',0,.78,3.6,1.38,.16,4.2).rotation.x=.393
  txt(hut,'LIFEGUARD   17',0,2.09,.85,2.05,.41,red,cream);hit(-30,15,3.5,3.5)
+}
+function shoreDetails(p){
+ const sand='#f5cc91',milk='#fff1cf',red='#d2583b',navy='#284865',teal='#198c8b',rand=rng(65)
+ const court=G(p,-38,.025,-3)
+ for(let d of [-1,1]){
+  B(court,milk,d*2.75,0,0,.055,.02,9);B(court,milk,0,0,d*4.5,5.5,.02,.055)
+  C(court,red,d*3,1.25,0,.062,.077,2.5);C(court,milk,d*3,2.52,0,.076,.076,.1)
+  hit(-38+d*3,-3,.14,.14)
+ }
+ for(let i=0;i<=34;i++)B(court,navy,-3+i*6/34,1.94,0,.013,.89,.013)
+ for(let k=0;k<7;k++)B(court,k%6?navy:milk,0,1.5+k*.15,0,6,k%6?.012:.069,.016)
+ const ball=S(court,'#ffcd2d',0,.18,2,.17,.17,.17)
+ const stripe=T(court,milk,0,.18,2,.16,.018);stripe.rotation.x=.87
+ npc(p,-39,-6,.35,red);npc(p,-37,0,3.4,teal)
+ const rack=G(p,-33,0,-12.8);rack.rotation.y=1.3
+ B(rack,teal,0,1,0,4.3,2,2.1,.09)
+ B(rack,navy,0,1.45,1.06,3.4,.85,.04)
+ B(rack,milk,0,1.02,1.19,4,.11,.51)
+ for(let i=-5;i<=5;i++)B(rack,i%2?red:milk,i*.41,2.3,.16,.421,.18,2.96,.045).rotation.x=.16
+ txt(rack,'SURF RENTALS',0,2.57,1.05,3.6,.64,navy,milk)
+ for(let j=-3;j<=3;j++){
+ let group=G(rack,j*.55,1,1.84);group.rotation.x=-.24
+ S(group,[navy,red,'#ffc041',teal][(j+3)%4],0,0,0,.255,1.09,.063)
+ B(group,milk,0,0,.051,.036,1.73,.014)
+ }
+ hit(-33,-12.8,3.7,4.5)
+ for(let n=0;n<58;n++){
+ let a=-48+21*rand(),b=(n%2?1:-1)*(19.9+rand()*1.6)
+ S(p,n%3?sand:'#dfae76',a,-.08,b,.36+rand(),.16+rand()*.38,.55)
+ for(let k=-2;k<=2;k++)C(p,k%2?'#bca455':'#94a954',a+k*.074,.23,b,.007,.059,.4+rand()*.57,5).rotation.z=-k*.27
+ }
+ for(let n=0;n<17;n++){
+ let v=-31+Math.sin(n*.2)*1.1+n%2*.28
+ S(p,'#c59058',v,-.024,4.2-n*.4,.061,.008,.143)
+ }
+ for(let a of [-44,-41,-37]){
+ let q=G(p,a,.02,10+rand()*3)
+ C(q,'#d9a361',0,.3,0,.58,.68,.6)
+ for(let k of [-1,1])for(let j of [-1,1])C(q,'#e4af72',k*.47,.41,j*.47,.24,.29,.82)
+ C(q,'#f0cc92',0,.73,0,.245,.3,.7)
+ L(q,navy,[0,1,0],[0,1.7,0],.015);B(q,red,.19,1.59,0,.38,.2,.022)
+ }
 }

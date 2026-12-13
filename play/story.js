@@ -53,7 +53,7 @@ function updateMarkers(){
  let dist=Math.hypot(a[1]-px,a[2]-pz)
  if(dist<d){d=dist;nearby=a}
  let v=v3(a[1],2.38,a[2]).project(cam)
- b.hidden=!!activity||!!modal.open||Math.abs(v.x)>.97||Math.abs(v.y)>.76||(!pan&&dist>Math.max(12,zoom*.43))
+ b.hidden=!!activity||!!modal.open||Math.abs(v.x)>.97||Math.abs(v.y)>.76||(!pan&&dist>Math.max(10,zoom*(innerWidth<720?.25:.48)))
  if(b.hidden)continue
  b.style.left=(v.x+1)*50+'%';b.style.top=(1-v.y)*50+'%'
  const done=saved.has(a[4]);b.classList.toggle('done',done);const icon=done?'✓':'✦';if(b.textContent!==icon)b.textContent=icon

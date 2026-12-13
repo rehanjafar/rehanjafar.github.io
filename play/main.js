@@ -1,5 +1,5 @@
 const $=q=>document.querySelector(q),canvas=$('canvas'),modal=$('dialog'),scene=new Q.Scene(),cam=new Q.OrthographicCamera(-1,1,1,-1,.1,220);
-let photo=false,renderer,lastShadow=-1
+let intro=0,photo=false,renderer,lastShadow=-1
 try{renderer=new Q.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'})}catch(e){$('#msg').innerHTML='WebGL unavailable. <a href="https://rehanjafar.github.io/professional/">View portfolio</a>';throw e}
 renderer.shadowMap.autoUpdate=false;renderer.shadowMap.enabled=true;renderer.shadowMap.type=Q.PCFSoftShadowMap
 const sun=new Q.DirectionalLight(0xffe0ac,2.08),hemi=new Q.HemisphereLight(0xfff4e7,0xf3d0cd,1.68)
@@ -44,7 +44,7 @@ function go(i,x=home[i][0],z=home[i][1]){
  zones[i]={world,walls,ticks}
  }
  ;({world,walls,ticks}=zones[i]);scene.add(world)
- lastShadow=-1;angle=angleView=Math.PI/4;px=x;pz=z;yaw=.72;center.set(x,1,z);pan=false;width=zoom=i===2?23:i===1?53:38
+ intro=i===0&&x===0&&z===0&&!matchMedia("(prefers-reduced-motion: reduce)").matches?2.4:0;lastShadow=-1;angle=angleView=Math.PI/4;px=x;pz=z;yaw=.72;center.set(x,1,z);pan=false;zoom=i===2?23:i===1?53:innerWidth<720?32:43;width=intro?70:zoom
  $('#place').innerHTML=names[i]+'<span>Rehan Jafar</span>';$('#ride').hidden=i===2
  mountMarkers()
  note(i===2?'Explore the bedroom, table and kitchen':i?'Try the midway or head west to the sand':'Walk with WASD or tap a path · Hold Shift to ride',3300)
@@ -76,10 +76,11 @@ function frame(now){
  activity?.tick?.(dt,t)
  lift+=((activity?.lift??50)-lift)*(1-Math.exp(-dt*10))
  angleView+=(angle-angleView)*(1-Math.exp(-dt*10))
+ intro=(len||path.length||activity||pan)?0:Math.max(0,intro-dt)
  const aspect=innerWidth/innerHeight,smooth=1-Math.exp(-dt*8)
  let dest=activity?.look|| (pan?v3(active===1?-9:0,1,0):hero.position.clone().add(v3(0,active===1?3.65:1.22,0)))
  center.lerp(dest,smooth)
- width+=((activity?.zoom||(pan?(active===1?87:76):zoom+(bike?4:0)))-width)*smooth
+ width+=((activity?.zoom||(pan?(active===1?87:76):zoom+(bike?4:0)+(70-zoom)*(.5-.5*Math.cos(Math.PI*intro/2.4))))-width)*smooth
  let size=width/2*(pan?Math.max(1,aspect*.75):Math.min(1.6,Math.max(.62,aspect*.65)))
  cam.left=-size;cam.right=size;cam.top=size/aspect;cam.bottom=-cam.top
  cam.position.copy(center).add(v3(68*Math.sin(angleView),lift,68*Math.cos(angleView)));cam.lookAt(center);cam.updateProjectionMatrix();cam.updateMatrixWorld()
@@ -119,6 +120,6 @@ canvas.onclick=e=>{
  let p=ray.ray.intersectPlane(new Q.Plane(v3(0,1,0),0),v3())
  pan=false;route(p.x,p.z)
 }
-function lens(v){zoom=Q.MathUtils.clamp(zoom*v,9,67);pan=false}
+function lens(v){intro=0;zoom=Q.MathUtils.clamp(zoom*v,9,67);pan=false}
 canvas.onwheel=e=>lens(Math.exp(Math.sign(e.deltaY)*.085))
 $('#plus').onclick=()=>lens(.78);$('#minus').onclick=()=>lens(1.28);$('#focusCam').onclick=()=>{pan=!pan;zoom=active===2?22:36}
