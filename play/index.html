@@ -1,12 +1,36 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Flower City • Rehan Jafar</title>
-<meta name=description content="Ride through Rehan Jafar’s childhood in Brampton, engineering projects and life at Waterloo.">
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Flower City · Rehan Jafar</title>
 <style>
-*{box-sizing:border-box}body{margin:0;color:#372339;background:#382642;font:600 15px/1.45 system-ui}canvas{width:100%;height:100%;position:fixed;image-rendering:pixelated;touch-action:none;cursor:crosshair}header,footer{position:fixed;left:0;right:0;display:flex;gap:8px;align-items:center;padding:16px max(16px,env(safe-area-inset-right));pointer-events:none}footer{bottom:env(safe-area-inset-bottom);justify-content:center}button,a,.box,dialog{font:inherit;color:inherit;text-decoration:none;border:2px solid #422942;border-radius:9px;background:#fff4d7;box-shadow:0 3px #422942,inset 0 -3px #eab68e;padding:9px 14px;pointer-events:auto}button,a{cursor:pointer;touch-action:manipulation}button:hover,a:hover,button:focus-visible,a:focus-visible{background:#ffdc92;transform:translateY(-1px)}.brand{margin-right:auto;font:bold 18px Georgia;padding:7px 13px}.brand b{color:#ce4559}small{display:block;font:700 11px/1.5 monospace;letter-spacing:.07em;text-transform:uppercase;color:#844555}#action,.next{background:#ffbc66}#action:hover,.next:hover{background:#ffdf96}dialog{width:min(475px,94vw);max-height:84dvh;padding:21px;overscroll-behavior:contain}dialog::backdrop{background:#24173280}h2{font:700 26px Georgia;margin:6px 0 12px}#close{float:right;padding:4px 12px}nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.row{display:flex;justify-content:space-between;align-items:center;text-align:left;width:100%;margin:9px 0;gap:10px}.row span{color:#904254;font-size:13px}p{font-weight:450}#hint{font-size:13px}#bike[aria-pressed=true]{background:#a7ddff}#notice{position:fixed;top:88px;left:50%;transform:translateX(-50%);pointer-events:none;text-align:center;font-size:13px}
-@media(max-width:720px),(pointer:coarse){#hint,.resume{display:none}header,footer{padding:10px;gap:5px}button,a,.box{font-size:13px;padding:10px 8px}.brand{font-size:16px;padding:6px 9px}small{font-size:10px}#notice{width:max-content;max-width:90%}}@media(max-height:450px){header,footer{padding:5px}#notice{top:60px}#hint{display:none}}
+*{box-sizing:border-box}body{margin:0;background:#f3dfbd;color:#282e26;font:550 14px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow:hidden}canvas{position:fixed;inset:0;touch-action:none;cursor:crosshair}
+button,a,dialog,.bar,#msg{font:inherit;color:inherit;text-decoration:none;border:0;background:#fffdf5;box-shadow:0 4px 14px #36221a24,0 2px #3c291326;border-radius:17px;padding:13px 17px}
+button,a{cursor:pointer;touch-action:manipulation;transition:background .2s,transform .2s}button:hover,a:hover{background:#fae9d0}button:active{transform:scale(.96)}button.on,.primary{background:#25473b;color:white}.primary:hover{background:#436959}
+header,footer,aside,#msg,#act,#closeup{position:fixed;display:flex;gap:10px;align-items:center}header{left:20px;top:20px}aside{top:20px;right:20px}footer{bottom:max(20px,env(safe-area-inset-bottom));left:20px}
+#closeup{right:20px;bottom:20px;flex-direction:column;gap:6px}#closeup button{width:44px;height:44px;font-size:20px;padding:4px}
+.bar{padding:4px;display:flex}.bar>*{background:none;box-shadow:none;padding:10px 13px;border-radius:13px}
+#msg,#act{left:50%;transform:translateX(-50%);bottom:23px;max-width:52%;text-align:center}#msg{bottom:auto;top:22%;pointer-events:none;max-width:82%}#act:active{transform:translateX(-50%)}#msg[hidden],#act[hidden],button[hidden]{display:none}
+#place{font-weight:700;letter-spacing:-.25px}#place span{font-size:11px;margin-left:12px;color:#875839}
+dialog{margin:auto;max-width:min(420px,92%);padding:24px;max-height:82dvh}dialog::backdrop{background:#1c32284a;backdrop-filter:blur(4px)}
+h2{letter-spacing:-1px;font-size:25px;margin:5px 0}p{font-size:15px;font-weight:400;line-height:1.58}small{font-weight:700;color:#8f5839;letter-spacing:1px;text-transform:uppercase}#exit{float:right;padding:6px 11px}nav{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}nav button,nav a{border:1px solid #d8d6cd;box-shadow:none;padding:9px 13px}
+.row{display:block;width:100%;padding:10px 0;text-align:left;border-bottom:1px solid #e0dbce;border-radius:0;box-shadow:none}.row b{float:right;color:#8d553d}
+#markers{position:fixed;inset:0;pointer-events:none}#markers button{position:absolute;pointer-events:auto;padding:0;width:28px;height:28px;font-size:17px;line-height:28px;border-radius:50% 50% 50% 6px;color:#b64830;transform:translate(-50%,-100%);font-weight:700}#markers button.done{color:#387764}
+#pad{position:fixed;left:23px;bottom:87px;touch-action:none;background:#fff9;width:88px;height:88px;border:2px solid #fff9;border-radius:50%;display:none}#pad i{display:block;border-radius:50%;width:40px;height:40px;background:#fffc;margin:22px}
+@media(pointer:coarse){#pad{display:block}}
+@media(max-width:720px){header{top:10px;left:10px}aside{top:10px;right:10px}footer{left:10px;gap:5px;bottom:10px}#closeup{right:10px;bottom:10px}#place span,.wide{display:none}button,a,.bar>*{padding:10px;font-size:13px}#act{bottom:65px;max-width:46%;font-size:13px}#msg{width:max-content}#pad{left:10px;bottom:75px;width:68px;height:68px}#pad i{margin:12px}#closeup button{width:35px;height:35px}}
 </style>
-<canvas aria-label="Flower City. Walk with arrow keys or tap a landmark. Press E to explore, Shift to cycle, J for journal."></canvas>
-<header><div class="box brand"><b>✿</b> Flower City<small id=area>Toronto</small></div><button id=journal>Journal</button><button id=projects>Projects</button><a class=resume href="../professional/resume.pdf">Résumé</a><button id=help aria-label="Help and links">?</button></header>
-<div id=notice class=box hidden></div>
-<footer><div class=box id=hint>WASD to walk · Click to explore</div><button id=bike aria-pressed=false>Bike</button><button id=action>Explore</button></footer>
-<dialog><button id=close aria-label=Close>✕</button><section></section></dialog>
-<script src=scenery.js></script><script src=actors.js></script><script src=props.js></script><script src=games.js></script><script src=story.js></script><script src=world.js></script></html>
+<canvas></canvas><div id=markers></div>
+<header><button id=place>Brampton</button></header>
+<aside class=bar><button id=map>Map</button><button id=work>Work</button><a class=wide href="https://rehanjafar.github.io/professional/resume.pdf">Résumé ↗</a><button id=help aria-label="Help">?</button></aside>
+<footer><button id=book>Journal</button><button id=ride style="touch-action:none;user-select:none">Hold to ride</button></footer>
+<div id=pad><i></i></div>
+<div id=closeup><button id=photo aria-label="Save postcard" title="Save postcard">▣</button><button id=rotate aria-label="Rotate">↻</button><button id=plus aria-label="Zoom in">+</button><button id=minus aria-label="Zoom out">−</button><button id=focusCam aria-label="Recenter">◎</button></div>
+<div id=msg>Growing Flower City…</div><button id=act class=primary hidden></button>
+<dialog><button id=exit aria-label="Close">✕</button><section></section></dialog>
+<script src="three.min.js"></script><script src="engine.js"></script>
+<script src="nature.js"></script><script src="homes.js"></script><script src="park.js"></script><script src="avatar.js"></script>
+<script src="midway.js"></script><script src="rides.js"></script><script src="coast.js"></script><script src="garden.js"></script>
+<script src="main.js"></script><script src="story.js"></script></html>
+<script>
+if(location.search.includes('studio'))for(const src of ['art/GLTFExporter.js','art/export.js']){
+ const s=document.createElement('script');s.src=src;s.async=false;document.head.append(s)
+}
+</script>
