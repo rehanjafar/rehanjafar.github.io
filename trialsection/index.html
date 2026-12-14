@@ -448,7 +448,6 @@ function light(i){
 light(1)
 let res=await fetch('data:application/octet-stream;base64,'+raw)
 const data=new DataView(await new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())
-const roadY=x=>.54*x, roadHeading=Math.PI/2+Math.atan(.54)
 let off=0
 for(const [name,n,m] of desc){
  const geo=new Q.BufferGeometry(),P=new Float32Array(3*n),colors=new Float32Array(3*n),I=new Uint32Array(3*m)
@@ -473,24 +472,6 @@ for(const [name,n,m] of desc){
   do{b=data.getUint8(off++);v|=(b&127)<<shift;shift+=7}while(b>127)
   I[i]=last+=(v>>>1)^-(v&1)
   if(last<0||last>=n)throw Error('Bad vertex index')
- }
- // Rectify the baked pavers. Align each curb block rigidly to the new tangent.
- if(name==='Promenade'){
-  for(let j=0;j<P.length;j+=3){
-   const u=P[j],v=-P[j+2],offset=v-roadY(u)-.3*Math.sin(.71*u)
-   if(Math.abs(P[j+1]-.036)<.002){
-    P[j+2]=-(roadY(u)+Math.round(offset*200)/200)
-   }else{
-    const sign=Math.sign(offset),center=.39*Math.round((u+.54*(offset-sign*1.63)/1.2916)/.39)
-    const angle=Math.atan(.54)-Math.atan(.54+.21*Math.cos(.71*center))
-    const dx=u-center,dy=v-roadY(center)-.3*Math.sin(.71*center)-sign*1.63
-    P[j]=center+dx*Math.cos(angle)-dy*Math.sin(angle)
-    P[j+2]=-(roadY(center)+sign*1.63+dx*Math.sin(angle)+dy*Math.cos(angle))
-   }
-  }
- }
- if(grass)for(let j=0;j<P.length;j+=3){
-  if(Math.abs(P[j+2]+roadY(P[j]))<1.65)P[j+1]=Math.min(.01,P[j+1])
  }
  geo.setAttribute('position',new Q.BufferAttribute(P,3));geo.setAttribute('color',new Q.BufferAttribute(colors,3));geo.setIndex(new Q.BufferAttribute(I,1));geo.computeVertexNormals()
  const mat=new Q.MeshStandardMaterial({vertexColors:true,side:Q.DoubleSide,roughness:leaves?.59:name.includes('Bridge')?.67:.86})
@@ -555,11 +536,11 @@ function reset(){
 function travel(t){
  let x,y,h=.045,heading=2.04,bike=true
  if(t<10){
-  x=-11.6+1.72*t;y=roadY(x);heading=roadHeading
+  x=-11.6+1.72*t;y=.54*x+.3*Math.sin(.71*x)-.58*Math.exp(-((x+3)**2)*.35);heading=2.065+.13*Math.cos(.71*x)
  }else{
   const b=clamp((t-10.6)/5.85,0,1)
-  x=5.6+4*b;y=t<10.6?lerp(roadY(5.6),1.1,(t-10)/.6):1.1-8.1*b
-  heading=t<10.6?lerp(roadHeading,.46,clamp((t-10)*5,0,1)):.46;h=.048+3.52*b*(1-b)
+  x=5.6+4*b;y=t<10.6?lerp(2.8,1.1,(t-10)/.6):1.1-8.1*b
+  heading=t<10.6?lerp(1.95,.46,clamp((t-10)*5,0,1)):.46;h=.048+3.52*b*(1-b)
  }
  hero.position.set(x,h,-y);pose(t,t>16.45?0:2.12,bike,heading)
  let s=Math.sin(Math.PI*t/18)**2
@@ -574,13 +555,9 @@ function draw(dt){
  if(film>18)reset();else travel(film)
  }else{
  const bike=shift,run=!pause&&(bike||step||mode==='walk');if(step)dir=step
- const speed=bike?3.55:1.64, oldX=x
- if(run){
-  x=clamp(x+dt*dir*speed/Math.hypot(1,.54),-12.2,12.2)
-  if(!step && Math.abs(x)>=12.2)dir=-dir
- }
- hero.position.set(x,.045,-roadY(x));pose(t,x!==oldX?speed:0,bike,roadHeading+(dir<0?Math.PI:0))
- if(run){tx=x*(innerWidth<innerHeight?.94:.8);ty=.708*(roadY(x)-1.5)-.55;zoom=19}
+ if(run){x+=dt*dir*(bike?3.55:1.64);if(Math.abs(x)>12.2){x=clamp(x,-12.2,12.2);dir=-dir}}
+ hero.position.set(x,.045,-.54*x-.30*Math.sin(.71*x));pose(t,run?bike?3.55:1.64:0,bike,2.065+.13*Math.cos(.71*x)+(dir<0?Math.PI:0))
+ if(run){tx=x*.52;ty=x*.19;zoom=19}
  }
  camera(capture?1/18:dt)
  fish.forEach((o,i)=>{const b=o.userData.base,a=t*.53+i*1.7;o.position.set(b.x+.52*Math.sin(a),b.y,b.z+.29*Math.cos(a));o.rotation.y=a+i*.38})
@@ -607,9 +584,7 @@ function frame(t){
 }
 $('pause').onclick=()=>{pause=!pause;$('pause').textContent=pause?'Resume':'Pause'}
 $('tour').onclick=()=>mode==='film'?reset():intro()
-$('ride').onclick=()=>{if(mode==='walk'){mode='scene';$('ride').textContent='Walk';return}
- if(mode==='film')reset()
- mode='walk';pause=false;$('pause').textContent='Pause';$('ride').textContent='Stop'}
+$('ride').onclick=()=>{if(mode==='walk')reset();else{reset();mode='walk';$('ride').textContent='Stop'}}
 $('bridge').onclick=()=>{reset();zoom=13;tx=6.43;ty=-3.62}
 $('trees').onclick=()=>{reset();zoom=13;tx=-4.3;ty=1.13}
 $('wind').oninput=e=>wind.value=+e.target.value
