@@ -1,6 +1,6 @@
 function garden(p){
- const rand=rng(93),grass='#aebd63',sand='#e8cfaa'
- neighborhoodWater(p,-1.35)
+ const rand=rng(93),grass='#b3b65f',sand='#ecc59c'
+ sea(p,-1.35,false)
  B(p,'#bc9772',0,-1.36,0,54,2.4,46,1.05)
  B(p,grass,0,-.31,0,53.9,.62,45.9,.29)
  for(let s of [-1,1]){
@@ -8,17 +8,18 @@ function garden(p){
  for(let j=-21;j<=21;j+=2){B(p,'#987559',26.82*s,-.73,j,.36,1.1,1.94,.13)}
  }
  // Garden walks, curbs, paving courses
- B(p,'#dbc099',0,.009,0,53.75,.02,4.4)
+ B(p,'#e0b88c',0,.009,0,53.75,.02,4.4)
  B(p,sand,0,.012,0,3.7,.027,45.5)
  for(let j=-26;j<=26;j++){
  for(let s of [-1,1])if(Math.abs(j)>2)B(p,'#fbebc6',j,.048,s*2.23,.98,.094,.22,.026)
- for(let k=-1;k<=1;k++)B(p,['#eacfaa','#efd8b7','#ecd2ad'][Math.floor(rand()*3)],j,.023,k*1.365,.986,.025,1.35)
+ for(let k=-1;k<=1;k++)B(p,['#e9c499','#f0cda8','#edc69f'][Math.floor(rand()*3)],j,.023,k*1.365,.986,.025,1.35)
  }
  B(p,sand,12,.008,-3.1,2.4,.038,2.2);B(p,sand,16,.01,5.12,2,.035,5.8)
  B(p,sand,12,.011,-19.85,22,.029,1.92)
  B(p,sand,23,.011,-10.9,1.85,.029,19.7)
  for(let a of [-23,-13,-2,5,19,24])for(let b of [-2.33,2.33])lamp(p,a,b)
- homes(p);park(p);pond(p)
+ const firstHome=p.children.length;homes(p);reflectNeighborhoodWindows(p.children.slice(firstHome));
+ park(p);reflectNeighborhoodPond(pond(p));
  for(let x of [21.9,24.1])C(p,'#684830',x,1,-2.1,.065,.065,2)
  B(p,'#215653',23,1.62,-2.1,3.55,.84,.12,.06)
  txt(p,'SANTA MONICA  →',23,1.62,-2.035,3.3,.56,'#215653','#ffeacc')
