@@ -20,8 +20,7 @@ function dressChristmasNeighborhood(p,houses,crowns){
   const a=i*Math.PI/4,g=G(roof);g.rotation.y=a;
   for(let j=-4;j<=4;j++)lamp(g,j*.25,3.25-.12*(1-(j/4)**2),2.68,.072);
  }
- const tree=G(roof,0,.50,1.10);
- tree.name='Pavilion Christmas tree';
+ function festiveTree(tree){
  C(tree,'#663d2b',0,.30,0,.17,.21,.6);
  for(let i=0;i<5;i++){
   const y=.37+i*.40,r=1.04-i*.155;
@@ -43,6 +42,23 @@ function dressChristmasNeighborhood(p,houses,crowns){
  for(const [x,z,color] of [[-.62,.35,ruby],[.60,.46,'#375d51'],[.16,.73,'#b3794d']]){
   B(tree,color,x,.141,z,.35,.28,.31,.025);B(tree,snow,x,.284,z,.11,.022,.34);B(tree,snow,x,.286,z,.36,.023,.08);
  }
+ }
+ const smallTree=G(roof,0,.50,1.10);
+ smallTree.name='Pavilion Christmas tree';festiveTree(smallTree);
+ const plaza=G(decor,0,0,-4.25);
+ plaza.name='Christmas plaza';
+ C(plaza,'#c7a98b',0,.029,0,3.82,3.82,.045,48);
+ C(plaza,'#e4cdb6',0,.053,0,3.68,3.68,.035,48);
+ C(plaza,'#a3836b',0,.10,0,1.77,1.83,.13,32);
+ C(plaza,snow,0,.176,0,1.74,1.74,.055,32);
+ const centerpiece=G(plaza,0,.20,0);
+ centerpiece.name='Central Christmas tree';
+ centerpiece.scale.set(1.58,2.13,1.58);festiveTree(centerpiece);
+ hit(0,-4.25,3.4,3.4);
+ for(let j=0;j<12;j++){
+  const a=j*Math.PI/6;
+  lamp(plaza,Math.cos(a)*1.70,.205,Math.sin(a)*1.70,.047);
+ }
  const tiles=[mat('#454759'),mat('#37404a')];
  for(const house of houses){
   const slopes=[];house.traverse(m=>{if(tiles.includes(m.material)&&m.geometry?.type==='BoxGeometry')slopes.push(m)});
@@ -51,9 +67,23 @@ function dressChristmasNeighborhood(p,houses,crowns){
    sheet.castShadow=false;
    const drift=S(m.parent,'#f6f5e9',0,m.position.y+.151,0,d.x*.48,.047,d.z*.45);drift.castShadow=false;
   }
-  for(let j=0;j<=28;j++){
-   const x=-4.45+j*.32,dip=.11*Math.sin(j*Math.PI/7)**2;
-   lamp(house,x,6.18-dip,4.72+(Math.abs(x-(house.position.x===-19?3:-3))<1.93?2.02:0),.062);
+  // Use the actual roof rakes and side eaves rather than a straight string
+  // floating in front of the house. World transforms are applied at batching.
+  for(const m of slopes){
+   const side=m.parent,half=m.scale.x/2,depth=m.scale.z/2;
+   if(depth<.55)continue;
+   for(const z of [-depth-.045,depth+.045]){
+    const count=Math.ceil(2*half/.30);
+    for(let j=0;j<=count;j++)lamp(side,-half+2*half*j/count,.005,z,.078,j%8===3?0xff866b:0xffdf9f);
+   }
+  }
+  for(const side of [-1,1])for(let j=0;j<=16;j++){
+   const z=-4.63+j*.56;
+   lamp(house,side*5.02,6.06-.075*Math.sin(j*Math.PI/4)**2,z,.078);
+  }
+  for(const z of [6.68,6.74])for(let j=0;j<=8;j++){
+   const x=-1.18+j*.295;
+   lamp(house,x,3.14-.072*Math.sin(j*Math.PI/8),z,.075,j%5===1?0xff866b:0xffdd99);
   }
   for(const [z,x] of [[5.02,0],[5.05,-.74],[5.05,.74]]){
    const wreath=T(house,pine,x,2.19,z,.26,.065);wreath.castShadow=false;
@@ -70,7 +100,7 @@ function dressChristmasNeighborhood(p,houses,crowns){
   }
  }
  for(const side of [-1,1])for(let i=0;i<37;i++){
-  const x=-25+i*1.36+(rand()-.5)*.38,z=side*(2.51+rand()*.43);
+  const x=-25+i*1.36+(rand()-.5)*.38,z=side*(3.19+rand()*.37);
   const bank=S(decor,i%3?snow:'#d5e0dd',x,.019,z,.55+rand()*.51,.085+rand()*.08,.24+rand()*.14);bank.castShadow=false;
  }
  decor.updateMatrixWorld(true);
@@ -82,6 +112,7 @@ function dressChristmasNeighborhood(p,houses,crowns){
  }
  points.name='Warm Christmas lights';p.add(points);
  addNeighborhoodSnow(p);
+ addWinterWildlife(p);
 }
 
 function addNeighborhoodSnow(p){
