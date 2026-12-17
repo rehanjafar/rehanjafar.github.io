@@ -40,6 +40,18 @@ export default function build(ctx) {
  }
  // The beachfront, shoreline and pier are vertically distinct surfaces.
  box(0,-.5,-47.5,1100,1,393,0xeac28e)
+ const grain=document.createElement('canvas');grain.width=grain.height=128;
+ const gx=grain.getContext('2d'), pixels=gx.createImageData(128,128);
+ let seed=95;const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+ for(let i=0;i<pixels.data.length;i+=4){
+   const n=Math.round((rand()-.5)*23);
+   pixels.data[i]=224+n;pixels.data[i+1]=187+n;pixels.data[i+2]=134+n;pixels.data[i+3]=255;
+ }
+ gx.putImageData(pixels,0,0);
+ const sandTex=new T.CanvasTexture(grain);sandTex.colorSpace=T.SRGBColorSpace;
+ sandTex.wrapS=sandTex.wrapT=T.RepeatWrapping;sandTex.repeat.set(140,48);
+ const sandSkin=new T.Mesh(new T.PlaneGeometry(1100,393),new T.MeshStandardMaterial({map:sandTex,roughness:1}));
+ sandSkin.rotation.x=-Math.PI/2;sandSkin.position.set(0,.004,-47.5);sandSkin.receiveShadow=true;scene.add(sandSkin);
  box(0,-.65,-694,1600,1,900,0x42869a)
  for(let i=0;i<320;i++)box(370*Math.sin(i*4.29),-.09,-245-i*.98,1+i%11,.04,.25,i<30?0xfff7d6:0x85c4c1)
  for(let j=0;j<3;j++)box(0,-.07,-245-3*j,800,.08,2,[0xe3e5ca,0x8fcac2,0x5eb1b8][j])
@@ -114,9 +126,10 @@ export default function build(ctx) {
    for(const a of [-1,1])rod([s*13+a*1.88,deck+1,0],[s*13+a*1.88,1,22],.06,rail)
    block(s*8,0,6,.15,1,deck);block(s*16.4,0,3,.15,1,deck)
  }
+ block(0,-244,36,488,.39,3.75)
  block(0,-488,36,.25,2,deck)
  block(0,-244,500,.2,2,-1)
- interact(-12,-3,"Beach stairs · Volleyball",()=>teleport(-22,-21,0,0),5,deck)
+ interact(-8,-3,"Beach stairs · Volleyball",()=>teleport(-22,-21,0,0),5.5,deck)
  interact(-21,-19,'Back to the boardwalk',()=>teleport(-12,-4,0,deck),3,0)
  interact(0,-6,'Ride to the end of the pier',()=>teleport(0,-478,pi,deck),4,deck)
  interact(0,-480,'Back to the beach stairs',()=>teleport(-12,-4,0,deck),7,deck)
@@ -199,7 +212,7 @@ export default function build(ctx) {
    if(z<=0&&Math.abs(x)<=18&&last>3)return deck
    return 0
  })
- setSpawn(-11,-5,0,deck)
+ setSpawn(-4,-5,0,deck)
  batch(cubes,new T.BoxGeometry())
  batch(sticks,new T.CylinderGeometry(1,1,1,7))
 }
