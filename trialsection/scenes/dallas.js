@@ -67,11 +67,16 @@ export default function build(ctx) {
       for(let i=-2;i<=2;i++) if(rnd()<.38)box(rnd()<.4?gold:'#b9c1bf',x+i*w*.18,y-1.23,z+d/2+.02,w*.125,1.65,.08)
     }
     for(let i=-3;i<=3;i++){
-      const edge=style==='bank'&&Math.abs(i)===3?'!#8fffb5':'#889497'
+      const edge='#889497'
       box(edge,x+i*w/6,h/2,z,.45,h,d+.28)
       box(edge,x,h/2,z+i*d/6,w+.28,h,.45)
     }
-    if(style==='bank')for(const y of [h,h*.79,h*.58])box('!#8fffb5',x,y,z,w+.7,.55,d+.7)
+    if(style==='bank'){
+      const glow='!#58c890';
+      for(const sx of [-1,1])for(const sz of [-1,1])box(glow,x+sx*(w/2+.17),h/2,z+sz*(d/2+.17),.32,h,.32);
+      for(const sx of [-1,1])box(glow,x+sx*w/2,h+.19,z,.28,.33,d+.34);
+      for(const sz of [-1,1])box(glow,x,h+.19,z+sz*d/2,w+.34,.33,.28);
+    }
     if(style==='x'){
       for(let i=0;i<4;i++)for(const s of [-1,1])rod(cream,[x+s*w/2,i*h/4,z+d/2+.5],[x-s*w/2,(i+1)*h/4,z+d/2+.5],.7)
       for(let i=0;i<4;i++)pole(iron,x+i*3-6,h+9,z,.44,18+i*4)
@@ -109,7 +114,7 @@ export default function build(ctx) {
   for(let i=0;i<12;i++)pole(gold,7*sin(tau*i/12),4,7*cos(tau*i/12),.15,.24)
   // A transparent, triangulated globe with 259 nodes. Hide upper shell on arrival
   // to allow a third-person orbit without cutting through the roof.
-  drum(iron,0,H-1,0,16.2,2)
+  drum(iron,0,H-1,0,16.2,1.92)
   drum(cream,0,H-.16,0,16.5,.32)
   drum(glass,0,H+6,0,16,11,crown)
   for(const h of [3,7,11])drum(cream,0,H+h,0,16.4,.64,crown)
