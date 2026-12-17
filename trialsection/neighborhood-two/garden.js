@@ -1,5 +1,5 @@
 function garden(p){
- const rand=rng(93),grass='#e0e6de',sand='#d4bea9'
+ const rand=rng(93),grass='#eef7fd',sand='#d4bea9'
  sea(p,-1.35,false)
  B(p,'#bc9772',0,-1.36,0,54,2.4,46,1.05)
  B(p,grass,0,-.31,0,53.9,.62,45.9,.29)
@@ -26,7 +26,7 @@ function garden(p){
  hit(7.32,-11.5,7.15,11.9);hit(16.95,-11.5,7.84,11.9)
  const trees=[], winterCrowns=[]
  function plant(x,z,k,s){
- trees.push([x,z]);const crown=tree(p,x,z,k,s,333+trees.length);winterCrowns.push(crown);hit(x,z,.54,.54);shade(p,x,z,s*5,s*4)
+ trees.push([x,z]);const crown=tree(p,x,z,k==='pine'||trees.length%4!==0?'pine':k,s,333+trees.length);winterCrowns.push(crown);hit(x,z,.54,.54);shade(p,x,z,s*5,s*4)
  }
  for(let i=0;i<14;i++)plant(i*3.78-24.5,-21.47,['pine','gold','maple','maple'][i%4],.87+rand()*.4)
  for(let i=0;i<10;i++)plant(-25.6,-18.7+4.2*i,i%3?'maple':'sakura',.88+rand()*.22)

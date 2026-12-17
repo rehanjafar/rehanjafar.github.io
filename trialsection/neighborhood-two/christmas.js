@@ -1,6 +1,6 @@
 // Decorative geometry is local to the second neighborhood.
 function dressChristmasNeighborhood(p,houses,crowns){
- const decor=G(p), bulbs=[], snow='#edf2ee', pine='#244d3d', gold='#ffcf73', ruby='#a43b3b';
+ const decor=G(p), bulbs=[], snow='#eef7ff', pine='#244d3d', gold='#ffcf73', ruby='#a43b3b';
  decor.name='Christmas decorations';
  const lamp=(parent,x,y,z,r=.074,color=0xffdd99)=>bulbs.push({parent,x,y,z,r,color});
  const deck=z=>.082+.67*Math.cos(z*Math.PI/15);

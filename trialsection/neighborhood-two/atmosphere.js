@@ -12,9 +12,9 @@ function makeSunset(){
 
 function setNeighborhoodLight(isPark,sun,hemi,scene,sunset,daylight){
  sun.position.set(...(isPark?[-41,17,28]:[-24,37,16]));
- sun.intensity=isPark?2.26:2.08;sun.color.setHex(isPark?0xffba79:0xffe0ac);
- hemi.intensity=isPark?1.33:1.68;hemi.color.setHex(isPark?0xffe1be:0xfff4e7);
- hemi.groundColor.setHex(isPark?0xc5a080:0xf3d0cd);
+ sun.intensity=isPark?1.63:2.08;sun.color.setHex(isPark?0xffd49e:0xffe0ac);
+ hemi.intensity=isPark?1.55:1.68;hemi.color.setHex(isPark?0xe4edff:0xfff4e7);
+ hemi.groundColor.setHex(isPark?0xaabecb:0xf3d0cd);
  scene.background=isPark?sunset:daylight;
 }
 
