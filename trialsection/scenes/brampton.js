@@ -123,7 +123,7 @@ export default function build(ctx) {
   c(41.8,2.45,3,.13,4.9,.13,iron)
   sign(41.8,5,3,2,1.22,'DQ','#dc3131')
   bench(51,4)
-  interact(46,4,'133 Queen Street East','The last day of high school with my calculus class. The park is across the road in this condensed version of the walk.',4)
+  interact(46,4,'133 Queen Street East','The last day of high school with my calculus class. Head around toward the creek path, swings and tennis courts.',4)
   for(let i=-4;i<=4;i++)b(47,.025,12+i,3,.016,.48,cream)
   // Stylized pedestrian bridge and playground
   b(51,-.02,24,36,.08,4,0x6897a0)
