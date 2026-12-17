@@ -6,7 +6,7 @@ const sun=new Q.DirectionalLight(0xffe0ac,2.08),hemi=new Q.HemisphereLight(0xfff
 sun.position.set(-24,37,16);sun.castShadow=true
 Object.assign(sun.shadow.camera,{left:-44,right:44,top:36,bottom:-36,near:.1,far:110})
 sun.shadow.mapSize.set(2048,2048);sun.shadow.normalBias=.023;sun.shadow.bias=-.00016
-scene.add(sun,hemi);scene.background=new Q.Color('#f5debc')
+scene.add(sun,hemi);const daylight=new Q.Color('#f5debc'), sunset=makeSunset();
 const hero=G(scene),pose=avatar(hero);shade(hero,0,0,1.34,1.06,.021)
 const zones=[],names=['My Neighborhood','Santa Monica','Childhood home'],home=[[0,0],[7,0],[0,2.8]],keys=new Set(),stick={x:0,y:0},center=v3()
 let px=0,pz=0,yaw=.7,zoom=30,width=30,speed=0,path=[],prev=0,press=false,pan=false,timer,activity=null,nearby=null
@@ -38,6 +38,7 @@ function route(x,z,cb){
 function reset(){keys.clear();stick.x=stick.y=0;press=false;path=[];speed=0;$('#pad i').style.transform=''}
 function go(i,x=home[i][0],z=home[i][1]){
  stopGame();reset();modal.close();activity=null;active=i;nearby=null
+ setNeighborhoodLight(i===0,sun,hemi,scene,sunset,daylight)
  if(world)scene.remove(world)
  if(!zones[i]){
  walls=[];ticks=[];world=new Q.Group();[garden,beach,interior][i](world);optimize(world)
@@ -60,7 +61,7 @@ function frame(now){
  let waypoint=path.at(-1)
  if(waypoint){dx=waypoint[0]-px;dz=waypoint[1]-pz}
  let len=Math.hypot(dx,dz)
- if(activity?.lock||modal.open)len=0
+ if(activity?.lock||modal.open){len=0;if(!modal.open)activity?.strafe?.(sx,dt)}
  if(len){
  let diff=Math.atan2(dx,dz)-yaw;yaw+=Math.atan2(Math.sin(diff),Math.cos(diff))*Math.min(1,dt*17)
  speed=Math.min(bike?8.5:3.55,speed+dt*24)
@@ -99,8 +100,8 @@ addEventListener('keydown',e=>{
  if(modal.open||e.metaKey||e.ctrlKey||e.altKey)return
  let k=e.key.toLowerCase();keys.add(k)
  if(e.repeat)return
- if(k==='escape')stopGame()
- if(k===' '&&document.activeElement.tagName==='BUTTON'&&!activity)return
+ if(k==='escape'){stopGame();return}
+ if(k===' '&&document.activeElement.tagName==='BUTTON'&&(!activity||document.activeElement.id==='leaveMatch'))return
  if(k==='e'||k===' '){e.preventDefault();$('#act').click()}
  if(k==='m')$('#map').click()
  if(k==='j')$('#book').click()
@@ -115,7 +116,7 @@ pad.onpointermove=e=>{if(!pad.hasPointerCapture(e.pointerId))return
 let r=pad.getBoundingClientRect(),x=e.clientX-r.x-r.width/2,y=e.clientY-r.y-r.height/2,f=Math.max(23,Math.hypot(x,y));stick.x=x/f;stick.y=y/f;$('#pad i').style.transform='translate('+stick.x*23+'px,'+stick.y*23+'px)'}
 pad.onlostpointercapture=()=>{stick.x=stick.y=0;$('#pad i').style.transform=''}
 canvas.onclick=e=>{
- if(activity?.lock){if(activity.label.includes("Rally")||activity.label.includes("Hit"))activity.act();return}
+ if(activity?.lock){if(activity.strafe){activity.act();return}if(activity.label.includes("Rally")||activity.label.includes("Hit"))activity.act();return}
  let ray=new Q.Raycaster();ray.setFromCamera({x:e.clientX/innerWidth*2-1,y:1-e.clientY/innerHeight*2},cam)
  let p=ray.ray.intersectPlane(new Q.Plane(v3(0,1,0),0),v3())
  pan=false;route(p.x,p.z)

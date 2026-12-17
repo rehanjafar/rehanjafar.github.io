@@ -8,6 +8,8 @@ header,footer,aside,#msg,#act,#closeup{position:fixed;display:flex;gap:10px;alig
 #closeup{right:20px;bottom:20px;flex-direction:column;gap:6px}#closeup button{width:44px;height:44px;font-size:20px;padding:4px}
 .bar{padding:4px;display:flex}.bar>*{background:none;box-shadow:none;padding:10px 13px;border-radius:13px}
 #msg,#act{left:50%;transform:translateX(-50%);bottom:23px;max-width:52%;text-align:center}#msg{bottom:auto;top:22%;pointer-events:none;max-width:82%}#act:active{transform:translateX(-50%)}#msg[hidden],#act[hidden],button[hidden]{display:none}
+#leaveMatch{position:fixed;left:50%;transform:translateX(-50%);bottom:75px;white-space:nowrap}
+@media(max-width:720px){#leaveMatch{bottom:116px}}
 #place{font-weight:700;letter-spacing:-.25px}#place span{font-size:11px;margin-left:12px;color:#875839}
 dialog{margin:auto;max-width:min(420px,92%);padding:24px;max-height:82dvh}dialog::backdrop{background:#1c32284a;backdrop-filter:blur(4px)}
 h2{letter-spacing:-1px;font-size:25px;margin:5px 0}p{font-size:15px;font-weight:400;line-height:1.58}small{font-weight:700;color:#8f5839;letter-spacing:1px;text-transform:uppercase}#exit{float:right;padding:6px 11px}nav{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}nav button,nav a{border:1px solid #d8d6cd;box-shadow:none;padding:9px 13px}
@@ -17,18 +19,19 @@ h2{letter-spacing:-1px;font-size:25px;margin:5px 0}p{font-size:15px;font-weight:
 @media(pointer:coarse){#pad{display:block}}
 @media(max-width:720px){header{top:10px;left:10px}aside{top:10px;right:10px}footer{left:10px;gap:5px;bottom:10px}#closeup{right:10px;bottom:10px}#place span,.wide{display:none}button,a,.bar>*{padding:10px;font-size:13px}#act{bottom:65px;max-width:46%;font-size:13px}#msg{width:max-content}#pad{left:10px;bottom:75px;width:68px;height:68px}#pad i{margin:12px}#closeup button{width:35px;height:35px}}
 </style>
-<canvas></canvas><div id=markers></div>
+<canvas tabindex="-1"></canvas><div id=markers></div>
 <header><button id=place>My Neighborhood</button><a href="../">Destinations</a></header>
 <aside class=bar><button id=map>Map</button><button id=work>Work</button><a class=wide href="https://rehanjafar.github.io/professional/resume.pdf">Résumé ↗</a><button id=help aria-label="Help">?</button></aside>
 <footer><button id=book>Journal</button><button id=ride style="touch-action:none;user-select:none">Hold to ride</button></footer>
 <div id=pad><i></i></div>
 <div id=closeup><button id=photo aria-label="Save postcard" title="Save postcard">▣</button><button id=rotate aria-label="Rotate">↻</button><button id=plus aria-label="Zoom in">+</button><button id=minus aria-label="Zoom out">−</button><button id=focusCam aria-label="Recenter">◎</button></div>
 <div id=msg>Growing Flower City…</div><button id=act class=primary hidden></button>
+<button id="leaveMatch" hidden>Leave match</button>
 <dialog><button id=exit aria-label="Close">✕</button><section></section></dialog>
 <script src="/play/three.min.js"></script><script src="/play/engine.js"></script>
 <script src="/play/nature.js"></script><script src="/play/homes.js"></script><script src="/play/park.js"></script><script src="/play/avatar.js"></script>
-<script src="/play/midway.js"></script><script src="/play/rides.js"></script><script src="/play/coast.js"></script><script src="/play/garden.js"></script>
-<script src="main.js"></script><script src="/play/story.js"></script></html>
+<script src="/play/midway.js"></script><script src="/play/rides.js"></script><script src="/play/coast.js"></script><script src="garden.js"></script>
+<script src="atmosphere.js"></script><script src="main.js"></script><script src="/play/story.js"></script><script src="tennis.js"></script></html>
 <script>
 if(location.search.includes('studio'))for(const src of ['/play/art/GLTFExporter.js','/play/art/export.js']){
  const s=document.createElement('script');s.src=src;s.async=false;document.head.append(s)
