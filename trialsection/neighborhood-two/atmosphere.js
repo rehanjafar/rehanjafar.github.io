@@ -12,46 +12,10 @@ function makeSunset(){
 
 function setNeighborhoodLight(isPark,sun,hemi,scene,sunset,daylight){
  sun.position.set(...(isPark?[-41,17,28]:[-24,37,16]));
- sun.intensity=isPark?2.26:2.08;sun.color.setHex(isPark?0xffba79:0xffe0ac);
- hemi.intensity=isPark?1.33:1.68;hemi.color.setHex(isPark?0xffe1be:0xfff4e7);
- hemi.groundColor.setHex(isPark?0xc5a080:0xf3d0cd);
+ sun.intensity=isPark?1.63:2.08;sun.color.setHex(isPark?0xffd49e:0xffe0ac);
+ hemi.intensity=isPark?1.55:1.68;hemi.color.setHex(isPark?0xe4edff:0xfff4e7);
+ hemi.groundColor.setHex(isPark?0xaabecb:0xf3d0cd);
  scene.background=isPark?sunset:daylight;
-}
-
-function addBlossomDrift(park,crowns){
- if(!crowns.length||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- const root=G(park);root.userData.dynamic=true;
- const shape=new Q.Shape();
- shape.moveTo(0,-.09);shape.quadraticCurveTo(-.087,-.01,-.073,.055);
- shape.quadraticCurveTo(-.049,.11,0,.081);shape.quadraticCurveTo(.04,.116,.069,.062);
- shape.quadraticCurveTo(.084,.009,0,-.09);
- const geo=new Q.ShapeGeometry(shape,7), count=crowns.length*11;
- const cloth=new Q.MeshStandardMaterial({color:0xffffff,side:Q.DoubleSide,roughness:.92,emissive:0x3c1724,emissiveIntensity:.35});
- const petals=new Q.InstancedMesh(geo,cloth,count), o=new Q.Object3D(), random=rng(731);
- const palette=['#ffc6db','#ffacc9','#ffe3e8','#ee93b0'].map(c=>new Q.Color(c));petals.frustumCulled=false;root.add(petals);
- const samples=crowns.flatMap(crown=>{
-  crown.updateMatrix();
-  const buds=crown.children.filter(m=>m.position.y>=3.05&&m.position.y<=4.35&&m.scale.x>=.3&&m.scale.x<1&&m.geometry?.type==='SphereGeometry');
-  return Array.from({length:11},()=>{
-   const bud=buds[Math.floor(random()*buds.length)];
-   const origin=bud?bud.position.clone().add(v3((random()-.5)*.41,-bud.scale.y*.64,(random()-.5)*.41)):v3(0,3.5,0);
-   origin.applyMatrix4(crown.matrix);
-   return {origin,phase:random()*7,wind:.31+random()*.31,fall:.48+random()*.39,twist:.65+random()*1.1,size:.55+random()*.62};
-  });
- });
- for(let i=0;i<count;i++)petals.setColorAt(i,palette[i%palette.length]);
- anim(t=>{
-  for(let i=0;i<count;i++){
-   const {origin,phase,wind,fall,twist,size}=samples[i],duration=(origin.y-.075)/fall;
-   const rally=activity?.strafe;
-   const age=(t+phase)%(duration+1.15),sway=Math.sin(age*2.1+phase)-Math.sin(phase);
-   o.position.set(origin.x+age*wind+.23*sway,Math.max(.07,origin.y-age*fall),origin.z-age*.22+.19*sway);
-   o.rotation.set(age*twist+phase,phase+age*.81,-age*twist*.7);
-   o.scale.setScalar(size*(rally?(i%3===0?.76:0):1.28)*Math.max(0,Math.min(1,age*6,(duration-age)*3)));
-   o.updateMatrix();petals.setMatrixAt(i,o.matrix);
-  }
-  petals.instanceMatrix.needsUpdate=true;
- });
 }
 
 // Preserve the cooler glass in shade. Only the exposed façades pick up
@@ -105,6 +69,9 @@ function reflectNeighborhoodPond(pondGroup){
     float beam=exp(-pow((across+.45*waves)/2.72,2.));
     float flecks=pow(.5+.5*waves,4.);
     outgoingLight=mix(outgoingLight,vec3(.94,.40,.105),sunsetAmount*(.33+beam*(.66+.62*flecks)));
+    float halo=exp(-pow((abs(pondPoint.x)-1.73+.18*waves)/.67,2.));
+    float dots=pow(.5+.5*cos(pondPoint.y*9.2+.6*waves),5.);
+    outgoingLight+=vec3(.29,.145,.043)*halo*(.19+.81*dots)*(1.-smoothstep(4.4,5.8,abs(pondPoint.y)));
     #include <opaque_fragment>
    `);
   };
