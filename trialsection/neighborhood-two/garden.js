@@ -8,18 +8,18 @@ function garden(p){
  for(let j=-21;j<=21;j+=2){B(p,'#987559',26.82*s,-.73,j,.36,1.1,1.94,.13)}
  }
  // Garden walks, curbs, paving courses
- B(p,'#dbc5b2',0,.009,0,53.75,.02,4.4)
- B(p,sand,0,.012,0,3.7,.027,45.5)
+ B(p,'#dbc5b2',0,.009,0,53.75,.02,5.8)
+ B(p,sand,0,.012,0,5.2,.027,45.5)
  for(let j=-26;j<=26;j++){
- for(let s of [-1,1])if(Math.abs(j)>2)B(p,'#fbebc6',j,.048,s*2.23,.98,.094,.22,.026)
- for(let k=-1;k<=1;k++)B(p,['#e3ceba','#ead7c6','#e7d2c0'][Math.floor(rand()*3)],j,.023,k*1.365,.986,.025,1.35)
+ for(let s of [-1,1])if(Math.abs(j)>2)B(p,'#fbebc6',j,.048,s*2.93,.98,.094,.22,.026)
+ for(let k=-2;k<=2;k++)B(p,['#e3ceba','#ead7c6','#e7d2c0'][Math.floor(rand()*3)],j,.023,k*1.145,.986,.025,1.135)
  }
- B(p,sand,12,.008,-3.1,2.4,.038,2.2);B(p,sand,16,.01,5.12,2,.035,5.8)
- B(p,sand,12,.011,-19.85,22,.029,1.92)
- B(p,sand,23,.011,-10.9,1.85,.029,19.7)
- for(let a of [-23,-13,-2,5,19,24])for(let b of [-2.33,2.33])lamp(p,a,b)
+ B(p,sand,12,.008,-3.1,3.1,.038,2.2);B(p,sand,16,.01,5.12,2.7,.035,5.8)
+ B(p,sand,12,.011,-19.85,22,.029,2.35)
+ B(p,sand,23,.011,-10.9,2.45,.029,19.7)
+ for(let a of [-23,-13,-2,5,19,24])for(let b of [-3.12,3.12])lamp(p,a,b)
  const firstHome=p.children.length;homes(p);const houses=p.children.slice(firstHome);reflectNeighborhoodWindows(houses);
- park(p);reflectNeighborhoodPond(pond(p));
+ park(p);addWinterParkShoulders(p);reflectNeighborhoodPond(pond(p));
  for(let x of [21.9,24.1])C(p,'#684830',x,1,-2.1,.065,.065,2)
  B(p,'#215653',23,1.62,-2.1,3.55,.84,.12,.06)
  txt(p,'SANTA MONICA  →',23,1.62,-2.035,3.3,.56,'#215653','#ffeacc')
@@ -42,11 +42,34 @@ function garden(p){
  }
  for(let i=0;i<950;i++){
  let a=rand()*50-25,b=rand()*42-21
- if(Math.abs(a)<2||Math.abs(b)<2.52||a>3&&b<-5||a>6&&b>7||a<-3&&b<-3)continue
+ if(Math.abs(a)<2.65||Math.abs(b)<3.12||a>3&&b<-5||a>6&&b>7||a<-3&&b<-3)continue
  if(i%5===0)S(p,i%2?'#eff1eb':'#d5e0dd',a,.027,b,.3+rand()*.18,.075,.28).castShadow=false
  }
  dressChristmasNeighborhood(p,houses,winterCrowns)
  npc(p,21,13,-Math.PI/2,'#356071');npc(p,-15,9,-.5,'#9f4937');npc(p,-22,16,.3,'#487686')
  bench(p,7,-4.3,Math.PI);bench(p,17,-4.1,Math.PI)
  for(let x of [7,17])hit(x,-4.3,2,.72)
+}
+
+// Flush shoulders extend the public park walks without changing the shared park.
+function addWinterParkShoulders(p){
+ const paths=[
+  [[[-15.6,4],[-15.5,9],[-16,14],[-15.8,18.3],[-15,21]],1.06,.054],
+  [[[-24,13.8],[-20.7,12.6],[-15.6,11.5],[-10,11],[-4,11.5]],.94,.066],
+  [[[-20.7,10],[-20.7,12.7]],1.23,.077],
+  [[[-24.7,19],[-20,19.8],[-16,19],[-11,19.9],[-4,19.4]],.91,.083],
+ ];
+ for(const [points,half,y] of paths){
+  const curve=new Q.CatmullRomCurve3(points.map(([x,z])=>v3(x,y,z))),positions=[],tri=[];
+  for(let i=0;i<=32;i++){
+   const v=curve.getPoint(i/32),u=curve.getTangent(i/32);
+   for(const d of [-half,half])positions.push(v.x+d*u.z,y,Math.max(4,Math.min(21,v.z-d*u.x)));
+   const j=i*2;if(i)tri.push(j-2,j-1,j,j-1,j+1,j);
+  }
+  const geometry=new Q.BufferGeometry();
+  geometry.setAttribute('position',new Q.Float32BufferAttribute(positions,3));
+  geometry.setIndex(tri);geometry.computeVertexNormals();
+  const path=mesh(p,new Q.MeshStandardMaterial({color:'#edcca0',side:Q.DoubleSide}),geometry,0,0,0);
+  path.castShadow=false;
+ }
 }
