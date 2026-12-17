@@ -1,6 +1,6 @@
 import * as T from './three.module.js';
 const $=s=>document.querySelector(s), canvas=$('#world'), panel=$('#panel'), action=$('#action'), loading=$('#loading');
-const names={neighborhood:'My Neighborhood',brampton:'Downtown Brampton',santa:'Santa Monica',dc:'Washington, DC',dallas:'Dallas',room:'My Room'};
+const names={neighborhood:'My Neighborhood',brampton:'Downtown Brampton',santa:'Santa Monica',dc:'Washington, DC',dallas:'Dallas',room:'My Room','neighborhood-two':'My Neighborhood two'};
 const mobile=matchMedia('(pointer: coarse)').matches;
 const clamp=T.MathUtils.clamp,V=T.Vector3;
 let renderer;
@@ -111,7 +111,7 @@ function build(id){
 }
 async function go(id){
  if(!Object.hasOwn(names,id))id='santa';
- if(id==='neighborhood'){location.assign('./neighborhood/');return}
+ if(id==='neighborhood'||id==='neighborhood-two'){location.assign('./'+id+'/');return}
  const token=++revision;stop();if(panel.open)panel.close();
  loading.hidden=false;loading.textContent='Opening '+names[id]+'…';near=null;action.hidden=true;
  let s;
