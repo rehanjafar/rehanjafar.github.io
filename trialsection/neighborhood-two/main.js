@@ -8,7 +8,7 @@ Object.assign(sun.shadow.camera,{left:-44,right:44,top:36,bottom:-36,near:.1,far
 sun.shadow.mapSize.set(2048,2048);sun.shadow.normalBias=.023;sun.shadow.bias=-.00016
 scene.add(sun,hemi);const daylight=new Q.Color('#f5debc'), sunset=makeSunset();
 const hero=G(scene),pose=avatar(hero);shade(hero,0,0,1.34,1.06,.021)
-const zones=[],names=['My Neighborhood two','Santa Monica','Childhood home'],home=[[0,0],[7,0],[0,2.8]],keys=new Set(),stick={x:0,y:0},center=v3()
+const zones=[],names=[document.documentElement.dataset.neighborhood||'My Neighborhood two','Santa Monica','Childhood home'],home=[[0,0],[7,0],[0,2.8]],keys=new Set(),stick={x:0,y:0},center=v3()
 let px=0,pz=0,yaw=.7,zoom=30,width=30,speed=0,path=[],prev=0,press=false,pan=false,timer,activity=null,nearby=null
 function note(s,ms=3000){clearTimeout(timer);let n=$('#msg');n.textContent=s;n.hidden=!s;if(ms)timer=setTimeout(()=>n.hidden=true,ms)}
 function valid(x,z){
@@ -85,7 +85,8 @@ function frame(now){
  let size=width/2*(pan?Math.max(1,aspect*.75):Math.min(1.6,Math.max(.62,aspect*.65)))
  cam.left=-size;cam.right=size;cam.top=size/aspect;cam.bottom=-cam.top
  cam.position.copy(center).add(v3(68*Math.sin(angleView),lift,68*Math.cos(angleView)));cam.lookAt(center);cam.updateProjectionMatrix();cam.updateMatrixWorld()
- updateMarkers()
+ updateMarkers();world.userData.updateHolidayGift?.()
+ if(active!==0)hideHolidayGift()
  if(t-lastShadow>.075||lastShadow<0){renderer.shadowMap.needsUpdate=true;lastShadow=t}
  renderer.render(scene,cam)
  if(photo){

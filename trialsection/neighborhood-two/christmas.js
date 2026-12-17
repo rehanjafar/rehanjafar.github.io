@@ -2,7 +2,7 @@
 function dressChristmasNeighborhood(p,houses,crowns){
  const decor=G(p), bulbs=[], snow='#eef7ff', pine='#244d3d', gold='#ffcf73', ruby='#a43b3b';
  decor.name='Christmas decorations';
- const lamp=(parent,x,y,z,r=.074,color=0xffdd99)=>bulbs.push({parent,x,y,z,r,color});
+ const lamp=(parent,x,y,z,r=.074,color=0xffdd99,twinkle=false)=>bulbs.push({parent,x,y,z,r,color,twinkle});
  const deck=z=>.082+.67*Math.cos(z*Math.PI/15);
  const bridge=G(decor,12,0,-11.5);
  for(const x of [-1.15,1.15]){
@@ -28,8 +28,8 @@ function dressChristmasNeighborhood(p,houses,crowns){
   C(tree,i%2?'#bfd7cc':snow,0,y+.51,0,.042,r*.53,.42,13);
   for(let j=0;j<10;j++){
    const a=j*Math.PI/5+i*.52;
-   lamp(tree,Math.cos(a)*r*.94,y-.025,Math.sin(a)*r*.94,.063,j%5===1?0xf56750:0xffdd99);
-   if(j%3===0)S(tree,j%2?gold:ruby,Math.cos(a)*r*.79,y+.16,Math.sin(a)*r*.79,.105,.095,.10);
+   lamp(tree,Math.cos(a)*r*.94,y-.025,Math.sin(a)*r*.94,.063,j%5===1?0xf56750:0xffdd99,true);
+   if(j%3===0)lamp(tree,Math.cos(a)*r*.82,y+.16,Math.sin(a)*r*.82,.104,j%2?0xffbc4a:0xec574c,true);
   }
  }
  const star=new Q.Shape();
@@ -111,8 +111,19 @@ function dressChristmasNeighborhood(p,houses,crowns){
   points.setMatrixAt(i,dummy.matrix);points.setColorAt(i,new Q.Color(color));
  }
  points.name='Warm Christmas lights';p.add(points);
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const twinkles=bulbs.map((b,i)=>({...b,i})).filter(b=>b.twinkle),c=new Q.Color();
+  anim(t=>{
+   for(const b of twinkles){
+    const pulse=Math.pow(.5+.5*Math.sin(t*(1.2+(b.i%7)*.21)+b.i*2.399),10);
+    points.setColorAt(b.i,c.setHex(b.color).multiplyScalar(.64+.62*pulse));
+   }
+   points.instanceColor.needsUpdate=true;
+  });
+ }
  addNeighborhoodSnow(p);
  addWinterWildlife(p);
+ addSantaFlyover(p);
 }
 
 function addNeighborhoodSnow(p){
@@ -120,7 +131,7 @@ function addNeighborhoodSnow(p){
  const count=matchMedia('(pointer: coarse)').matches?155:264,rand=rng(1217);
  const flake=new Q.InstancedMesh(new Q.IcosahedronGeometry(1,0),new Q.MeshBasicMaterial({color:0xfff5e9}),count);
  flake.name='Falling snow';flake.frustumCulled=false;p.add(flake);
- const samples=Array.from({length:count},()=>[rand()*51-25.5,rand()*44-22,rand()*12,.61+rand()*.66,.034+rand()*.061,rand()*Math.PI*2]);
+ const samples=Array.from({length:count},()=>[rand()*57-28.5,rand()*49-24.5,rand()*12,.61+rand()*.66,.034+rand()*.061,rand()*Math.PI*2]);
  const o=new Q.Object3D();
  anim(t=>{
   const rally=!!activity?.strafe;
