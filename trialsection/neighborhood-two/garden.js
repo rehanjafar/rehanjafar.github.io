@@ -19,7 +19,7 @@ function garden(p){
  B(p,sand,23,.011,-10.9,2.45,.029,19.7)
  for(let a of [-23,-13,-2,5,19,24])for(let b of [-3.12,3.12])lamp(p,a,b)
  const firstHome=p.children.length;homes(p);const houses=p.children.slice(firstHome);reflectNeighborhoodWindows(houses);
- park(p);addWinterParkShoulders(p);reflectNeighborhoodPond(pond(p));
+ park(p);addWinterParkShoulders(p);const water=pond(p);reflectNeighborhoodPond(water);addPondIce(water);
  for(let x of [21.9,24.1])C(p,'#684830',x,1,-2.1,.065,.065,2)
  B(p,'#215653',23,1.62,-2.1,3.55,.84,.12,.06)
  txt(p,'SANTA MONICA  →',23,1.62,-2.035,3.3,.56,'#215653','#ffeacc')
