@@ -1,6 +1,6 @@
 function garden(p){
  const rand=rng(93),grass='#aebd63',sand='#e8cfaa'
- sea(p,-1.35,false)
+ neighborhoodWater(p,-1.35)
  B(p,'#bc9772',0,-1.36,0,54,2.4,46,1.05)
  B(p,grass,0,-.31,0,53.9,.62,45.9,.29)
  for(let s of [-1,1]){

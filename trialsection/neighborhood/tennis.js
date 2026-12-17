@@ -10,7 +10,7 @@ function playNeighborhoodTennis(){
  bat.rotation.y=1.55;
  const mark=G(scene);
  const rim=T(mark,'#fff1bc',0,.075,0,.28,.025);rim.rotation.x=-Math.PI/2;
- const center=13,playerX=10.15,oppX=21,lanes=[-1.4,1.5,-.95,1.2,-1.62];
+ const center=13,playerX=10.15,oppX=21,lanes=[1.4,-1.5,.95,-1.2,1.62];
  let hits=0,shot=0,progress=0,outbound=false,lane=center+lanes[0];
  const nearBall=()=>Math.abs(pz-lane)<.62;
  const inWindow=()=>progress>=.82&&progress<=1.04;
