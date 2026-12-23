@@ -32,7 +32,7 @@
       const a=i*tau/100, n=hash(i,j), ca=Math.cos(a), sa=Math.sin(a);
       const pattern=Math.sin(a*2.1+t*12)+Math.cos(a*3.3-t*17)+.53*Math.sin(a*5+31*t);
       const white=pattern<.24||t<.042;
-      pts.push({x:curve(t)+r*ca,y,z:sa*r*.64,t,shade:.5+.5*sa,n,color:white?[246,230,190]:pattern>1.7?[180,78,44]:[244,140,63]});
+      pts.push({x:curve(t)+r*ca,y,z:sa*r*.64,t,shade:.5+.5*sa,n,nx:ca,nz:sa,color:white?[246,230,190]:pattern>1.7?[180,78,44]:[244,140,63]});
     }
   }
   // The fins and forked tail are separate thin surfaces, not painted stripes.
@@ -63,17 +63,30 @@
     const a=Math.sin(drift)*.63+yaw, c=Math.cos(a),s=Math.sin(a);
     const pc=Math.cos(pitch),ps=Math.sin(pitch);
     ctx.clearRect(0,0,288,318);
+    // Soft, elliptical reflected light under the point cloud.
+    ctx.save();ctx.translate(145,216);ctx.scale(1,.45);
+    const contact=ctx.createRadialGradient(0,0,2,0,0,105);
+    contact.addColorStop(0,'#0b14176a');contact.addColorStop(1,'#0b141700');
+    ctx.fillStyle=contact;ctx.fillRect(-105,-105,210,210);ctx.restore();
     const rings=ctx.createRadialGradient(145,216,8,145,216,96);
     rings.addColorStop(0,'#a7aa8f22');rings.addColorStop(1,'#a7aa8f00');
     ctx.fillStyle=rings;ctx.fillRect(38,112,214,194);
     const cloud=visiblePoints.map(p=>{
       const flex=Math.sin(phase*3+p.t*5)*11*Math.max(0,p.t-.16), x=p.x+flex;
       const depth=p.z*c-x*s;
-      return {p,x:x*c+p.z*s,y:p.y*pc-depth*ps,z:depth*pc+p.y*ps};
+      const nx=p.nx===undefined?0:p.nx*c+p.nz*s;
+      const nz=p.nz===undefined?.65:(p.nz*c-p.nx*s)*pc;
+      return {p,x:x*c+p.z*s,y:p.y*pc-depth*ps,z:depth*pc+p.y*ps,nx,nz};
     }).sort((a,b)=>a.z-b.z);
     for(const q of cloud){
-      const p=q.p, f=.58+p.shade*.28+Math.min(.17,Math.max(-.14,q.z*.004))+.13*p.n;
-      ctx.fillStyle='rgb('+p.color.map(v=>Math.min(255,Math.round(v*f))).join(',')+')';
+      // Rotate normals with the fish; directional diffuse plus restrained roughness-dependent specular.
+      const p=q.p, diffuse=Math.max(0,-.48*q.nx+.87*q.nz);
+      const roughness=p.nx===undefined?.82:.43+.37*p.n;
+      const glint=Math.pow(Math.max(0,-.25*q.nx+.97*q.nz),8+18*(1-roughness))*(1-roughness);
+      const rim=p.nx===undefined?0:Math.pow(1-Math.min(1,Math.abs(q.nz)),3)*.09;
+      const f=.54+.38*diffuse+.17*p.n+rim;
+      // Filmic-style highlight shoulder; retains the original warm palette without clipping.
+      ctx.fillStyle='rgb('+p.color.map(v=>{const lit=v*f+glint*72;return Math.round(lit>205?205+50*(1-Math.exp(-(lit-205)/50)):lit)}).join(',')+')';
       const x=Math.round((145+q.x+q.y*.23)/2)*2,y=Math.round((147+q.y-q.x*.14+q.z*.08)/2)*2;
       ctx.fillRect(x,y,p.n>.6?2:1,2);
     }
@@ -150,3 +163,4 @@
   }
   afterPaint();
 })();
+

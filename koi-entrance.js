@@ -31,7 +31,10 @@
     const eye=solid&&((x-189)**2+(y-19)**2<56||(x-188)**2+(y+20)**2<49);
     const patch=solid&&isIn(patches,x,y);
     const lane=Math.sin((x+y*.65)*.38)*Math.cos(y*.36);
-    const phase=clamp(.38+(solid?.23:.03)-Math.abs(y)*.002+(b-.5)*.55+lane*.14);
+    // Directional illumination of the original particle silhouette.
+    const curvature=Math.sqrt(Math.max(0,1-(y/65)**2));
+    const light=solid?.17*curvature-.13*y/68:.12*Math.sin(x*.026+y*.045);
+    const phase=clamp(.38+(solid?.23:.03)-Math.abs(y)*.002+(b-.5)*.55+lane*.14+light);
     particles.push({x,y,a,b,c,glyph:eye?'@':chars[Math.min(chars.length-1,Math.floor(phase*chars.length))],
       ink:eye?'#2a2726':(solid?(patch?warm:ivory):fin)[Math.min(4,Math.floor((phase+.14)*5))],
       cloud:'.,:;+=*x'[ii%8],
@@ -48,7 +51,7 @@
     ctx.setTransform(dpr,0,0,dpr,0,0);
     field.width=Math.ceil(w);field.height=Math.ceil(h);
     const grey=bg.createRadialGradient(w*.48,h*.45,0,w*.48,h*.45,Math.hypot(w,h)*.65);
-    grey.addColorStop(0,'#4c4d4e');grey.addColorStop(.46,'#3c3d3e');grey.addColorStop(1,'#252627');
+    grey.addColorStop(0,'#505653');grey.addColorStop(.46,'#3c4140');grey.addColorStop(1,'#252829');
     bg.fillStyle=grey;bg.fillRect(0,0,w,h);
     // Paint the grey character texture only on resize, not on every frame.
     const step=w<500?15:19;
@@ -106,3 +109,4 @@
   deadline=setTimeout(reveal,duration-fade);
   draw(t0);
 })();
+

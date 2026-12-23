@@ -8,7 +8,7 @@ let palette=[];
 const initial={yaw:-.40,pitch:.67};
 let {yaw,pitch}=initial,range=90,snap=window.REEF_SNAPSHOT, days=[],selected=0,hover=null,faces=[],frame=0,gesture=null,dimensions={w:0,h:0};
 function shading(hex,m){
-  return '#'+[1,3,5].map(i=>Math.round(parseInt(hex.slice(i,i+2),16)*m).toString(16).padStart(2,'0')).join('');
+  return '#'+[1,3,5].map(i=>Math.min(255,Math.max(0,Math.round(parseInt(hex.slice(i,i+2),16)*m))).toString(16).padStart(2,'0')).join('');
 }
 function cellColor(n){return palette[n>7?4:n>4?3:n>2?2:n?1:0]}
 function setRange(n,keep=false){
@@ -56,6 +56,8 @@ function draw(){
  const pr=(x,y,z=0)=>screen(raw(x,y,z));
  function poly(p,fill,stroke){ctx.beginPath();ctx.moveTo(...p[0]);for(const m of p.slice(1))ctx.lineTo(...m);ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke()}}
  const base=[[-halfX-.45,-3.95],[halfX+.22,-3.95],[halfX+.22,3.78],[-halfX-.45,3.78]].map(([x,y])=>pr(x,y,-.08));
+ // Surface gradient and a soft base shadow give depth without altering any column height or colour bin.
+ ctx.save();ctx.shadowColor='#11242f38';ctx.shadowBlur=14;ctx.shadowOffsetY=5;poly(base,color('--plate'),null);ctx.restore();
  poly(base,color('--plate'),grid);
  ctx.lineWidth=.65;ctx.strokeStyle=grid;ctx.beginPath();
  for(let i=1;i<cols;i++){const x=i-halfX-.11;ctx.moveTo(...pr(x,-3.75,-.06));ctx.lineTo(...pr(x,3.60,-.06))}
@@ -64,8 +66,15 @@ function draw(){
  faces=[];
  for(const b of boxes.sort((a,b)=>a.dep-b.dep)){
    const p=b.pts.map(screen),color=cellColor(b.d.n),active=b.i===selected,hot=b.i===hover;
-   for(const [side,m] of [[side1,.59],[side2,.76],[ [4,5,6,7],1]]){
-     const f=side.map(i=>p[i]);poly(f,m===1?color:shading(color,m),m===1&&(active||hot)?highlight:null);faces.push({f,i:b.i});
+   for(const [side,m] of [[side1,.68],[side2,.84],[[4,5,6,7],1]]){
+     const f=side.map(i=>p[i]);
+     let material=color;
+     if(m!==1){
+       const bottom=(f[0][1]+f[1][1])*.5,top=(f[2][1]+f[3][1])*.5;
+       const g=ctx.createLinearGradient(0,top,0,bottom);
+       g.addColorStop(0,shading(color,m));g.addColorStop(1,shading(color,m*.73));material=g;
+     }
+     poly(f,material,m===1&&(active||hot)?highlight:null);faces.push({f,i:b.i});
    }
  }
  const pos=boxes.find(b=>b.i===(hover??selected));if(pos){
@@ -134,3 +143,4 @@ async function refresh(){
  }catch{showStatus('Saved snapshot · '+snap.asOf+' · live API unavailable')}
 }
 setRange(90);showStatus('Saved snapshot · '+snap.asOf+' · checking for updates');refresh();
+

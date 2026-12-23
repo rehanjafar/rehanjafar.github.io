@@ -221,7 +221,10 @@
     const curve=(x1,y1,x2,y2,x3,y3)=>ctx.bezierCurveTo(x1,y(x1,y1),x2,y(x2,y2),x3,y(x3,y3));
     const q=(x1,y1,x2,y2)=>ctx.quadraticCurveTo(x1,y(x1,y1),x2,y(x2,y2));
     const flare=Math.sin(f.stroke-1.3)*2.7+Math.abs(f.turnRate)*1.8;
-    ctx.fillStyle=f.ink+'a8';
+    // Translucent fins: darker roots, lit edges; no extra animation pass.
+    const membrane=ctx.createLinearGradient(-46,-16,4,13);
+    membrane.addColorStop(0,f.spots+'75');membrane.addColorStop(.52,f.ink+'b8');membrane.addColorStop(1,f.ink+'55');
+    ctx.fillStyle=membrane;
     ctx.beginPath();move(-17,0);
     curve(-28,-3,-34,-13,-48,-13);q(-44,-1,-37,2);
     q(-44,9,-45,13);curve(-33,10,-23,4,-17,0);
@@ -230,15 +233,21 @@
     ctx.beginPath();move(25,0);
     curve(21,-10,6,-11,-5,-7);curve(-15,-4,-23,-2,-31,0);
     curve(-23,3,-15,6,-5,8);curve(7,11,21,10,25,0);
+    // Approximate depth and curvature with a bounded soft shadow and directional material gradient.
+    ctx.shadowColor='#0b1416a0';ctx.shadowBlur=5;ctx.shadowOffsetY=3;
     const glaze=ctx.createLinearGradient(0,-10,0,11);
-    glaze.addColorStop(0,f.spots);glaze.addColorStop(.45,f.ink);glaze.addColorStop(1,f.spots);
-    ctx.fillStyle=glaze;ctx.fill();ctx.clip();
+    glaze.addColorStop(0,f.ink);glaze.addColorStop(.25,f.spots);glaze.addColorStop(.55,f.ink);glaze.addColorStop(1,'#344343');
+    ctx.fillStyle=glaze;ctx.fill();ctx.shadowBlur=0;ctx.shadowOffsetY=0;ctx.clip();
     for(let x=-24;x<23;x+=2.6)for(let v=-7;v<=7;v+=2.4){
       const n=Math.sin(x*1.37+v*3.23+f.phase)+Math.cos(x*.42-v*.73);
       if(n<.1)continue;
       ctx.fillStyle=n>1.1?f.spots:'#e0d8bf88';
       ctx.fillRect(x,y(x,v),n>1.1?1.8:1,1.7);
+      // Texture-driven glints on the upward-facing side, not uniform gloss.
+      if(v<0&&n>1.35){ctx.fillStyle='#f5e5cc80';ctx.fillRect(x,y(x,v)-.45,1.3,.55);}
     }
+    const rim=ctx.createLinearGradient(0,-10,0,10);rim.addColorStop(0,'#f4e6ce66');rim.addColorStop(.5,'#ffffff00');rim.addColorStop(1,'#0e252940');
+    ctx.strokeStyle=rim;ctx.lineWidth=1.15;ctx.stroke();
     ctx.fillStyle='#212526';ctx.fillRect(18,y(18,-3),1.9,1.9);ctx.fillRect(18,y(18,3),1.9,1.9);
     ctx.restore();
   }
@@ -295,6 +304,9 @@
       ctx.globalAlpha=.22*fade*clear*(1-p)**1.5;
       ctx.strokeStyle='#a5c2b4';ctx.lineWidth=.85;ctx.beginPath();
       ctx.ellipse(d.x,d.y,r,r*.72,0,0,tau);ctx.stroke();
+      // Opposing light/dark ripple arcs suggest a refracting surface.
+      ctx.globalAlpha*=.55;ctx.strokeStyle='#dce6d1';ctx.beginPath();
+      ctx.ellipse(d.x,d.y-.7,r,r*.72,0,Math.PI*1.08,Math.PI*1.84);ctx.stroke();
     }
     ctx.globalAlpha=1;
   }
@@ -367,3 +379,4 @@
   }
   document.fonts?.ready.then(invalidate);
 })();
+
