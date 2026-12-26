@@ -16,7 +16,8 @@ function stop(){
 window.addEventListener('blur',stop);document.addEventListener('visibilitychange',stop);
 function resize(){
  const w=canvas.clientWidth,h=Math.max(1,canvas.clientHeight);
- renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.45:1.75,Math.sqrt(2800000/(w*h))));
+ const pixelRatio=Math.min(devicePixelRatio,mobile?1.45:1.75,Math.sqrt(2800000/(w*h)));
+ renderer.setPixelRatio(current?.id==='room'?Math.min(pixelRatio,mobile?.90:.72):pixelRatio);
  renderer.setSize(w,h,false);
  if(current){current.camera.aspect=w/h;current.camera.updateProjectionMatrix()}
 }
@@ -105,7 +106,7 @@ function build(id){
   update:fn=>s.ticks.push(fn),onDispose:fn=>s.cleanup.push(fn),key:code=>keys.has(code),
   setSpawn(x,z,yaw=0,y){s.spawn=[x,z,yaw,y];s.yaw=yaw},
   setView(distance,pitch=s.pitch,yaw=s.yaw){Object.assign(s,{distance,pitch,yaw});s.pan.setScalar(0)},
-  setGround(fn){s.ground=fn},setBounds(...b){s.bounds=b},
+  setGround(fn){s.ground=fn},setBounds(...b){s.bounds=b},setAvatarVisible(visible){s.avatarHidden=!visible},
  };
  return s;
 }
@@ -116,10 +117,10 @@ async function go(id){
  loading.hidden=false;loading.textContent='Opening '+names[id]+'…';near=null;action.hidden=true;
  let s;
  try{
-  const mod=await import('./scenes/'+id+'.js');if(token!==revision)return;
+  const mod=await import(id==='room'?'./scenes/room.js?v=room-ambience':'./scenes/'+id+'.js');if(token!==revision)return;
   s=build(id);await mod.default(s.ctx);
   if(token!==revision){dispose(s);return}
-  dispose(current);current=s;resize();s.teleport(s.spawn[0],s.spawn[1],s.yaw,s.spawn[3]);
+  dispose(current);current=s;document.body.dataset.place=id;resize();s.teleport(s.spawn[0],s.spawn[1],s.yaw,s.spawn[3]);
   s.defaults=[s.distance,s.pitch,s.yaw];
   if(bike)toggle();$('#ride').hidden=id==='room';
   $('#place').textContent=names[id];$('#num').textContent='0'+(Object.keys(names).indexOf(id)+1);
@@ -173,7 +174,7 @@ function cameraStep(s){
  }
  camera.position.copy(center).addScaledVector(ray.direction,len);
  if(len<distance-.3)camera.lookAt(center);else camera.lookAt(center.add(pan));
- player.visible=len>.72;
+ player.visible=!s.avatarHidden&&len>.72;
  sky.position.copy(camera.position);
  sun.target.position.copy(player.position).round();sun.position.set(-74,27,-74).add(sun.target.position);
 }
@@ -250,7 +251,7 @@ function walk(s,dt){
  const n=Math.hypot(x,z),p=s.player.position;
  const riding=s.id!=='room'&&(bike||!!held('ShiftLeft','ShiftRight')),speed=(riding?9:3.9)*Math.min(1,n);
  if(n>.04){
-  $('#hint').hidden=true;s.pan.multiplyScalar(Math.exp(-dt*8));
+  s.avatarHidden=false;$('#hint').hidden=true;s.pan.multiplyScalar(Math.exp(-dt*8));
   const a=Math.atan2(x,-z)+s.yaw;s.player.rotation.y=-a;
   const steps=Math.ceil(speed*dt/.13),d=speed*dt/steps;
   for(let i=0;i<steps;i++){step(s,p.x+d*Math.sin(a),p.z);step(s,p.x,p.z-d*Math.cos(a))}
