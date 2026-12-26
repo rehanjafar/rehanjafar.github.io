@@ -40,3 +40,10 @@ section [aria-current]{background:#fff1;color:#ffce95}
 #hint{display:none}
 }
 @media(max-height:450px){#action{bottom:var(--bottom);max-width:50vw}}
+
+/* Independent room palette: retro sampling applies to the world canvas only. */
+body[data-place="room"] #world{image-rendering:pixelated}
+#room-ambience{position:fixed;left:var(--left);bottom:var(--bottom);display:flex;gap:7px;z-index:2}
+#room-ambience button{background:var(--smoke);color:#fff7de;border:1px solid #fff3;padding:0 14px;font-size:13px;min-height:42px;backdrop-filter:blur(10px)}
+#room-ambience button:hover{background:#403735}
+@media(any-pointer:coarse),(max-width:700px){#room-ambience{bottom:calc(var(--bottom) + 112px);gap:5px}#room-ambience button{padding:0 11px;font-size:12px}}
