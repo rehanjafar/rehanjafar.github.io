@@ -79,7 +79,7 @@ L("2.4","Conditional probability, trees & Bayes","55 min","Update probabilities 
  Q("P(A∩B)=.18, P(B)=.6. P(A|B)?",.3,"Restrict to B.",".18/.6=.3."),
  Q("P(A)=.3 and P(B|A)=.8. P(A∩B)?",.24,"Multiply along the branch.",".3×.8=.24."),
  Q("30% of packages use route A with late rate .2; rest use route B with late rate .1. Overall late probability?",.13,"Weighted sum by route.",".3×.2+.7×.1=.13."),
- Q("In the preceding package model, P(A|late)?",.06/.13,"Divide A-and-late by total late.",".06/.13≈.4615.")
+ Q("30% of packages use route A (late rate .2); the remaining 70% use route B (late rate .1). P(A|late)?",.06/.13,"Divide A-and-late by total late.",".06/.13≈.4615.")
  ]),
 L("3.1","Random variables, PMFs & CDFs","40 min","Turn outcomes into numerical random variables and compute distribution functions.","discrete",[
  B("Random variable versus outcome","A random variable X maps each outcome to a real number. Distinct outcomes may map to the same value. A discrete X takes finite or countably many values, called its support."),
@@ -153,7 +153,7 @@ L("3.5c","Geometric & negative binomial","40 min","Model failures before a targe
  Q("Geo(.3): P(X≥2)?",.49,"At least two failures first.",".7²=.49.")
  ]),
 L("3.5d","Poisson arrivals & rare events","35 min","Recognize count-rate problems and scale time intervals.","dist:poisson",[
- B("Poisson distribution","X~Poi(μ) models a count in a fixed interval under a suitable constant-rate independent-increment process. μ is expected count in that interval; the support is all nonnegative integers.","P(X=x)=e⁻ᵘμˣ/x!; E[X]=Var(X)=μ; M(t)=exp[μ(eᵗ−1)]"),
+ B("Poisson distribution","X~Poi(μ) models a count in a fixed interval under a suitable constant-rate independent-increment process. μ is expected count in that interval; the support is all nonnegative integers.","P(X=x)=exp(−μ) μˣ/x!; E[X]=Var(X)=μ; M(t)=exp[μ(eᵗ−1)]"),
  B("Rate versus mean","If events arrive at average rate λ per unit time, the mean for length t is μ=λt. Adjust units first. Counts in disjoint intervals of a homogeneous Poisson process are independent."),
  B("Poisson approximation to binomial","When n is large and p small, Bin(n,p) can resemble Poi(np). Preserve the exact binomial when exact answers are required. Poisson has unbounded support; binomial does not."),
  B("Sums","Independent Poisson counts add to another Poisson with mean equal to the sum of their means. This follows from multiplication of the MGFs.")
@@ -170,8 +170,8 @@ L("4.1","Joint, marginal & conditional distributions","45 min","Read a joint pro
  B("Independence","X and Y are independent precisely when every cell equals the product of its marginals. One matching cell alone need not prove it for arbitrary tables. For a function of two variables, sum masses over all pairs mapping to the target.")
  ],["Joint probabilities (X rows, Y columns): row 0 = [.1,.3], row 1 = [.2,.4]. Find P(X=1|Y=1).","P(Y=1)=.3+.4=.7. Joint P(1,1)=.4. Conditional=.4/.7=4/7."],"Normalize by the conditioning variable's marginal, not by the total of the row you are predicting.",[
  Q("Table [[.1,.2],[.3,.4]]. P(X=0)?",.3,"Sum row 0.",".1+.2=.3."),
- Q("Same table. P(Y=0|X=1)?",3/7,"Divide joint .3 by row total .7.","3/7≈.4286."),
- Q("Same table. Are X and Y independent?","No","Compare cell .1 to .3×.4.",".1≠.12.",["Yes","No"])
+ Q("Joint table [[.1,.2],[.3,.4]], rows X and columns Y. P(Y=0|X=1)?",3/7,"Divide joint .3 by row total .7.","3/7≈.4286."),
+ Q("Joint table [[.1,.2],[.3,.4]], rows X and columns Y. Are X and Y independent?","No","Compare cell .1 to .3×.4.",".1≠.12.",["Yes","No"])
  ]),
 L("4.2","Multinomial distribution","30 min","Extend the binomial to multiple outcome categories.","multinomial",[
  B("Model","Repeat n independent trials. Each trial belongs to one of k categories with probabilities p₁,…,pₖ summing to 1. Xᵢ counts occurrences of category i and the counts sum to n."),
@@ -179,7 +179,7 @@ L("4.2","Multinomial distribution","30 min","Extend the binomial to multiple out
  B("Marginals and covariance","Each individual category count is Bin(n,pᵢ). Distinct category counts are dependent because the total is fixed. Cov(Xᵢ,Xⱼ)=−npᵢpⱼ for i≠j. Combining categories adds their probabilities.")
  ],["Five independent requests: A with .2, B with .3, C with .5. P(1 A,2 B,2 C)?","5!/(1!2!2!) × .2 × .3² × .5² = 30×.2×.09×.25=.135."],"Independent trials do not imply independent category counts from those same trials.",[
  Q("MN(10; .2,.3,.5). E[X₂]?",3,"Marginal is Bin(10,.3).","10×.3=3."),
- Q("Same model. Cov(X₁,X₂)?",-.6,"−np₁p₂.","−10×.2×.3=−.6."),
+ Q("MN(10; .2,.3,.5). Cov(X₁,X₂)?",-.6,"−np₁p₂.","−10×.2×.3=−.6."),
  Q("Three trials, categories .2,.3,.5. P(one of each)?",.18,"3! orderings.","6×.2×.3×.5=.18.")
  ]),
 L("4.3","Covariance & correlation","40 min","Measure linear association and work with joint expectations.","joint",[
@@ -251,8 +251,8 @@ L("5.3","Continuous expectation, variance & MGFs","40 min","Calculate continuous
  B("Expected transformed value","You usually do not need the entire distribution of g(X) just to compute its mean. Integrate against the original density. This avoids an often tedious change of variables.")
  ],["X has density f(x)=3x² for 0<x<1. Compute mean and variance.","E[X]=∫₀¹3x³ dx=3/4. E[X²]=∫₀¹3x⁴ dx=3/5. Var=3/5−9/16=3/80=.0375."],"When integrating a power xᵏ, increase the exponent by one and divide by the new exponent.",[
  Q("f(x)=2x on (0,1). E[X]?",2/3,"Integrate 2x².","2/3."),
- Q("Same density. E[X²]?",.5,"Integrate 2x³.","1/2."),
- Q("Same density. Variance?",1/18,"1/2−(2/3)².","1/18.")
+ Q("For f(x)=2x on (0,1), E[X²]?",.5,"Integrate 2x³.","1/2."),
+ Q("For f(x)=2x on (0,1), variance?",1/18,"1/2−(2/3)².","1/18.")
  ]),
 L("5.4a","Uniform & exponential distributions","40 min","Model intervals and continuous waiting times.","dist:exponential",[
  B("Continuous uniform","X~U(a,b) has constant density 1/(b−a) within its support; probabilities are lengths divided by total length. Mean is midpoint, variance is squared length divided by twelve.","f(x)=1/(b−a); μ=(a+b)/2; σ²=(b−a)²/12"),
@@ -284,7 +284,7 @@ L("5.5","Central limit theorem & normal approximation","55 min","Approximate sum
  B("Exam workflow","Identify whether the problem asks for Sₙ, X̄, an exact distribution, or an approximation. Compute the correct mean and variance, apply a half-unit correction only for discrete counts, standardize, and explicitly label approximate answers.")
  ],["100 independent task durations each have mean 12 and SD 4. Approximate P(average exceeds 12.8).","X̄ has mean 12 and SD 4/10=.4. z=(12.8−12)/.4=2. The CLT gives right tail ≈.0228."],"Use σ/√n for the mean, σ√n for the sum, and σ for an individual observation.",[
  Q("n=64 iid variables, mean 5, variance 16. SD of sample mean?",.5,"4/√64.","4/8=.5."),
- Q("Same sample. E[sum]?",320,"nμ.","64×5=320."),
+ Q("n=64 iid variables each have mean 5 and variance 16. E[sum]?",320,"nμ.","64×5=320."),
  Q("Normal approximation to P(Bin(n,p)≤30) uses which cutoff?",30.5,"Include half the unit above 30.","30.5."),
  Q("CLT says which quantity becomes approximately normal?","Standardized sum","The underlying samples need not be normal.","Standardized sums (and means) converge in distribution.",["Each individual observation","Standardized sum","Sample variance"])
  ])

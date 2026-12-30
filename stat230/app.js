@@ -30,7 +30,7 @@ const formulas=[
  ["Bounds","P(X≥a)≤E[X]/a (X≥0); P(|X−μ|≥d)≤σ²/d²","Bounds, not exact probabilities. a,d>0."],
  ["Continuous PDF / CDF","F(x)=∫₋∞ˣ f(u)du; P(a<X≤b)=F(b)−F(a)","PDF integrates to 1; P(X=x)=0."],
  ["Transformation","fᵧ(y)=fₓ(g⁻¹(y))·|(g⁻¹)′(y)|","Monotone differentiable map; add inverse branches if needed."],
- ["CLT","Z≈(Sₙ−nμ)/(σ√n)=(X̄−μ)/(σ/√n)","iid finite positive variance; for large n, approximate by N(0,1)."],
+ ["CLT","Zₙ=(Sₙ−nμ)/(σ√n)=(X̄−μ)/(σ/√n); Zₙ → N(0,1)","iid finite positive variance; for large n, approximate by N(0,1)."],
  ["Total expectation","E[X]=Σᵧ E[X|Y=y]P(Y=y)","Total variance = expected conditional variance + variance of conditional mean."]
 ];
 const distrows=[
