@@ -1,0 +1,249 @@
+{
+  "papers": [
+    {
+      "id": "quiz",
+      "title": "Cumulative practice quiz",
+      "type": "Quiz",
+      "minutes": 35,
+      "marks": 20,
+      "questionCount": 5,
+      "file": "quiz.pdf",
+      "keyFile": "quiz-key.pdf",
+      "keyLabel": "Worked key"
+    },
+    {
+      "id": "mock-exam",
+      "title": "Full-course mock examination",
+      "type": "Mock exam",
+      "minutes": 120,
+      "marks": 60,
+      "questionCount": 11,
+      "file": "mock-exam.pdf",
+      "keyFile": "mock-exam-key.pdf",
+      "keyLabel": "Worked key"
+    },
+    {
+      "id": "paper-03",
+      "title": "The accumulation notebook",
+      "type": "chapter quiz",
+      "minutes": 35,
+      "marks": 30,
+      "questionCount": 5,
+      "file": "paper-03.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 2",
+      "keyPage": 2
+    },
+    {
+      "id": "paper-04",
+      "title": "An integration toolbox",
+      "type": "chapter quiz",
+      "minutes": 40,
+      "marks": 30,
+      "questionCount": 5,
+      "file": "paper-04.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 4",
+      "keyPage": 4
+    },
+    {
+      "id": "paper-05",
+      "title": "Approximation and limits",
+      "type": "chapter quiz",
+      "minutes": 40,
+      "marks": 30,
+      "questionCount": 5,
+      "file": "paper-05.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 6",
+      "keyPage": 6
+    },
+    {
+      "id": "paper-06",
+      "title": "Geometry, work and slices",
+      "type": "chapter quiz",
+      "minutes": 40,
+      "marks": 30,
+      "questionCount": 5,
+      "file": "paper-06.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 8",
+      "keyPage": 8
+    },
+    {
+      "id": "paper-07",
+      "title": "Reading and solving ODEs",
+      "type": "chapter quiz",
+      "minutes": 40,
+      "marks": 30,
+      "questionCount": 5,
+      "file": "paper-07.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 10",
+      "keyPage": 10
+    },
+    {
+      "id": "paper-08",
+      "title": "Deciding convergence",
+      "type": "chapter quiz",
+      "minutes": 45,
+      "marks": 30,
+      "questionCount": 5,
+      "file": "paper-08.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 12",
+      "keyPage": 12
+    },
+    {
+      "id": "paper-09",
+      "title": "Taylor models and intervals",
+      "type": "chapter quiz",
+      "minutes": 45,
+      "marks": 30,
+      "questionCount": 5,
+      "file": "paper-09.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 14",
+      "keyPage": 14
+    },
+    {
+      "id": "paper-10",
+      "title": "Checkpoint I: from samples to integrals",
+      "type": "cumulative test",
+      "minutes": 60,
+      "marks": 42,
+      "questionCount": 7,
+      "file": "paper-10.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 16",
+      "keyPage": 16
+    },
+    {
+      "id": "paper-11",
+      "title": "Checkpoint II: building continuous models",
+      "type": "cumulative test",
+      "minutes": 65,
+      "marks": 42,
+      "questionCount": 7,
+      "file": "paper-11.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 18",
+      "keyPage": 18
+    },
+    {
+      "id": "paper-12",
+      "title": "Checkpoint III: infinite processes",
+      "type": "cumulative test",
+      "minutes": 70,
+      "marks": 42,
+      "questionCount": 7,
+      "file": "paper-12.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 20",
+      "keyPage": 20
+    },
+    {
+      "id": "paper-13",
+      "title": "Full mock A: accumulation and structure",
+      "type": "mock exam",
+      "minutes": 105,
+      "marks": 60,
+      "questionCount": 10,
+      "file": "paper-13.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 22",
+      "keyPage": 22
+    },
+    {
+      "id": "paper-14",
+      "title": "Full mock B: interpreting models",
+      "type": "mock exam",
+      "minutes": 105,
+      "marks": 60,
+      "questionCount": 10,
+      "file": "paper-14.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 25",
+      "keyPage": 25
+    },
+    {
+      "id": "paper-15",
+      "title": "Full mock C: methods and counterexamples",
+      "type": "mock exam",
+      "minutes": 110,
+      "marks": 60,
+      "questionCount": 10,
+      "file": "paper-15.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 28",
+      "keyPage": 28
+    }
+  ],
+  "sources": [
+    {
+      "title": "University course description (official archived calendar)",
+      "url": "https://ucalendar.uwaterloo.ca/2324/COURSE/course-MATH.html",
+      "note": "Historical course scope; search the page for MATH 138."
+    },
+    {
+      "title": "Waterloo Senate curriculum revision, May 2024",
+      "url": "https://uwaterloo.ca/secretariat/sites/default/files/uploads/documents/suc-2024-05-14-agenda-package-open.pdf#page=58",
+      "note": "Proposed Fall 2025 revision adds Taylor polynomials/theorem/Big-O and removes parametric curves from the core."
+    },
+    {
+      "title": "Stephen New · MATH 138 Fall 2024 course archive",
+      "url": "https://www.math.uwaterloo.ca/~snew/MATH138/index.html",
+      "note": "Historical course archive with lecture notes and assessments. Do not assume the assessment scheme applies in Winter 2027."
+    },
+    {
+      "title": "Stephen New · chapter notes and exercises",
+      "url": "https://www.math.uwaterloo.ca/~snew/MATH138/Notes/index.html",
+      "note": "Fall 2024 instructor materials group integration, applications, ODEs, series and power series by topic; historical notes also contain a parametric/polar chapter, not treated here as core."
+    },
+    {
+      "title": "Barbara Forrest · Waterloo Calculus 2 lecture index",
+      "url": "https://www.math.uwaterloo.ca/~baforres/UCM138/Lectures/BarbsM138Lectures.html",
+      "note": "Video and course-note links for personal learning, subject to the authors' terms."
+    },
+    {
+      "title": "OpenStax · Calculus Volume 2",
+      "url": "https://openstax.org/books/calculus-volume-2/pages/preface",
+      "note": "Open textbook with supplementary explanation and exercises."
+    },
+    {
+      "title": "Zack Cramer · MATH 138 notes",
+      "url": "https://www.math.uwaterloo.ca/~zcramer/",
+      "note": "Independent Waterloo instructor resource, linked to the original."
+    },
+    {
+      "title": "Waterloo course outlines",
+      "url": "https://uwaterloo.ca/math/about/teaching/guidelines-instructors",
+      "note": "Your own Winter 2027 instructor outline supersedes this prep guide."
+    },
+    {
+      "title": "Stephen New · Fall 2024 released midterm and final, with solutions",
+      "url": "https://www.math.uwaterloo.ca/~snew/MATH138/Tests/index.html",
+      "note": "Instructor-hosted test index, Fall 2024. Links to four public files (exam and solution for each assessment); not a Winter 2027 policy or prediction."
+    },
+    {
+      "title": "Fall 2024 MATH 138 midterm · University of Waterloo",
+      "url": "https://www.math.uwaterloo.ca/~snew/MATH138/Tests/MATH138-Midterm-F24.pdf",
+      "note": "Oct. 21, 2024, 110 minutes. Four equally weighted multipart questions; full explanations and no calculators. Used for historical format context only; no questions reproduced."
+    },
+    {
+      "title": "Fall 2024 MATH 138 final · University of Waterloo",
+      "url": "https://www.math.uwaterloo.ca/~snew/MATH138/Tests/MATH138-Exam-F24.pdf",
+      "note": "Five 10-mark multipart questions with written working. Sampled integration, geometry and differential equations among other topics. Our papers are original practice, not replicas of its length or marking."
+    },
+    {
+      "title": "Stephen New · assignments and worked keys",
+      "url": "https://www.math.uwaterloo.ca/~snew/MATH138/Assignments/index.html",
+      "note": "Eight public Fall 2024 assignment/solution pairs, useful for extra written method practice between assessments."
+    },
+    {
+      "title": "MathSoc exam bank (additional student resource)",
+      "url": "https://services.mathsoc.uwaterloo.ca/university/exambank",
+      "note": "Student-access resource; contents not inspected and authentication may be required. No questions reproduced."
+    }
+  ]
+}

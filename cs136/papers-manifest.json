@@ -1,0 +1,254 @@
+{
+  "papers": [
+    {
+      "id": "quiz",
+      "title": "Cumulative practice quiz",
+      "type": "Quiz",
+      "minutes": 35,
+      "marks": 20,
+      "questionCount": 5,
+      "file": "quiz.pdf",
+      "keyFile": "quiz-key.pdf",
+      "keyLabel": "Worked key"
+    },
+    {
+      "id": "mock-exam",
+      "title": "Full-course mock examination",
+      "type": "Mock exam",
+      "minutes": 120,
+      "marks": 60,
+      "questionCount": 11,
+      "file": "mock-exam.pdf",
+      "keyFile": "mock-exam-key.pdf",
+      "keyLabel": "Worked key"
+    },
+    {
+      "id": "paper-03",
+      "title": "01 / Reading C as a machine",
+      "type": "chapter quiz",
+      "minutes": 35,
+      "marks": 21,
+      "questionCount": 5,
+      "file": "paper-03.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 2",
+      "keyPage": 2
+    },
+    {
+      "id": "paper-04",
+      "title": "02 / Pointers, arrays and text",
+      "type": "chapter quiz",
+      "minutes": 35,
+      "marks": 21,
+      "questionCount": 5,
+      "file": "paper-04.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 4",
+      "keyPage": 4
+    },
+    {
+      "id": "paper-05",
+      "title": "03 / Cost, order and searching",
+      "type": "chapter quiz",
+      "minutes": 40,
+      "marks": 21,
+      "questionCount": 5,
+      "file": "paper-05.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 6",
+      "keyPage": 6
+    },
+    {
+      "id": "paper-06",
+      "title": "04 / Storage and ownership",
+      "type": "chapter quiz",
+      "minutes": 40,
+      "marks": 23,
+      "questionCount": 5,
+      "file": "paper-06.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 8",
+      "keyPage": 8
+    },
+    {
+      "id": "paper-07",
+      "title": "05 / Designing ADTs",
+      "type": "chapter quiz",
+      "minutes": 40,
+      "marks": 22,
+      "questionCount": 5,
+      "file": "paper-07.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 10",
+      "keyPage": 10
+    },
+    {
+      "id": "paper-08",
+      "title": "06 / Testing and synthesizing designs",
+      "type": "chapter quiz",
+      "minutes": 45,
+      "marks": 22,
+      "questionCount": 5,
+      "file": "paper-08.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 12",
+      "keyPage": 12
+    },
+    {
+      "id": "paper-09",
+      "title": "Cumulative A / The field notebook",
+      "type": "cumulative test",
+      "minutes": 65,
+      "marks": 33,
+      "questionCount": 7,
+      "file": "paper-09.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 14",
+      "keyPage": 14
+    },
+    {
+      "id": "paper-10",
+      "title": "Cumulative B / The parcel belt",
+      "type": "cumulative test",
+      "minutes": 70,
+      "marks": 32,
+      "questionCount": 7,
+      "file": "paper-10.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 16",
+      "keyPage": 16
+    },
+    {
+      "id": "paper-11",
+      "title": "Cumulative C / The catalog desk",
+      "type": "cumulative test",
+      "minutes": 75,
+      "marks": 33,
+      "questionCount": 7,
+      "file": "paper-11.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 18",
+      "keyPage": 18
+    },
+    {
+      "id": "paper-12",
+      "title": "Cumulative D / The set workshop",
+      "type": "cumulative test",
+      "minutes": 80,
+      "marks": 33,
+      "questionCount": 7,
+      "file": "paper-12.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 20",
+      "keyPage": 20
+    },
+    {
+      "id": "paper-13",
+      "title": "Mock A / The campus print spooler",
+      "type": "mock exam",
+      "minutes": 120,
+      "marks": 56,
+      "questionCount": 10,
+      "file": "paper-13.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 22",
+      "keyPage": 22
+    },
+    {
+      "id": "paper-14",
+      "title": "Mock B / The transit board",
+      "type": "mock exam",
+      "minutes": 125,
+      "marks": 55,
+      "questionCount": 10,
+      "file": "paper-14.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 25",
+      "keyPage": 25
+    },
+    {
+      "id": "paper-15",
+      "title": "Mock C / The reading-room index",
+      "type": "mock exam",
+      "minutes": 135,
+      "marks": 56,
+      "questionCount": 10,
+      "file": "paper-15.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 29",
+      "keyPage": 29
+    }
+  ],
+  "sources": [
+    {
+      "title": "Waterloo CS 136: current course description",
+      "url": "https://student.cs.uwaterloo.ca/~cs136/current/",
+      "note": "Course scope: imperative design, sorting, ADTs, lists, stacks, queues and trees. The public overview does not specify the format or weighting of your next exam."
+    },
+    {
+      "title": "Waterloo CS 136 handbook",
+      "url": "https://student.cs.uwaterloo.ca/~cs136/136-handbook",
+      "note": "Historical outline supports the abstraction and design progression. Some language and tooling details are historical; the new papers use C, not that archived sequence."
+    },
+    {
+      "title": "Waterloo academic calendar (archived 2023–24)",
+      "url": "https://ucalendar.uwaterloo.ca/2324/COURSE/course-CS.html",
+      "note": "Official course and CS 136L descriptions, including sorting, stacks, queues and trees."
+    },
+    {
+      "title": "Winter 2024 instructor module: arrays",
+      "url": "https://cs.uwaterloo.ca/~cjmorlan/cs136/module-5.pdf",
+      "note": "Historical topic corroboration: arrays and their relationship to pointers."
+    },
+    {
+      "title": "Winter 2024 instructor module: algorithms",
+      "url": "https://cs.uwaterloo.ca/~cjmorlan/cs136/module-7.pdf",
+      "note": "Historical topic corroboration: algorithm design and sorting."
+    },
+    {
+      "title": "Winter 2024 instructor module: dynamic memory",
+      "url": "https://cs.uwaterloo.ca/~cjmorlan/cs136/module-9.pdf",
+      "note": "Historical topic corroboration: dynamic memory and ADTs."
+    },
+    {
+      "title": "UW Online course access",
+      "url": "https://student.cs.uwaterloo.ca/~cs136/current/software.shtml",
+      "note": "How enrolled students reach the term's official instructional material."
+    },
+    {
+      "title": "ISO C working draft N1570 (C11)",
+      "url": "https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf",
+      "note": "Normative-style reference for language semantics; not a beginner textbook."
+    },
+    {
+      "title": "How to Design Programs",
+      "url": "https://htdp.org/",
+      "note": "Free design-recipe and recursion reference for revisiting CS 135-style functional thinking."
+    },
+    {
+      "title": "CS 136L homepage",
+      "url": "https://student.cs.uwaterloo.ca/~cs136L/",
+      "note": "Separate companion tools course; the workflow lesson here is a bridge, not its full curriculum."
+    },
+    {
+      "title": "Waterloo CS 136: Spring 2019 Tutorial 7 and midterm review",
+      "url": "https://student.cs.uwaterloo.ca/~cs136/tutorials/tut07/tutorial-07-post-bw.pdf",
+      "note": "Public instructor material identifies Winter 2014 midterm practice and uses short-answer and concept-check formats; includes arrays and pointer reasoning. Historical evidence only, not an assertion about Winter 2027. No questions reproduced."
+    },
+    {
+      "title": "Waterloo Computer Science: CS 136 preparation resource",
+      "url": "https://cs.uwaterloo.ca/twiki/pub/ISG/CompSci136/prep-cs136.pdf",
+      "note": "C-specific preparation resource for additional independent practice; not a current official examination."
+    },
+    {
+      "title": "Waterloo CS 136: Spring 2007 historical review",
+      "url": "https://cs.uwaterloo.ca/~droche/teaching/cs136/tutorials/t7.shtml",
+      "note": "Archived review shows a focus on ADT specifications and representation choices. Its language context differs from modern C; do not use it to predict language or coverage."
+    },
+    {
+      "title": "MathSoc exam bank (additional student resource)",
+      "url": "https://services.mathsoc.uwaterloo.ca/university/exambank",
+      "note": "Student-access resource; contents not inspected and authentication may be required. No questions reproduced."
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "papers": [
+    {
+      "id": "quiz",
+      "title": "Cumulative practice quiz",
+      "type": "Quiz",
+      "minutes": 35,
+      "marks": 20,
+      "questionCount": 5,
+      "file": "quiz.pdf",
+      "keyFile": "quiz-key.pdf",
+      "keyLabel": "Worked key"
+    },
+    {
+      "id": "mock-exam",
+      "title": "Full-course mock examination",
+      "type": "Mock exam",
+      "minutes": 120,
+      "marks": 60,
+      "questionCount": 11,
+      "file": "mock-exam.pdf",
+      "keyFile": "mock-exam-key.pdf",
+      "keyLabel": "Worked key"
+    },
+    {
+      "id": "paper-03",
+      "title": "Proof toolkit: decide what must be shown",
+      "type": "chapter quiz",
+      "minutes": 35,
+      "marks": 23,
+      "questionCount": 5,
+      "file": "paper-03.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 2",
+      "keyPage": 2
+    },
+    {
+      "id": "paper-04",
+      "title": "Euclidean geometry: measure, project, intersect",
+      "type": "chapter quiz",
+      "minutes": 40,
+      "marks": 24,
+      "questionCount": 5,
+      "file": "paper-04.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 4",
+      "keyPage": 4
+    },
+    {
+      "id": "paper-05",
+      "title": "Systems: distinguish rank from consistency",
+      "type": "chapter quiz",
+      "minutes": 40,
+      "marks": 22,
+      "questionCount": 5,
+      "file": "paper-05.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 6",
+      "keyPage": 6
+    },
+    {
+      "id": "paper-06",
+      "title": "Matrices and mappings: read what an operator does",
+      "type": "chapter quiz",
+      "minutes": 40,
+      "marks": 23,
+      "questionCount": 5,
+      "file": "paper-06.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 8",
+      "keyPage": 8
+    },
+    {
+      "id": "paper-07",
+      "title": "Vector spaces: build a basis you can use",
+      "type": "chapter quiz",
+      "minutes": 40,
+      "marks": 25,
+      "questionCount": 5,
+      "file": "paper-07.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 10",
+      "keyPage": 10
+    },
+    {
+      "id": "paper-08",
+      "title": "Inverses and determinants: track what changes",
+      "type": "chapter quiz",
+      "minutes": 40,
+      "marks": 23,
+      "questionCount": 5,
+      "file": "paper-08.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 12",
+      "keyPage": 12
+    },
+    {
+      "id": "paper-09",
+      "title": "Eigenstructure: modes, multiplicities and powers",
+      "type": "chapter quiz",
+      "minutes": 45,
+      "marks": 24,
+      "questionCount": 5,
+      "file": "paper-09.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 14",
+      "keyPage": 14
+    },
+    {
+      "id": "paper-10",
+      "title": "Checkpoint A: geometry to systems",
+      "type": "cumulative test",
+      "minutes": 75,
+      "marks": 37,
+      "questionCount": 8,
+      "file": "paper-10.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 16",
+      "keyPage": 16
+    },
+    {
+      "id": "paper-11",
+      "title": "Checkpoint B: systems, maps and spaces",
+      "type": "cumulative test",
+      "minutes": 80,
+      "marks": 39,
+      "questionCount": 8,
+      "file": "paper-11.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 19",
+      "keyPage": 19
+    },
+    {
+      "id": "paper-12",
+      "title": "Checkpoint C: structure, inverses and spectra",
+      "type": "cumulative test",
+      "minutes": 85,
+      "marks": 38,
+      "questionCount": 8,
+      "file": "paper-12.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 22",
+      "keyPage": 22
+    },
+    {
+      "id": "paper-13",
+      "title": "Mock final A: geometry into algebra",
+      "type": "mock exam",
+      "minutes": 135,
+      "marks": 54,
+      "questionCount": 10,
+      "file": "paper-13.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 25",
+      "keyPage": 25
+    },
+    {
+      "id": "paper-14",
+      "title": "Mock final B: proofs, counterexamples and structure",
+      "type": "mock exam",
+      "minutes": 140,
+      "marks": 54,
+      "questionCount": 10,
+      "file": "paper-14.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 28",
+      "keyPage": 28
+    },
+    {
+      "id": "paper-15",
+      "title": "Mock final C: a synthesis under exam conditions",
+      "type": "mock exam",
+      "minutes": 145,
+      "marks": 53,
+      "questionCount": 10,
+      "file": "paper-15.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 31",
+      "keyPage": 31
+    }
+  ],
+  "sources": [
+    {
+      "title": "Waterloo Open Math: MATH 136 Linear Algebra 1",
+      "url": "https://open.math.uwaterloo.ca/1",
+      "note": "Public University courseware, used to align the six content units from Euclidean spaces to eigenvalues. The added proof toolkit is prerequisite support. Timings and marks in our papers are original practice settings."
+    },
+    {
+      "title": "University of Waterloo archived undergraduate MATH course descriptions",
+      "url": "https://ucalendar.uwaterloo.ca/2324/COURSE/course-MATH.html",
+      "note": "Archived course description used to identify scope; check the actual Winter 2027 instructor outline for assessment policies."
+    },
+    {
+      "title": "OpenStax College Algebra 2e",
+      "url": "https://openstax.org/details/books/college-algebra-2e",
+      "note": "Supplementary openly accessible algebra and linear system reference."
+    },
+    {
+      "title": "MIT OpenCourseWare 18.06 Linear Algebra",
+      "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+      "note": "Supplementary resource; may cover advanced topics outside Waterloo MATH 136."
+    },
+    {
+      "title": "MATH 136 Midterm Self-Assessment, Faisal Al-Faisal",
+      "url": "https://uwaterloo.ca/math/sites/default/files/uploads/documents/faisal_self-assesment.pdf",
+      "note": "Instructor-created preparation checklist hosted by the Faculty of Mathematics. Documents early-course coverage including geometry, spans, solution sets, rank-nullity and matrix algebra. This is a self-assessment, not an exam paper or a promise about Winter 2027."
+    },
+    {
+      "title": "MATH 136 Spring 2001 archive: midterm solutions and final preparation",
+      "url": "https://www.math.uwaterloo.ca/~anica/math136.html",
+      "note": "Alexander Nica’s historical course page lists 12 scanned midterm-solution pages and a theoretical-final-topics resource. The index was accessible; individual legacy scan and theory-file links were not retrievable in this review. This supports including both computational and theoretical preparation, not a claim about a current exam."
+    },
+    {
+      "title": "University of Waterloo Faculty of Mathematics: Enhancing Assessment Practices",
+      "url": "https://uwaterloo.ca/math/teaching/assessment",
+      "note": "Faculty collection identifies the MATH 136 self-prep example and its instructor. Used for assessment context only. No past paper, solutions, student upload, or restricted bank was copied."
+    },
+    {
+      "title": "MathSoc exam bank (additional student resource)",
+      "url": "https://services.mathsoc.uwaterloo.ca/university/exambank",
+      "note": "Student-access resource; contents not inspected and authentication may be required. No questions reproduced."
+    }
+  ]
+}

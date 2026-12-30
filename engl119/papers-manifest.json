@@ -1,0 +1,239 @@
+{
+  "papers": [
+    {
+      "id": "quiz",
+      "title": "Cumulative practice quiz",
+      "type": "Quiz",
+      "minutes": 35,
+      "marks": 20,
+      "questionCount": 5,
+      "file": "quiz.pdf",
+      "keyFile": "quiz-key.pdf",
+      "keyLabel": "Worked key"
+    },
+    {
+      "id": "mock-exam",
+      "title": "Full-course writing simulation",
+      "type": "Writing simulation",
+      "minutes": 120,
+      "marks": 60,
+      "questionCount": 11,
+      "file": "mock-exam.pdf",
+      "keyFile": "mock-exam-key.pdf",
+      "keyLabel": "Worked key"
+    },
+    {
+      "id": "paper-03",
+      "title": "Reading the room",
+      "type": "chapter quiz",
+      "minutes": 22,
+      "marks": 15,
+      "questionCount": 5,
+      "file": "paper-03.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 2",
+      "keyPage": 2
+    },
+    {
+      "id": "paper-04",
+      "title": "Claims under pressure",
+      "type": "chapter quiz",
+      "minutes": 25,
+      "marks": 15,
+      "questionCount": 5,
+      "file": "paper-04.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 4",
+      "keyPage": 4
+    },
+    {
+      "id": "paper-05",
+      "title": "The handoff desk",
+      "type": "chapter quiz",
+      "minutes": 25,
+      "marks": 15,
+      "questionCount": 5,
+      "file": "paper-05.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 6",
+      "keyPage": 6
+    },
+    {
+      "id": "paper-06",
+      "title": "A figure and a voice",
+      "type": "chapter quiz",
+      "minutes": 24,
+      "marks": 15,
+      "questionCount": 5,
+      "file": "paper-06.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 8",
+      "keyPage": 8
+    },
+    {
+      "id": "paper-07",
+      "title": "A team that can revise",
+      "type": "chapter quiz",
+      "minutes": 25,
+      "marks": 15,
+      "questionCount": 5,
+      "file": "paper-07.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 10",
+      "keyPage": 10
+    },
+    {
+      "id": "paper-08",
+      "title": "Evidence desk: two reports, one decision",
+      "type": "cumulative test",
+      "minutes": 40,
+      "marks": 21,
+      "questionCount": 7,
+      "file": "paper-08.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 12",
+      "keyPage": 12
+    },
+    {
+      "id": "paper-09",
+      "title": "Instructions people can actually follow",
+      "type": "cumulative test",
+      "minutes": 42,
+      "marks": 21,
+      "questionCount": 7,
+      "file": "paper-09.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 14",
+      "keyPage": 14
+    },
+    {
+      "id": "paper-10",
+      "title": "Show the result, not just the graph",
+      "type": "cumulative test",
+      "minutes": 40,
+      "marks": 21,
+      "questionCount": 7,
+      "file": "paper-10.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 16",
+      "keyPage": 16
+    },
+    {
+      "id": "paper-11",
+      "title": "Workplace messages across a project",
+      "type": "cumulative test",
+      "minutes": 42,
+      "marks": 21,
+      "questionCount": 7,
+      "file": "paper-11.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 18",
+      "keyPage": 18
+    },
+    {
+      "id": "paper-12",
+      "title": "Revision clinic: from rough notes to a brief",
+      "type": "cumulative test",
+      "minutes": 45,
+      "marks": 21,
+      "questionCount": 7,
+      "file": "paper-12.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 20",
+      "keyPage": 20
+    },
+    {
+      "id": "paper-13",
+      "title": "Integrated simulation: the cooling-room pilot",
+      "type": "mock exam",
+      "minutes": 70,
+      "marks": 30,
+      "questionCount": 10,
+      "file": "paper-13.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 22",
+      "keyPage": 22
+    },
+    {
+      "id": "paper-14",
+      "title": "Integrated simulation: the repair café",
+      "type": "mock exam",
+      "minutes": 75,
+      "marks": 30,
+      "questionCount": 10,
+      "file": "paper-14.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 25",
+      "keyPage": 25
+    },
+    {
+      "id": "paper-15",
+      "title": "Integrated simulation: archive without a screen",
+      "type": "mock exam",
+      "minutes": 75,
+      "marks": 31,
+      "questionCount": 10,
+      "file": "paper-15.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 28",
+      "keyPage": 28
+    }
+  ],
+  "sources": [
+    {
+      "title": "ENGL 119 course catalogue description and teaching portal",
+      "url": "https://uwaterloo.ca/english-teaching-portal/engl-119",
+      "note": "Official scope: academic and workplace writing and speaking for mathematics and CS, individually and collaboratively."
+    },
+    {
+      "title": "Winter 2022 syllabus: Jessica Van de Kemp",
+      "url": "https://uwaterloo.ca/english/undergraduate-studies/english-syllabus-archive/119-w22-van-kemp",
+      "note": "This historical section explicitly had no midterm or final. Its reading, evidence, communication and team tasks inform our genre choices, not any exam prediction."
+    },
+    {
+      "title": "Winter 2022 syllabus: Michael Hancock",
+      "url": "https://uwaterloo.ca/english/undergraduate-studies/english-syllabus-archive/119-w22-hancock",
+      "note": "Historical examples include a public-audience poster and presentation, synthesis and writing for different readers. The practice scenarios and rubrics are original."
+    },
+    {
+      "title": "Winter 2018 syllabus: Jonahs",
+      "url": "https://uwaterloo.ca/english/english-course-list/english-syllabus-archive/119-w18-jonahs",
+      "note": "An earlier instructor outline for historical comparison, not a current assessment blueprint."
+    },
+    {
+      "title": "Writing and Communication Centre resources",
+      "url": "https://uwaterloo.ca/writing-and-communication-centre/wcc-resources",
+      "note": "Further study in writing, speaking, drafting, revision, citations and source integration."
+    },
+    {
+      "title": "Waterloo Writing and Communication Centre: Paraphrase",
+      "url": "https://uwaterloo.ca/writing-and-communication-centre/paraphrase",
+      "note": "Further reading on accurately conveying source meaning in independent language with attribution. No question or assessment text is reproduced."
+    },
+    {
+      "title": "Citation styles and guides",
+      "url": "https://uwaterloo.ca/writing-and-communication-centre/citation-styles-and-guides",
+      "note": "Choose the style required by your instructor or discipline."
+    },
+    {
+      "title": "Writing and Communication Centre workshops",
+      "url": "https://uwaterloo.ca/writing-and-communication-centre/writing-and-communication-centre-workshops",
+      "note": "Optional self-directed workshops and practice in academic communication."
+    },
+    {
+      "title": "Reviewing written work",
+      "url": "https://uwaterloo.ca/academic-integrity/integrity-students/reviewing-written-work",
+      "note": "University guidance on supporting the writing process while maintaining authorship."
+    },
+    {
+      "title": "Writing and Communication Centre",
+      "url": "https://uwaterloo.ca/writing-and-communication-centre",
+      "note": "Get feedback on your own writing and presentations."
+    },
+    {
+      "title": "Fall 2026 STEM Communication Showcase",
+      "url": "https://uwaterloo.ca/english/events/fall-2026-stem-communication-showcase",
+      "note": "Official multi-course event including ENGL 119 confirms continuing emphasis on communicating course projects to audiences. No current section-level assessment weights or exam formats are inferred."
+    }
+  ]
+}

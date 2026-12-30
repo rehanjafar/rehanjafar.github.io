@@ -1,0 +1,239 @@
+{
+  "papers": [
+    {
+      "id": "quiz",
+      "title": "Cumulative practice quiz",
+      "type": "Quiz",
+      "minutes": 35,
+      "marks": 20,
+      "questionCount": 5,
+      "file": "quiz.pdf",
+      "keyFile": "quiz-key.pdf",
+      "keyLabel": "Worked key"
+    },
+    {
+      "id": "mock-exam",
+      "title": "Full-course mock examination",
+      "type": "Mock exam",
+      "minutes": 120,
+      "marks": 60,
+      "questionCount": 11,
+      "file": "mock-exam.pdf",
+      "keyFile": "mock-exam-key.pdf",
+      "keyLabel": "Worked key"
+    },
+    {
+      "id": "paper-03",
+      "title": "Counting with and without labels",
+      "type": "chapter quiz",
+      "minutes": 30,
+      "marks": 20,
+      "questionCount": 5,
+      "file": "paper-03.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 2",
+      "keyPage": 2
+    },
+    {
+      "id": "paper-04",
+      "title": "Conditioning and diagnostic evidence",
+      "type": "chapter quiz",
+      "minutes": 30,
+      "marks": 20,
+      "questionCount": 5,
+      "file": "paper-04.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 4",
+      "keyPage": 4
+    },
+    {
+      "id": "paper-05",
+      "title": "Discrete models and moments",
+      "type": "chapter quiz",
+      "minutes": 30,
+      "marks": 20,
+      "questionCount": 5,
+      "file": "paper-05.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 6",
+      "keyPage": 6
+    },
+    {
+      "id": "paper-06",
+      "title": "Joint laws and variability",
+      "type": "chapter quiz",
+      "minutes": 30,
+      "marks": 20,
+      "questionCount": 5,
+      "file": "paper-06.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 8",
+      "keyPage": 8
+    },
+    {
+      "id": "paper-07",
+      "title": "Continuous models and approximation",
+      "type": "chapter quiz",
+      "minutes": 30,
+      "marks": 20,
+      "questionCount": 5,
+      "file": "paper-07.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 10",
+      "keyPage": 10
+    },
+    {
+      "id": "paper-08",
+      "title": "From sample space to posterior",
+      "type": "cumulative test",
+      "minutes": 55,
+      "marks": 35,
+      "questionCount": 7,
+      "file": "paper-08.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 12",
+      "keyPage": 12
+    },
+    {
+      "id": "paper-09",
+      "title": "Choosing a discrete law",
+      "type": "cumulative test",
+      "minutes": 55,
+      "marks": 35,
+      "questionCount": 7,
+      "file": "paper-09.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 14",
+      "keyPage": 14
+    },
+    {
+      "id": "paper-10",
+      "title": "Dependence and conditioning",
+      "type": "cumulative test",
+      "minutes": 55,
+      "marks": 35,
+      "questionCount": 7,
+      "file": "paper-10.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 16",
+      "keyPage": 16
+    },
+    {
+      "id": "paper-11",
+      "title": "Densities, lifetimes and transforms",
+      "type": "cumulative test",
+      "minutes": 55,
+      "marks": 35,
+      "questionCount": 7,
+      "file": "paper-11.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 18",
+      "keyPage": 18
+    },
+    {
+      "id": "paper-12",
+      "title": "Approximation and model criticism",
+      "type": "cumulative test",
+      "minutes": 55,
+      "marks": 35,
+      "questionCount": 7,
+      "file": "paper-12.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 20",
+      "keyPage": 20
+    },
+    {
+      "id": "paper-13",
+      "title": "Mock A: observatory operations",
+      "type": "mock exam",
+      "minutes": 100,
+      "marks": 60,
+      "questionCount": 10,
+      "file": "paper-13.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 22",
+      "keyPage": 22
+    },
+    {
+      "id": "paper-14",
+      "title": "Mock B: ceramics studio",
+      "type": "mock exam",
+      "minutes": 100,
+      "marks": 60,
+      "questionCount": 10,
+      "file": "paper-14.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 25",
+      "keyPage": 25
+    },
+    {
+      "id": "paper-15",
+      "title": "Mock C: festival logistics",
+      "type": "mock exam",
+      "minutes": 100,
+      "marks": 60,
+      "questionCount": 10,
+      "file": "paper-15.pdf",
+      "keyFile": "additional-paper-keys.pdf",
+      "keyLabel": "Worked key · p. 28",
+      "keyPage": 28
+    }
+  ],
+  "sources": [
+    {
+      "title": "University of Waterloo Undergraduate Academic Calendar",
+      "url": "https://uwaterloo.ca/academic-calendar/undergraduate-studies/catalog#/courses",
+      "note": "Official public course catalog and curricular context."
+    },
+    {
+      "title": "Introduction to Probability, Statistics, and Random Processes",
+      "url": "https://www.probabilitycourse.com/",
+      "note": "Public probability text for independent further study."
+    },
+    {
+      "title": "OpenStax – Introductory Statistics 2e",
+      "url": "https://openstax.org/details/books/introductory-statistics-2e",
+      "note": "Open educational textbook for foundational statistics."
+    },
+    {
+      "title": "Seeing Theory",
+      "url": "https://seeing-theory.brown.edu/",
+      "note": "Public visual-probability resource for further exploration. The diagrams and interactive laboratories here are original implementations."
+    },
+    {
+      "title": "Winston Cherry • STAT 230 historical assessment archive",
+      "url": "https://www.math.uwaterloo.ca/~wcherry/teaching/stat230/",
+      "note": "Instructor-hosted course outlines, tutorials and exams from 1988–89. Evidence of historical written format only, not current term coverage, timing or grading."
+    },
+    {
+      "title": "Spring 1988 • STAT 230 final examination",
+      "url": "https://www.math.uwaterloo.ca/~wcherry/teaching/stat230/ExS88.pdf",
+      "note": "Verified public instructor-posted 10-page historical final. Linked at source for optional practice; questions not republished here."
+    },
+    {
+      "title": "Fall 1989 • STAT 230 midterm examination",
+      "url": "https://www.math.uwaterloo.ca/~wcherry/teaching/stat230/MtF89.pdf",
+      "note": "Verified public instructor-posted 6-page midterm. Authentic historical reference, not a prediction for the upcoming term."
+    },
+    {
+      "title": "Fall 1989 • STAT 230 final examination",
+      "url": "https://www.math.uwaterloo.ca/~wcherry/teaching/stat230/ExF89.pdf",
+      "note": "Verified public instructor-posted 10-page final. Linked rather than mirrored; no questions or solutions were copied into the new practice papers."
+    },
+    {
+      "title": "UW Statistics Club • Fall 2024 review materials",
+      "url": "https://csclub.uwaterloo.ca/~statsclub/resources.html",
+      "note": "Student club lists two STAT 230 midterm review slide decks and points to the MathSoc Exam Bank. Supplemental review, not an instructor exam or current policy."
+    },
+    {
+      "title": "University of Waterloo • 2023–24 STAT undergraduate calendar",
+      "url": "https://ucalendar.uwaterloo.ca/2324/COURSE/course-STAT.html",
+      "note": "Historical calendar entry for course identification and broad probability scope. These 15 independently authored practice papers are unofficial and use invented examples, not data from a student account or external dataset. Check your own term outline for exclusions and exam rules."
+    },
+    {
+      "title": "MathSoc exam bank (additional student resource)",
+      "url": "https://services.mathsoc.uwaterloo.ca/university/exambank",
+      "note": "Student-access resource; contents not inspected and authentication may be required. No questions reproduced."
+    }
+  ]
+}
