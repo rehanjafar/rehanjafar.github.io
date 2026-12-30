@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#343d39"/><stop offset="1" stop-color="#151c19"/></linearGradient><filter id="shadow"><feDropShadow dx="0" dy="25" stdDeviation="32" flood-opacity=".5"/></filter><pattern id="grid" width="45" height="45" patternUnits="userSpaceOnUse"><path d="M45 0H0V45" fill="none" stroke="#8fa796" opacity=".11"/></pattern></defs>
+<rect width="1600" height="900" fill="url(#bg)"/><rect width="1600" height="900" fill="url(#grid)"/>
+<rect x="190" y="132" width="1220" height="635" rx="15" fill="#16201c" stroke="#9bae99" stroke-opacity=".38" filter="url(#shadow)"/>
+<rect x="190" y="132" width="1220" height="62" rx="15" fill="#4a5750"/><g fill="#c8d1c5"><circle cx="223" cy="163" r="7"/><circle cx="249" cy="163" r="7"/><circle cx="275" cy="163" r="7"/></g>
+<g font-family="monospace" font-size="22" fill="#9bad9f"><text x="725" y="171">local-engineer</text><text x="240" y="251">~/workspace  ·  clean snapshot</text></g>
+<g font-family="monospace" font-size="32" fill="#dce6d6"><text x="240" y="322"><tspan fill="#b2df8c">❯ </tspan> inspect --snapshot</text><text x="240" y="400">  ✓ created disposable checkout</text><text x="240" y="460">  ✓ analysis complete</text><text x="240" y="520">  ✓ patch ready for review</text><text x="240" y="601" fill="#b2df8c">  → inspect diff before applying</text></g>
+<path d="M240 679H1360" stroke="#65766d"/><text x="240" y="724" fill="#94ad9b" font-family="monospace" font-size="16">ILLUSTRATION / LOCAL DEVELOPER WORKFLOW</text><text x="1090" y="724" fill="#94ad9b" font-family="monospace" font-size="16">NO LIVE SYSTEM DATA</text>
+</svg>
