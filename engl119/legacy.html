@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10242c">
+<title>ENGL 119 · Communication Studio</title>
+<meta name="description" content="An independent, interactive preparation course for communication in mathematics and computer science: lessons, original exercises, writing labs and a capstone.">
+<link rel="stylesheet" href="style.css">
+<script defer src="course.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div id="shell">
+<aside id="sidebar" aria-label="Course navigation">
+ <a class="brand" href="#home"><span class="brandmark">∿</span><span><small>STUDY STUDIO</small><strong>ENGL 119</strong></span></a>
+ <div class="side-progress"><div><span>Course progress</span><b id="nav-progress">0 / 19</b></div><div class="track"><span id="nav-fill"></span></div><small id="nav-pct">0% complete</small></div>
+ <nav id="nav"></nav>
+ <div class="side-foot"><span class="dot"></span> Independent course prep<br><small>Not an official Waterloo course</small></div>
+</aside>
+<div id="overlay" hidden></div>
+<div class="workspace">
+<header class="topbar"><button id="menu" aria-expanded="false" aria-controls="sidebar" aria-label="Toggle course navigation">☰</button><div class="crumb"><span>Communication Studio</span><span>/</span><strong id="crumb">Overview</strong></div><button class="subtle" id="search-open" aria-label="Focus lesson search">⌕ <span>Find lesson</span></button><a class="tiny-btn" href="#practice">Practice</a></header>
+<main id="content" tabindex="-1"></main>
+<footer class="footer"><span>ENGL 119 / independent learning guide</span><a href="#sources">Sources and syllabus scope</a></footer>
+</div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body></html>

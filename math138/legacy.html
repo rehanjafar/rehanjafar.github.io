@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="An original interactive learning course for Waterloo MATH 138, Calculus 2.">
+<title>MATH 138 — Calculus Odyssey</title>
+<link rel="stylesheet" href="styles.css?v=odyssey1">
+<script src="course.js" defer></script>
+<script src="labs.js" defer></script>
+<script src="app.js?v=odyssey1" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div id="shell">
+<aside id="sidebar" aria-label="Course navigation" inert aria-hidden="true">
+<a class="brand" href="#home"><span class="mark">∫</span><span><b>MATH 138</b><small>CALCULUS ODYSSEY</small></span></a>
+<div class="sideprogress"><div><span>YOUR PROGRESS</span><strong id="sidepercent">0%</strong></div><meter id="progress" min="0" max="32" value="0"></meter><p id="progresscopy">0 / 32 completed</p></div>
+<nav><p class="nav-label">WORKSPACE</p>
+<a class="nav-main" href="#home" data-view="home"><span>◉</span> Overview</a>
+<a class="nav-main" href="#practice" data-view="practice"><span>✳</span> Practice room</a>
+<a class="nav-main" href="#labs" data-view="labs"><span>◇</span> Visual labs</a>
+<a class="nav-main" href="#reference" data-view="reference"><span>≡</span> Formula vault</a>
+<a class="nav-main" href="#sources" data-view="sources"><span>↗</span> Resources</a>
+<p class="nav-label modules-label">LEARNING PATH</p><div id="lesson-nav"></div>
+</nav><div class="sidefoot">INDEPENDENT STUDY · 2027<br><small>Unofficial companion. Progress stays on this device.</small></div>
+</aside>
+<div class="workspace">
+<header id="topbar"><button id="menu" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Open navigation">☰</button><a class="console-brand" href="#home"><span>∫</span><b>ODYSSEY<small>MATH 138</small></b></a><nav class="topnav" aria-label="Workspace"><a href="#home">Map</a><a href="#labs">Labs</a><a href="#practice">Practice</a><a href="#reference">Vault</a></nav><div class="crumb"><strong id="current-view">Overview</strong></div><div class="top-actions"><label class="searchbox"><span>⌕</span><input id="search" type="search" placeholder="Find a lesson…" aria-label="Find a lesson"><kbd>/</kbd></label><a class="iconbutton" href="#reference" aria-label="Formula vault" title="Formula vault">ƒ</a></div></header>
+<main id="main" tabindex="-1"></main>
+<footer>Calculus Odyssey · Original course companion · Not affiliated with the University of Waterloo. <a href="#sources">Scope & sources</a></footer>
+</div>
+</div>
+<div id="search-results" hidden></div>
+<noscript>This course needs JavaScript for interactive lessons, practice and plots.</noscript>
+</body>
+</html>

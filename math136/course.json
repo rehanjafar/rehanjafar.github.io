@@ -1,0 +1,1942 @@
+{
+  "id": "math136",
+  "title": "MATH 136",
+  "subtitle": "Linear Algebra 1",
+  "description": "Original independent preparation for Waterloo's MATH 136: prove structural results, solve linear systems, interpret geometry and matrix maps, and understand basis, rank, determinant and eigenspaces. The proof toolkit is preparatory, not part of the official six-unit sequence. Winter 2027 section-specific pacing and assessment rules may differ.",
+  "legacyProgressKey": "math136-study-v1",
+  "chapters": [
+    {
+      "id": "0",
+      "title": "Proof toolkit",
+      "summary": "A short preparation chapter: read hypotheses, conclusions and domains accurately, then use the direct-proof, set-equality, uniqueness and equivalence templates.",
+      "applications": [
+        {
+          "title": "Software correctness",
+          "text": "Express an invariant with quantified inputs; prove it holds rather than checking a few tests."
+        },
+        {
+          "title": "Unique solutions",
+          "text": "Show two candidates satisfying a system or algorithm's specification must coincide."
+        },
+        {
+          "title": "Data validation",
+          "text": "Construct a concrete counterexample to invalidate an overly broad claim about a dataset."
+        }
+      ],
+      "lessons": [
+        {
+          "id": "0-0",
+          "title": "Reading mathematical statements",
+          "goal": "Understand quantifiers, implications and counterexamples.",
+          "blocks": [
+            {
+              "heading": "Variables and universes",
+              "text": "A statement's truth depends on its domain. For all real x, x² ≥ 0 is true; for all complex x, the same inequality is not even meaningful without an order. Always state which field or vector space you are using."
+            },
+            {
+              "heading": "Negating quantifiers",
+              "text": "Negating 'for every x, P(x)' gives 'there exists x for which not P(x)'. Negating an existential gives a universal. The negation of P ⇒ Q is P and not Q."
+            },
+            {
+              "heading": "Direct proof",
+              "text": "Start by letting an arbitrary object satisfy the hypothesis. Expand definitions, justify each operation, and end with precisely the conclusion. Examples support intuition but prove no universal statement."
+            },
+            {
+              "heading": "Counterexample and contrapositive",
+              "text": "To disprove P ⇒ Q, exhibit one object satisfying P but not Q. To prove it, sometimes proving not Q ⇒ not P is simpler. Contradiction assumes the claim is false and derives an impossibility."
+            }
+          ],
+          "example": {
+            "prompt": "Claim: If u and v are nonzero vectors and u·v=0, then u and v are linearly independent.",
+            "solution": "Let au+bv=0. Dot with u: a(u·u)+b(v·u)=0, so a||u||²=0. Since u≠0, a=0. Similarly b=0. Thus only the trivial relation exists."
+          },
+          "trap": "Do not reverse an implication unless you prove the converse.",
+          "review": "State the domain, negate each quantifier correctly, and disprove an implication using an object for which its hypothesis holds but conclusion fails.",
+          "connection": "Definitions and proof strategies are the basis of independence, subspace, and invertibility arguments.",
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 176\" role=\"img\" aria-label=\"One counterexample lies in P but not Q: it disproves a universal implication.\"><rect width=\"420\" height=\"176\" fill=\"#f8f9f5\"/><rect x=\"20\" y=\"24\" width=\"380\" height=\"40\" rx=\"4\" fill=\"#dce2c8\" stroke=\"#466365\" stroke-width=\".9\"/><text x=\"210\" y=\"48\" font-family=\"system-ui,sans-serif\" font-size=\"16\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#2f2235\">P: x² = 4     ⇒     Q: x = 2</text><rect x=\"65\" y=\"100\" width=\"128\" height=\"45\" rx=\"4\" fill=\"#a8dcd1\" stroke=\"#466365\" stroke-width=\".9\"/><text x=\"129\" y=\"127\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">x = −2 satisfies P</text><rect x=\"227\" y=\"100\" width=\"128\" height=\"45\" rx=\"4\" fill=\"#f4d2c9\" stroke=\"#ed6a5a\" stroke-width=\".9\"/><text x=\"291\" y=\"127\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">x = −2 violates Q</text><line x1=\"210\" y1=\"64\" x2=\"129\" y2=\"95\" stroke=\"#466365\" stroke-width=\"1.8\" /><polygon points=\"129,95 137.90124256029776,95.8762881276977 135.04177603833682,88.40477882838042\" fill=\"#466365\" stroke=\"#466365\" stroke-width=\"1.8\"/><line x1=\"210\" y1=\"64\" x2=\"291\" y2=\"95\" stroke=\"#ed6a5a\" stroke-width=\"1.8\" /><polygon points=\"291,95 284.9582239616632,88.40477882838042 282.09875743970224,95.8762881276977\" fill=\"#ed6a5a\" stroke=\"#ed6a5a\" stroke-width=\"1.8\"/></svg>",
+            "caption": "One counterexample lies in P but not Q: it disproves a universal implication."
+          },
+          "questions": [
+            {
+              "id": "0-0-0",
+              "prompt": "Negate: for every vector x, Ax=0.",
+              "answer": "There exists a vector x with Ax ≠ 0",
+              "hint": "Swap the quantifier and negate the equality.",
+              "explanation": "A single vector for which Ax is nonzero refutes the universal.",
+              "mode": "self"
+            },
+            {
+              "id": "0-0-1",
+              "prompt": "Claim: If x²=4 then x=2. Counterexample?",
+              "answer": -2,
+              "hint": "Find a different square root.",
+              "explanation": "(-2)²=4 but −2≠2."
+            },
+            {
+              "id": "0-0-2",
+              "prompt": "Proof checkpoint: proving U is a subspace by examples is enough.",
+              "answer": "False",
+              "hint": "Think about all vectors in U.",
+              "explanation": "Closure must hold for arbitrary vectors and scalars.",
+              "choices": [
+                "True",
+                "False"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "0-1",
+          "title": "Proofs by definitions",
+          "goal": "Prove equality, uniqueness, and equivalence with precise logic.",
+          "blocks": [
+            {
+              "heading": "Equality of sets",
+              "text": "To show S=T, prove S⊆T and T⊆S. To show span(u,v)=span(w,z), first write u,v as combinations of w,z and then w,z as combinations of u,v."
+            },
+            {
+              "heading": "Existence versus uniqueness",
+              "text": "Existence requires exhibiting an object or arguing one exists; uniqueness requires showing any two candidates must coincide. For a linear system Ax=b, subtract two solutions to obtain a homogeneous solution."
+            },
+            {
+              "heading": "Equivalence",
+              "text": "A statement 'P if and only if Q' requires two implications. A cycle P⇒Q⇒R⇒P proves all three equivalent."
+            },
+            {
+              "heading": "Proof structure for this course",
+              "text": "Typical proof: write a linear combination, simplify, use a definition (independence, closure, linearity, invertibility), conclude. Keep arbitrary coefficients until the constraints determine them."
+            }
+          ],
+          "example": {
+            "prompt": "Show that a consistent system with trivial null space has a unique solution.",
+            "solution": "Let x,y solve Ax=b. A(x−y)=Ax−Ay=0. Since the null space is {0}, x−y=0 and x=y. Consistency gives existence, so the solution is unique."
+          },
+          "trap": "A statement about an arbitrary vector is not established by selecting only convenient vectors.",
+          "review": "Use two inclusions for equality, existence plus at-most-one reasoning for uniqueness, and both implications for equivalence.",
+          "connection": "These three templates recur in proofs about solution sets, span, bases, and linear maps.",
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 176\" role=\"img\" aria-label=\"Showing S is inside T supplies only one inclusion. Equality needs the reverse inclusion too.\"><rect width=\"420\" height=\"176\" fill=\"#f8f9f5\"/><ellipse cx=\"210\" cy=\"78\" rx=\"143\" ry=\"60\" fill=\"#dce2c8\" stroke=\"#466365\"/><ellipse cx=\"210\" cy=\"78\" rx=\"89\" ry=\"38\" fill=\"#a8dcd1\" stroke=\"#466365\"/><text x=\"98\" y=\"70\" font-family=\"system-ui,sans-serif\" font-size=\"16\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">T</text><text x=\"210\" y=\"81\" font-family=\"system-ui,sans-serif\" font-size=\"19\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">S</text><text x=\"210\" y=\"151\" font-family=\"system-ui,sans-serif\" font-size=\"15\" font-weight=\"650\" text-anchor=\"middle\" fill=\"#2f2235\">S ⊆ T and T ⊆ S ⇒ S = T</text></svg>",
+            "caption": "Showing S is inside T supplies only one inclusion. Equality needs the reverse inclusion too."
+          },
+          "questions": [
+            {
+              "id": "0-1-0",
+              "prompt": "Which two directions prove equality of sets?",
+              "answer": "Both inclusions",
+              "hint": "Each element of each set belongs to the other.",
+              "explanation": "S⊆T and T⊆S.",
+              "mode": "self"
+            },
+            {
+              "id": "0-1-1",
+              "prompt": "If Ax=Ay, what equation follows?",
+              "answer": "A(x-y)=0",
+              "hint": "Use distributivity.",
+              "explanation": "Subtract Ay from Ax.",
+              "mode": "self"
+            },
+            {
+              "id": "0-1-2",
+              "prompt": "Proof drill: if A is invertible and Ax=0, what operation proves x=0?",
+              "answer": "Multiply by A inverse",
+              "hint": "Apply the inverse to both sides.",
+              "explanation": "A⁻¹Ax=A⁻¹0, giving x=0.",
+              "mode": "self"
+            }
+          ]
+        }
+      ],
+      "review": "Return to quantifiers and definitions whenever a proof seems to rely on examples. A claim follows only when its conditions imply its conclusion.",
+      "figures": [
+        {
+          "key": "proof",
+          "title": "Claim inspector"
+        }
+      ]
+    },
+    {
+      "id": "1",
+      "title": "Euclidean geometry",
+      "summary": "Develop vector arithmetic, spans, independence, dot and cross products, projections and distances in Euclidean space.",
+      "applications": [
+        {
+          "title": "Computer graphics",
+          "text": "Combine position vectors, rotate coordinate frames, measure alignment and project into camera directions."
+        },
+        {
+          "title": "Engineering geometry",
+          "text": "Find plane normals, perpendicular distances and angles to describe a surface or force orientation."
+        },
+        {
+          "title": "Information retrieval",
+          "text": "Dot products and cosine similarity compare numerical feature directions; normalization matters when lengths differ."
+        }
+      ],
+      "lessons": [
+        {
+          "id": "1-0",
+          "title": "Vectors and arithmetic",
+          "goal": "Read components, add arrows and scale them.",
+          "blocks": [
+            {
+              "heading": "Objects in Rⁿ",
+              "text": "A vector x=(x₁,…,xₙ) is an ordered n-tuple. Coordinates are real numbers. Distinguish vectors from scalars and vector equations from coordinate equations."
+            },
+            {
+              "heading": "Addition and scaling",
+              "text": "x+y is obtained by adding corresponding coordinates. Scalar c stretches a vector by |c|, reverses it for c<0, and collapses it to zero for c=0. Addition is tip-to-tail or parallelogram geometry."
+            },
+            {
+              "heading": "Rules",
+              "text": "Addition is associative and commutative; scalar multiplication distributes over vector and scalar addition. The zero vector is the additive identity and −x the additive inverse."
+            },
+            {
+              "heading": "Linear combinations",
+              "text": "Any expression c₁v₁+⋯+cₖvₖ is a linear combination. Its coefficients may be arbitrary real numbers, not just positive numbers or integers."
+            }
+          ],
+          "example": {
+            "prompt": "For u=(2,−1), v=(−3,4), find 2u−v.",
+            "solution": "2u−v=(4,−2)−(−3,4)=(7,−6). Draw 2u and −v tip-to-tail."
+          },
+          "trap": "Never add vectors of different dimensions.",
+          "review": "Add componentwise, scale all components, preserve order and dimension, and form linear combinations.",
+          "connection": "Linear combinations supply the common operation behind spans, projections, systems, bases, and transformations.",
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 176\" role=\"img\" aria-label=\"Tip-to-tail addition: (2,1)+(1,3)=(3,4). The diagonal is the sum.\"><rect width=\"420\" height=\"176\" fill=\"#f8f9f5\"/><line x1=\"1\" y1=\"12\" x2=\"1\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"27\" y1=\"12\" x2=\"27\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"53\" y1=\"12\" x2=\"53\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"79\" y1=\"12\" x2=\"79\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"105\" y1=\"12\" x2=\"105\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"131\" y1=\"12\" x2=\"131\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"157\" y1=\"12\" x2=\"157\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"183\" y1=\"12\" x2=\"183\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"209\" y1=\"12\" x2=\"209\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"235\" y1=\"12\" x2=\"235\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"261\" y1=\"12\" x2=\"261\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"287\" y1=\"12\" x2=\"287\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"313\" y1=\"12\" x2=\"313\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"339\" y1=\"12\" x2=\"339\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"365\" y1=\"12\" x2=\"365\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"391\" y1=\"12\" x2=\"391\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"417\" y1=\"12\" x2=\"417\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"6\" x2=\"408\" y2=\"6\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"32\" x2=\"408\" y2=\"32\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"58\" x2=\"408\" y2=\"58\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"84\" x2=\"408\" y2=\"84\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"110\" x2=\"408\" y2=\"110\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"136\" x2=\"408\" y2=\"136\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"162\" x2=\"408\" y2=\"162\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"136\" x2=\"408\" y2=\"136\" stroke=\"#2f2235\" stroke-width=\"1.8\" /><line x1=\"105\" y1=\"12\" x2=\"105\" y2=\"164\" stroke=\"#2f2235\" stroke-width=\"1.8\" /><text x=\"402\" y=\"131\" font-family=\"system-ui,sans-serif\" font-size=\"10\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">x</text><text x=\"115\" y=\"12\" font-family=\"system-ui,sans-serif\" font-size=\"10\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">y</text><line x1=\"105\" y1=\"136\" x2=\"157\" y2=\"110\" stroke=\"#466365\" stroke-width=\"1.8\" /><polygon points=\"157,110 148.05572809000083,110 151.6334368540005,117.15541752799933\" fill=\"#466365\" stroke=\"#466365\" stroke-width=\"1.8\"/><line x1=\"157\" y1=\"110\" x2=\"183\" y2=\"32\" stroke=\"#ed6a5a\" stroke-width=\"1.8\" /><polygon points=\"183,32 176.67544467966326,38.32455532033676 184.26491106406735,40.85437744847146\" fill=\"#ed6a5a\" stroke=\"#ed6a5a\" stroke-width=\"1.8\"/><line x1=\"105\" y1=\"136\" x2=\"183\" y2=\"32\" stroke=\"#2f2235\" stroke-width=\"1.8\" /><polygon points=\"183,32 175,36 181.39999999999998,40.8\" fill=\"#2f2235\" stroke=\"#2f2235\" stroke-width=\"1.8\"/><text x=\"122\" y=\"101\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">u</text><text x=\"194\" y=\"73\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">v</text><text x=\"222\" y=\"32\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">u + v</text></svg>",
+            "caption": "Tip-to-tail addition: (2,1)+(1,3)=(3,4). The diagonal is the sum."
+          },
+          "questions": [
+            {
+              "id": "1-0-0",
+              "prompt": "(2,3)+(−4,1)",
+              "answer": "-2,4",
+              "hint": "Add corresponding coordinates.",
+              "explanation": "2−4=−2; 3+1=4.",
+              "mode": "self"
+            },
+            {
+              "id": "1-0-1",
+              "prompt": "−3(1,−2)",
+              "answer": "-3,6",
+              "hint": "Multiply each coordinate.",
+              "explanation": "The direction reverses and length triples.",
+              "mode": "self"
+            },
+            {
+              "id": "1-0-2",
+              "prompt": "Is (1,2,3) equal to (3,2,1)?",
+              "answer": "False",
+              "hint": "Coordinates have an order.",
+              "explanation": "Vectors with different coordinate values are unequal.",
+              "choices": [
+                "True",
+                "False"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "1-1",
+          "title": "Span, lines and planes",
+          "goal": "Represent geometry using combinations and affine shifts.",
+          "blocks": [
+            {
+              "heading": "Span",
+              "text": "span(v₁,…,vₖ) is the set of all their linear combinations. A single nonzero vector spans a line through 0. Two independent vectors in R³ span a plane through 0."
+            },
+            {
+              "heading": "Parametric lines",
+              "text": "The line through point p with nonzero direction d has x=p+td, t∈R. It contains the origin only if p lies in span(d)."
+            },
+            {
+              "heading": "Planes",
+              "text": "A plane through p with independent directions d,e has x=p+sd+te. This is affine; its direction space is span(d,e), and it is a subspace precisely when it contains 0."
+            },
+            {
+              "heading": "Membership",
+              "text": "To decide if b lies in a span, equate coordinates in c₁v₁+⋯+cₖvₖ=b and solve. A consistent system is a constructive certificate of membership."
+            }
+          ],
+          "example": {
+            "prompt": "Does (5,1) belong to span((1,1),(2,0))?",
+            "solution": "a(1,1)+b(2,0)=(5,1) gives a=1 and a+2b=5, so b=2. Yes."
+          },
+          "trap": "A line/plane not through the origin is not a vector subspace.",
+          "review": "Distinguish span through zero from affine lines and planes shifted by a point. A direction determines a line, a base point fixes its position.",
+          "connection": "This distinction makes homogeneous solution spaces different from their translated nonhomogeneous solution sets.",
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 176\" role=\"img\" aria-label=\"A span passes through zero; translating it by p creates an affine line.\"><rect width=\"420\" height=\"176\" fill=\"#f8f9f5\"/><line x1=\"10\" y1=\"12\" x2=\"10\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"34\" y1=\"12\" x2=\"34\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"58\" y1=\"12\" x2=\"58\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"82\" y1=\"12\" x2=\"82\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"106\" y1=\"12\" x2=\"106\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"130\" y1=\"12\" x2=\"130\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"154\" y1=\"12\" x2=\"154\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"178\" y1=\"12\" x2=\"178\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"202\" y1=\"12\" x2=\"202\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"226\" y1=\"12\" x2=\"226\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"250\" y1=\"12\" x2=\"250\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"274\" y1=\"12\" x2=\"274\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"298\" y1=\"12\" x2=\"298\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"322\" y1=\"12\" x2=\"322\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"346\" y1=\"12\" x2=\"346\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"370\" y1=\"12\" x2=\"370\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"394\" y1=\"12\" x2=\"394\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"418\" y1=\"12\" x2=\"418\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"18\" x2=\"408\" y2=\"18\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"42\" x2=\"408\" y2=\"42\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"66\" x2=\"408\" y2=\"66\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"90\" x2=\"408\" y2=\"90\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"114\" x2=\"408\" y2=\"114\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"138\" x2=\"408\" y2=\"138\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"162\" x2=\"408\" y2=\"162\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"90\" x2=\"408\" y2=\"90\" stroke=\"#2f2235\" stroke-width=\"1.8\" /><line x1=\"178\" y1=\"12\" x2=\"178\" y2=\"164\" stroke=\"#2f2235\" stroke-width=\"1.8\" /><text x=\"402\" y=\"85\" font-family=\"system-ui,sans-serif\" font-size=\"10\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">x</text><text x=\"188\" y=\"12\" font-family=\"system-ui,sans-serif\" font-size=\"10\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">y</text><line x1=\"34\" y1=\"162\" x2=\"322\" y2=\"18\" stroke=\"#466365\" stroke-width=\"1.8\" /><line x1=\"34\" y1=\"138\" x2=\"274\" y2=\"18\" stroke=\"#ed6a5a\" stroke-width=\"1.8\" stroke-dasharray=\"4 3\"/><circle cx=\"178\" cy=\"90\" r=\"3\" fill=\"#2f2235\"/><circle cx=\"178\" cy=\"66\" r=\"4\" fill=\"#ed6a5a\"/><line x1=\"178\" y1=\"90\" x2=\"226\" y2=\"66\" stroke=\"#466365\" stroke-width=\"1.8\" /><polygon points=\"226,66 217.05572809000083,66 220.6334368540005,73.15541752799933\" fill=\"#466365\" stroke=\"#466365\" stroke-width=\"1.8\"/><text x=\"303\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">span(d)</text><text x=\"283\" y=\"13\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">p + span(d)</text></svg>",
+            "caption": "A span passes through zero; translating it by p creates an affine line."
+          },
+          "questions": [
+            {
+              "id": "1-1-0",
+              "prompt": "Does (4,6) lie in span((2,3))?",
+              "answer": "True",
+              "hint": "Try a single scalar.",
+              "explanation": "2(2,3)=(4,6).",
+              "choices": [
+                "True",
+                "False"
+              ]
+            },
+            {
+              "id": "1-1-1",
+              "prompt": "For p=(1,2), d=(2,−1), find p+3d.",
+              "answer": "7,-1",
+              "hint": "Add three times the direction.",
+              "explanation": "(1,2)+(6,−3)=(7,−1).",
+              "mode": "self"
+            },
+            {
+              "id": "1-1-2",
+              "prompt": "What is span of the zero vector?",
+              "answer": "{0}",
+              "hint": "All scalar multiples remain the zero vector.",
+              "explanation": "span(0)={0}.",
+              "mode": "self"
+            }
+          ]
+        },
+        {
+          "id": "1-2",
+          "title": "Linear independence",
+          "goal": "Tell redundant vectors apart from independent directions.",
+          "blocks": [
+            {
+              "heading": "Definition",
+              "text": "Vectors v₁,…,vₖ are independent exactly when c₁v₁+⋯+cₖvₖ=0 forces every cᵢ=0. They are dependent if a nontrivial relation exists."
+            },
+            {
+              "heading": "Redundancy",
+              "text": "In any nontrivial relation, solve for a vector whose coefficient is nonzero. That vector is a combination of others. Conversely a redundant vector creates a nontrivial relation."
+            },
+            {
+              "heading": "Geometry",
+              "text": "Two nonzero vectors are independent when neither is a scalar multiple of the other. Three vectors in R³ are independent when they are not all confined to a plane through zero."
+            },
+            {
+              "heading": "Dimension intuition",
+              "text": "More than n vectors in Rⁿ must be dependent. Independent vectors in Rⁿ need not span if there are fewer than n. A set containing 0 is always dependent."
+            }
+          ],
+          "example": {
+            "prompt": "Determine whether (1,2), (3,6) are independent.",
+            "solution": "3(1,2)−(3,6)=0 is a nontrivial relation. They are dependent. The second vector adds no direction."
+          },
+          "trap": "Do not confuse many distinct vectors with independent vectors.",
+          "review": "Only the trivial combination equal to zero establishes independence. A zero vector or redundant column destroys independence.",
+          "connection": "Independence measures the number of genuinely new directions and later defines bases and pivot columns.",
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 176\" role=\"img\" aria-label=\"Collinear vectors are dependent; two non-collinear nonzero vectors in R² are independent.\"><rect width=\"420\" height=\"176\" fill=\"#f8f9f5\"/><line x1=\"2\" y1=\"12\" x2=\"2\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"24\" y1=\"12\" x2=\"24\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"46\" y1=\"12\" x2=\"46\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"68\" y1=\"12\" x2=\"68\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"90\" y1=\"12\" x2=\"90\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"112\" y1=\"12\" x2=\"112\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"134\" y1=\"12\" x2=\"134\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"156\" y1=\"12\" x2=\"156\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"178\" y1=\"12\" x2=\"178\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"200\" y1=\"12\" x2=\"200\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"222\" y1=\"12\" x2=\"222\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"244\" y1=\"12\" x2=\"244\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"266\" y1=\"12\" x2=\"266\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"288\" y1=\"12\" x2=\"288\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"310\" y1=\"12\" x2=\"310\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"332\" y1=\"12\" x2=\"332\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"354\" y1=\"12\" x2=\"354\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"376\" y1=\"12\" x2=\"376\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"398\" y1=\"12\" x2=\"398\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"3\" x2=\"408\" y2=\"3\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"25\" x2=\"408\" y2=\"25\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"47\" x2=\"408\" y2=\"47\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"69\" x2=\"408\" y2=\"69\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"91\" x2=\"408\" y2=\"91\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"113\" x2=\"408\" y2=\"113\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"135\" x2=\"408\" y2=\"135\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"157\" x2=\"408\" y2=\"157\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"135\" x2=\"408\" y2=\"135\" stroke=\"#2f2235\" stroke-width=\"1.8\" /><line x1=\"90\" y1=\"12\" x2=\"90\" y2=\"164\" stroke=\"#2f2235\" stroke-width=\"1.8\" /><text x=\"402\" y=\"130\" font-family=\"system-ui,sans-serif\" font-size=\"10\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">x</text><text x=\"100\" y=\"12\" font-family=\"system-ui,sans-serif\" font-size=\"10\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">y</text><line x1=\"90\" y1=\"135\" x2=\"134\" y2=\"113\" stroke=\"#466365\" stroke-width=\"1.8\" /><polygon points=\"134,113 125.05572809000084,113 128.6334368540005,120.15541752799933\" fill=\"#466365\" stroke=\"#466365\" stroke-width=\"1.8\"/><line x1=\"90\" y1=\"135\" x2=\"178\" y2=\"91\" stroke=\"#ed6a5a\" stroke-width=\"1.8\" /><polygon points=\"178,91 169.05572809000083,91 172.6334368540005,98.15541752799933\" fill=\"#ed6a5a\" stroke=\"#ed6a5a\" stroke-width=\"1.8\"/><text x=\"117\" y=\"106\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">u</text><text x=\"189\" y=\"89\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">2u</text><line x1=\"210\" y1=\"18\" x2=\"210\" y2=\"160\" stroke=\"#2f2235\" stroke-width=\"1.8\" /><line x1=\"253\" y1=\"135\" x2=\"341\" y2=\"135\" stroke=\"#466365\" stroke-width=\"1.8\" /><polygon points=\"341,135 333,131 333,139\" fill=\"#466365\" stroke=\"#466365\" stroke-width=\"1.8\"/><line x1=\"253\" y1=\"135\" x2=\"253\" y2=\"69\" stroke=\"#ed6a5a\" stroke-width=\"1.8\" /><polygon points=\"253,69 249,77 257,77\" fill=\"#ed6a5a\" stroke=\"#ed6a5a\" stroke-width=\"1.8\"/><text x=\"347\" y=\"127\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">e₁</text><text x=\"267\" y=\"69\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">e₂</text><text x=\"110\" y=\"20\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"650\" text-anchor=\"middle\" fill=\"#2f2235\">Dependent</text><text x=\"313\" y=\"20\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"650\" text-anchor=\"middle\" fill=\"#2f2235\">Independent</text></svg>",
+            "caption": "Collinear vectors are dependent; two non-collinear nonzero vectors in R² are independent."
+          },
+          "questions": [
+            {
+              "id": "1-2-0",
+              "prompt": "Are (1,0),(0,1) independent?",
+              "answer": "True",
+              "hint": "Check a(1,0)+b(0,1)=0.",
+              "explanation": "This gives a=b=0.",
+              "choices": [
+                "True",
+                "False"
+              ]
+            },
+            {
+              "id": "1-2-1",
+              "prompt": "Any set containing 0 is independent.",
+              "answer": "False",
+              "hint": "Put coefficient 1 on 0 and 0 on the others.",
+              "explanation": "The resulting relation is nontrivial.",
+              "choices": [
+                "True",
+                "False"
+              ]
+            },
+            {
+              "id": "1-2-2",
+              "prompt": "How many independent vectors can R³ contain at most?",
+              "answer": 3,
+              "hint": "Compare direction count and dimension.",
+              "explanation": "Any set of size 4 or greater is dependent."
+            }
+          ]
+        },
+        {
+          "id": "1-3",
+          "title": "Dot product, norm and angle",
+          "goal": "Compute orthogonality and geometric length.",
+          "blocks": [
+            {
+              "heading": "Dot product",
+              "text": "u·v=Σuᵢvᵢ. It is symmetric and bilinear. The Euclidean norm is ||u||=√(u·u). u·u≥0, with equality only at u=0."
+            },
+            {
+              "heading": "Angles",
+              "text": "For nonzero vectors, cos θ=(u·v)/(||u||||v||). Orthogonality means u·v=0. The zero vector is orthogonal to every vector but has no defined angle."
+            },
+            {
+              "heading": "Cauchy–Schwarz",
+              "text": "|u·v|≤||u||||v||. One derivation considers the nonnegative quadratic ||u−tv||² and minimizes it over t."
+            },
+            {
+              "heading": "Triangle inequality",
+              "text": "||u+v||²=||u||²+2u·v+||v||² ≤ (||u||+||v||)². Taking square roots yields ||u+v||≤||u||+||v||."
+            }
+          ],
+          "example": {
+            "prompt": "u=(3,−4), v=(4,3). Compute lengths and angle.",
+            "solution": "u·v=12−12=0; both norms are 5. Thus θ=90°."
+          },
+          "trap": "The dot product is a scalar, not a vector.",
+          "review": "Compute u·v, norms, and the angle of nonzero vectors. Dot product sign indicates acute, right, or obtuse angle.",
+          "connection": "Orthogonality simplifies independence proofs and determines projection and distance.",
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 176\" role=\"img\" aria-label=\"The displayed acute angle has a positive dot product. A right angle gives zero.\"><rect width=\"420\" height=\"176\" fill=\"#f8f9f5\"/><line x1=\"1\" y1=\"12\" x2=\"1\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"26\" y1=\"12\" x2=\"26\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"51\" y1=\"12\" x2=\"51\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"76\" y1=\"12\" x2=\"76\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"101\" y1=\"12\" x2=\"101\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"126\" y1=\"12\" x2=\"126\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"151\" y1=\"12\" x2=\"151\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"176\" y1=\"12\" x2=\"176\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"201\" y1=\"12\" x2=\"201\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"226\" y1=\"12\" x2=\"226\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"251\" y1=\"12\" x2=\"251\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"276\" y1=\"12\" x2=\"276\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"301\" y1=\"12\" x2=\"301\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"326\" y1=\"12\" x2=\"326\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"351\" y1=\"12\" x2=\"351\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"376\" y1=\"12\" x2=\"376\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"401\" y1=\"12\" x2=\"401\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"12\" x2=\"408\" y2=\"12\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"37\" x2=\"408\" y2=\"37\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"62\" x2=\"408\" y2=\"62\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"87\" x2=\"408\" y2=\"87\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"112\" x2=\"408\" y2=\"112\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"137\" x2=\"408\" y2=\"137\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"162\" x2=\"408\" y2=\"162\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"137\" x2=\"408\" y2=\"137\" stroke=\"#2f2235\" stroke-width=\"1.8\" /><line x1=\"126\" y1=\"12\" x2=\"126\" y2=\"164\" stroke=\"#2f2235\" stroke-width=\"1.8\" /><text x=\"402\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"10\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">x</text><text x=\"136\" y=\"12\" font-family=\"system-ui,sans-serif\" font-size=\"10\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">y</text><line x1=\"126\" y1=\"137\" x2=\"226\" y2=\"137\" stroke=\"#466365\" stroke-width=\"1.8\" /><polygon points=\"226,137 218,133 218,141\" fill=\"#466365\" stroke=\"#466365\" stroke-width=\"1.8\"/><line x1=\"126\" y1=\"137\" x2=\"201\" y2=\"62\" stroke=\"#ed6a5a\" stroke-width=\"1.8\" /><polygon points=\"201,62 192.51471862576145,64.8284271247462 198.17157287525382,70.48528137423857\" fill=\"#ed6a5a\" stroke=\"#ed6a5a\" stroke-width=\"1.8\"/><path d=\"M159 137 A33 33 0 0 0 149.33 113.67\" stroke=\"#2f2235\" fill=\"none\"/><text x=\"173\" y=\"120\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">θ</text><text x=\"237\" y=\"143\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">u</text><text x=\"217\" y=\"55\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">v</text><text x=\"322\" y=\"40\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">u·v = ‖u‖‖v‖ cos θ</text></svg>",
+            "caption": "The displayed acute angle has a positive dot product. A right angle gives zero."
+          },
+          "questions": [
+            {
+              "id": "1-3-0",
+              "prompt": "(2,−1)·(3,5)",
+              "answer": 1,
+              "hint": "Multiply coordinates and sum.",
+              "explanation": "6−5=1."
+            },
+            {
+              "id": "1-3-1",
+              "prompt": "|| (3,4) ||",
+              "answer": 5,
+              "hint": "Use Pythagoras.",
+              "explanation": "√(9+16)=5."
+            },
+            {
+              "id": "1-3-2",
+              "prompt": "If two nonzero vectors have a negative dot product, is their angle greater than 90°?",
+              "answer": "True",
+              "hint": "The cosine is negative.",
+              "explanation": "θ lies strictly between 90° and 180°, or is 180°.",
+              "choices": [
+                "True",
+                "False"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "1-4",
+          "title": "Cross product and planes",
+          "goal": "Use normals, orient area and solve plane equations.",
+          "blocks": [
+            {
+              "heading": "Cross product in R³",
+              "text": "u×v=(u₂v₃−u₃v₂, u₃v₁−u₁v₃, u₁v₂−u₂v₁). It is perpendicular to both inputs; switching the inputs negates it."
+            },
+            {
+              "heading": "Geometric meaning",
+              "text": "||u×v|| is the parallelogram area, ||u||||v||sin θ. The cross product vanishes exactly when the directions are dependent."
+            },
+            {
+              "heading": "Scalar equation of a plane",
+              "text": "For a nonzero normal n, the plane through p has n·(x−p)=0, or n·x=n·p. Cross two independent directions to find a normal."
+            },
+            {
+              "heading": "Intersections",
+              "text": "Substitute the line x=p+td into n·x=d. If n·d_line≠0, solve for one parameter; if the coefficient vanishes, the line is parallel and is wholly in or disjoint from the plane."
+            }
+          ],
+          "example": {
+            "prompt": "Plane through p=(1,0,2) with directions (1,0,1),(0,1,1).",
+            "solution": "Cross directions: n=(−1,−1,1). Then n·p=1. Plane: −x−y+z=1."
+          },
+          "trap": "Cross product is a special R³ operation; dot product works in all Rⁿ.",
+          "review": "Compute the oriented cross product in R³ and use a nonzero normal to express a plane. Dependent directions give a zero cross product.",
+          "connection": "This links arithmetic to geometry, and shows how linear constraints can represent planar subspaces or affine sets.",
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 176\" role=\"img\" aria-label=\"A cross product gives an oriented perpendicular direction; the parallelogram area is ‖u × v‖. Schematic oblique projection.\"><rect width=\"420\" height=\"176\" fill=\"#f8f9f5\"/><polygon points=\"70,135 186,154 304,83 187,64\" fill=\"#a8dcd1\" stroke=\"#466365\" stroke-width=\"1.8\"/><line x1=\"186\" y1=\"154\" x2=\"304\" y2=\"83\" stroke=\"#466365\" stroke-width=\"1.8\" /><polygon points=\"304,83 295.0829347764288,83.69709956145182 299.20744051501873,90.5519119157281\" fill=\"#466365\" stroke=\"#466365\" stroke-width=\"1.8\"/><line x1=\"186\" y1=\"154\" x2=\"70\" y2=\"135\" stroke=\"#ed6a5a\" stroke-width=\"1.8\" /><polygon points=\"70,135 77.24824251895033,140.2405133705087 78.54135620777716,132.34571400714495\" fill=\"#ed6a5a\" stroke=\"#ed6a5a\" stroke-width=\"1.8\"/><line x1=\"186\" y1=\"154\" x2=\"186\" y2=\"26\" stroke=\"#2f2235\" stroke-width=\"1.8\" /><polygon points=\"186,26 182,34 190,34\" fill=\"#2f2235\" stroke=\"#2f2235\" stroke-width=\"1.8\"/><text x=\"314\" y=\"81\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">u</text><text x=\"55\" y=\"136\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">v</text><text x=\"211\" y=\"24\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">u × v</text><text x=\"336\" y=\"145\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">plane</text></svg>",
+            "caption": "A cross product gives an oriented perpendicular direction; the parallelogram area is ‖u × v‖. Schematic oblique projection."
+          },
+          "questions": [
+            {
+              "id": "1-4-0",
+              "prompt": "(1,0,0)×(0,1,0)",
+              "answer": "0,0,1",
+              "hint": "Use the orientation formula.",
+              "explanation": "e₁×e₂=e₃.",
+              "mode": "self"
+            },
+            {
+              "id": "1-4-1",
+              "prompt": "Find a normal to x+2y−3z=7 whose first coordinate is 1.",
+              "answer": "1,2,-3",
+              "hint": "Read the coefficients.",
+              "explanation": "The constant is not a coordinate of n.",
+              "mode": "self"
+            },
+            {
+              "id": "1-4-2",
+              "prompt": "Are (1,2,3) and (2,4,6) independent?",
+              "answer": "False",
+              "hint": "Second vector is twice first.",
+              "explanation": "Their cross product is zero.",
+              "choices": [
+                "True",
+                "False"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "1-5",
+          "title": "Projection and distance",
+          "goal": "Resolve a vector into parallel and perpendicular pieces.",
+          "blocks": [
+            {
+              "heading": "Projection on a nonzero vector",
+              "text": "proj_v(u)=((u·v)/(v·v))v. The residual u−proj_v(u) is perpendicular to v, as direct dot-product expansion shows."
+            },
+            {
+              "heading": "Geometry",
+              "text": "The projection is the nearest point to u on span(v); any other point differs in a parallel amount, so squared distance grows by Pythagoras."
+            },
+            {
+              "heading": "Distance to line",
+              "text": "For a point x and affine line p+td, project x−p onto d. The foot is p+proj_d(x−p), and distance is the norm of x−foot."
+            },
+            {
+              "heading": "Distance to plane",
+              "text": "For plane n·x=d, signed distance is (n·x−d)/||n||. Absolute distance is its absolute value; nearest point equals x−((n·x−d)/(n·n))n."
+            }
+          ],
+          "example": {
+            "prompt": "Project u=(3,4) on v=(1,2).",
+            "solution": "u·v=11; v·v=5. Projection=(11/5,22/5). Residual=(4/5,−2/5) has dot product 0 with v."
+          },
+          "trap": "Normalize by v·v for the coefficient, not ||v|| alone.",
+          "review": "Projection onto nonzero v equals ((u·v)/(v·v))v. The difference is orthogonal to v and its norm is the distance to the line.",
+          "connection": "This ties angle, inner product, and decomposition together; projections later support orthogonal methods.",
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 176\" role=\"img\" aria-label=\"Project (4,3) onto the x-axis to obtain (4,0); the vertical residual is orthogonal.\"><rect width=\"420\" height=\"176\" fill=\"#f8f9f5\"/><line x1=\"10\" y1=\"12\" x2=\"10\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"35\" y1=\"12\" x2=\"35\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"60\" y1=\"12\" x2=\"60\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"85\" y1=\"12\" x2=\"85\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"110\" y1=\"12\" x2=\"110\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"135\" y1=\"12\" x2=\"135\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"160\" y1=\"12\" x2=\"160\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"185\" y1=\"12\" x2=\"185\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"210\" y1=\"12\" x2=\"210\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"235\" y1=\"12\" x2=\"235\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"260\" y1=\"12\" x2=\"260\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"285\" y1=\"12\" x2=\"285\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"310\" y1=\"12\" x2=\"310\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"335\" y1=\"12\" x2=\"335\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"360\" y1=\"12\" x2=\"360\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"385\" y1=\"12\" x2=\"385\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"410\" y1=\"12\" x2=\"410\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"13\" x2=\"408\" y2=\"13\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"38\" x2=\"408\" y2=\"38\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"63\" x2=\"408\" y2=\"63\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"88\" x2=\"408\" y2=\"88\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"113\" x2=\"408\" y2=\"113\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"138\" x2=\"408\" y2=\"138\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"163\" x2=\"408\" y2=\"163\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"138\" x2=\"408\" y2=\"138\" stroke=\"#2f2235\" stroke-width=\"1.8\" /><line x1=\"85\" y1=\"12\" x2=\"85\" y2=\"164\" stroke=\"#2f2235\" stroke-width=\"1.8\" /><text x=\"402\" y=\"133\" font-family=\"system-ui,sans-serif\" font-size=\"10\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">x</text><text x=\"95\" y=\"12\" font-family=\"system-ui,sans-serif\" font-size=\"10\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">y</text><line x1=\"85\" y1=\"138\" x2=\"235\" y2=\"138\" stroke=\"#466365\" stroke-width=\"1.8\" /><polygon points=\"235,138 227,134 227,142\" fill=\"#466365\" stroke=\"#466365\" stroke-width=\"1.8\"/><line x1=\"85\" y1=\"138\" x2=\"185\" y2=\"63\" stroke=\"#ed6a5a\" stroke-width=\"1.8\" /><polygon points=\"185,63 176.2,64.6 181,71\" fill=\"#ed6a5a\" stroke=\"#ed6a5a\" stroke-width=\"1.8\"/><line x1=\"85\" y1=\"138\" x2=\"185\" y2=\"138\" stroke=\"#2f2235\" stroke-width=\"1.8\" /><polygon points=\"185,138 177,134 177,142\" fill=\"#2f2235\" stroke=\"#2f2235\" stroke-width=\"1.8\"/><line x1=\"185\" y1=\"63\" x2=\"185\" y2=\"138\" stroke=\"#ed6a5a\" stroke-width=\"1.8\" stroke-dasharray=\"4 3\"/><line x1=\"175\" y1=\"138\" x2=\"175\" y2=\"128\" stroke=\"#2f2235\" stroke-width=\"1.8\" /><line x1=\"175\" y1=\"128\" x2=\"185\" y2=\"128\" stroke=\"#2f2235\" stroke-width=\"1.8\" /><text x=\"243\" y=\"142\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">v</text><text x=\"195\" y=\"58\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">u</text><text x=\"136\" y=\"155\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">projᵥ(u)</text><text x=\"270\" y=\"96\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">residual ⟂ v</text></svg>",
+            "caption": "Project (4,3) onto the x-axis to obtain (4,0); the vertical residual is orthogonal."
+          },
+          "questions": [
+            {
+              "id": "1-5-0",
+              "prompt": "proj_(1,0)(2,7)",
+              "answer": "2,0",
+              "hint": "Keep horizontal component.",
+              "explanation": "Dot is 2 and denominator 1.",
+              "mode": "self"
+            },
+            {
+              "id": "1-5-1",
+              "prompt": "Distance from (0,0,3) to plane z=1?",
+              "answer": 2,
+              "hint": "Plane normal is unit length.",
+              "explanation": "|3−1|=2."
+            },
+            {
+              "id": "1-5-2",
+              "prompt": "What is u−proj_v(u) relative to v?",
+              "answer": "Orthogonal",
+              "hint": "Expand the dot product.",
+              "explanation": "The inner-product terms cancel.",
+              "mode": "self"
+            }
+          ]
+        }
+      ],
+      "review": "Everything here is expressible via linear combinations. Independence means a nontrivial combination cannot vanish; orthogonality is measured by a dot product.",
+      "figures": [
+        {
+          "key": "vector",
+          "title": "Vector geometry and projection"
+        },
+        {
+          "key": "proof",
+          "title": "Claim inspector"
+        },
+        {
+          "key": "cross",
+          "title": "Cross product: orientation and area"
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Systems of equations",
+      "summary": "Turn linear equations into an augmented matrix, reduce it, identify pivots and free variables, and distinguish affine and homogeneous solution sets.",
+      "applications": [
+        {
+          "title": "Circuit analysis",
+          "text": "Apply linear Kirchhoff equations for ideal resistive circuits and solve for unknown currents or voltages."
+        },
+        {
+          "title": "Balancing flows",
+          "text": "Model linear conservation constraints; row reduction identifies redundant equations and underdetermined flows."
+        },
+        {
+          "title": "Constraint checking",
+          "text": "Detect contradictory linear requirements via a nonzero constant in an otherwise zero row."
+        }
+      ],
+      "lessons": [
+        {
+          "id": "2-0",
+          "title": "Linear systems and augmented matrices",
+          "goal": "Translate equations to matrix form.",
+          "blocks": [
+            {
+              "heading": "Linear equations",
+              "text": "Each equation has form a₁x₁+⋯+aₙxₙ=b. Products like xy and powers x² are not linear. In matrix form Ax=b, A has m rows and n columns."
+            },
+            {
+              "heading": "Augmented matrix",
+              "text": "Write coefficients and constants side by side as [A|b]. Fix a variable order and include zeros for missing variables."
+            },
+            {
+              "heading": "Row operations",
+              "text": "Swap two rows; multiply one row by a nonzero scalar; add a multiple of one row to another. Each operation is reversible and leaves the solution set unchanged."
+            },
+            {
+              "heading": "Why elimination",
+              "text": "Replace equations with simpler equivalent ones. Row operations can make a variable disappear from other equations, then substitution/back-substitution solves the system."
+            }
+          ],
+          "example": {
+            "prompt": "Solve x+2y=5 and 3x−y=1.",
+            "solution": "Subtract 3 times first equation from second: −7y=−14, y=2. Then x=1."
+          },
+          "trap": "Changing only one coefficient without applying the corresponding row operation changes the equations.",
+          "review": "Represent equations as Ax=b with one row per equation and one column per unknown. Preserve equivalence under row swaps, nonzero scalings and replacements.",
+          "connection": "The augmented matrix is the starting point for all solution classification and rank calculations.",
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 176\" role=\"img\" aria-label=\"The lines x+y=3 and x−y=1 meet only at (2,1).\"><rect width=\"420\" height=\"176\" fill=\"#f8f9f5\"/><line x1=\"14\" y1=\"12\" x2=\"14\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"38\" y1=\"12\" x2=\"38\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"62\" y1=\"12\" x2=\"62\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"86\" y1=\"12\" x2=\"86\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"110\" y1=\"12\" x2=\"110\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"134\" y1=\"12\" x2=\"134\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"158\" y1=\"12\" x2=\"158\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"182\" y1=\"12\" x2=\"182\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"206\" y1=\"12\" x2=\"206\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"230\" y1=\"12\" x2=\"230\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"254\" y1=\"12\" x2=\"254\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"278\" y1=\"12\" x2=\"278\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"302\" y1=\"12\" x2=\"302\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"326\" y1=\"12\" x2=\"326\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"350\" y1=\"12\" x2=\"350\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"374\" y1=\"12\" x2=\"374\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"398\" y1=\"12\" x2=\"398\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"18\" x2=\"408\" y2=\"18\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"42\" x2=\"408\" y2=\"42\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"66\" x2=\"408\" y2=\"66\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"90\" x2=\"408\" y2=\"90\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"114\" x2=\"408\" y2=\"114\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"138\" x2=\"408\" y2=\"138\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"162\" x2=\"408\" y2=\"162\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"138\" x2=\"408\" y2=\"138\" stroke=\"#2f2235\" stroke-width=\"1.8\" /><line x1=\"110\" y1=\"12\" x2=\"110\" y2=\"164\" stroke=\"#2f2235\" stroke-width=\"1.8\" /><text x=\"402\" y=\"133\" font-family=\"system-ui,sans-serif\" font-size=\"10\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">x</text><text x=\"120\" y=\"12\" font-family=\"system-ui,sans-serif\" font-size=\"10\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">y</text><line x1=\"110\" y1=\"66\" x2=\"182\" y2=\"138\" stroke=\"#466365\" stroke-width=\"1.8\" /><line x1=\"110\" y1=\"162\" x2=\"182\" y2=\"90\" stroke=\"#ed6a5a\" stroke-width=\"1.8\" /><circle cx=\"158\" cy=\"114\" r=\"5\" fill=\"#2f2235\"/><text x=\"175\" y=\"102\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">(2,1)</text><text x=\"287\" y=\"51\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">x + y = 3</text><text x=\"287\" y=\"75\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">x − y = 1</text><text x=\"285\" y=\"125\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#2f2235\">one intersection</text></svg>",
+            "caption": "The lines x+y=3 and x−y=1 meet only at (2,1)."
+          },
+          "questions": [
+            {
+              "id": "2-0-0",
+              "prompt": "How many columns does the coefficient matrix of 3 equations in 5 unknowns have?",
+              "answer": 5,
+              "hint": "Columns correspond to unknowns.",
+              "explanation": "A is 3×5."
+            },
+            {
+              "id": "2-0-1",
+              "prompt": "Solve x+y=3, x−y=1.",
+              "answer": "2,1",
+              "hint": "Add the equations.",
+              "explanation": "2x=4, so x=2 and y=1.",
+              "mode": "self"
+            },
+            {
+              "id": "2-0-2",
+              "prompt": "Multiplying a row by zero is an allowed elementary operation.",
+              "answer": "False",
+              "hint": "Can you reverse it?",
+              "explanation": "Multiplying by zero loses information.",
+              "choices": [
+                "True",
+                "False"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2-1",
+          "title": "REF, RREF and pivots",
+          "goal": "Recognize echelon forms and reduce matrices systematically.",
+          "blocks": [
+            {
+              "heading": "REF",
+              "text": "A row echelon form has all zero rows at bottom and successive leading nonzero entries farther to the right; all entries beneath each pivot are zero."
+            },
+            {
+              "heading": "RREF",
+              "text": "In reduced row echelon form each leading entry is 1 and is the only nonzero entry in its column. Every matrix has one unique RREF."
+            },
+            {
+              "heading": "Algorithm",
+              "text": "Find leftmost available nonzero entry in rows not yet pivoted, swap into pivot row, scale to 1, clear column entries, move down and right. Repeat."
+            },
+            {
+              "heading": "Rank",
+              "text": "Rank equals number of pivot columns. In an augmented system, distinguish coefficient pivots from a pivot in the constants column, which signals inconsistency."
+            }
+          ],
+          "example": {
+            "prompt": "Reduce [[1,2|3],[2,4|6]].",
+            "solution": "R₂←R₂−2R₁ gives zero second row. Already RREF: [1,2|3], [0,0|0]. One pivot and one free variable."
+          },
+          "trap": "Pivot columns are identified after elimination, but basis vectors for the column space come from the original matrix.",
+          "review": "Locate pivots, create zeros below them for REF, then normalize and clear above each pivot for RREF. RREF is unique.",
+          "connection": "RREF exposes independent constraints and free variables, and is the basis of rank, kernel and inverse methods.",
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 176\" role=\"img\" aria-label=\"Eliminate below pivots for REF, then above pivots for RREF. Teal squares identify pivot positions.\"><rect width=\"420\" height=\"176\" fill=\"#f8f9f5\"/><path d=\"M20 52h-5v81h5 M113 52h5v81h-5\" fill=\"none\" stroke=\"#2f2235\" stroke-width=\"1.4\"/><rect x=\"28\" y=\"54\" width=\"23\" height=\"23\" rx=\"4\" fill=\"#a8dcd1\" stroke=\"#a8dcd1\" stroke-width=\".9\"/><text x=\"39.5\" y=\"69.55\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">1</text><text x=\"66.5\" y=\"69.55\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">2</text><text x=\"93.5\" y=\"69.55\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">3</text><text x=\"39.5\" y=\"96.55\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">2</text><text x=\"66.5\" y=\"96.55\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">5</text><text x=\"93.5\" y=\"96.55\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">8</text><text x=\"39.5\" y=\"123.55\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">0</text><text x=\"66.5\" y=\"123.55\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">0</text><text x=\"93.5\" y=\"123.55\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">0</text><line x1=\"122\" y1=\"89\" x2=\"151\" y2=\"89\" stroke=\"#466365\" stroke-width=\"1.8\" /><polygon points=\"151,89 143,85 143,93\" fill=\"#466365\" stroke=\"#466365\" stroke-width=\"1.8\"/><path d=\"M170 52h-5v81h5 M263 52h5v81h-5\" fill=\"none\" stroke=\"#2f2235\" stroke-width=\"1.4\"/><rect x=\"178\" y=\"54\" width=\"23\" height=\"23\" rx=\"4\" fill=\"#a8dcd1\" stroke=\"#a8dcd1\" stroke-width=\".9\"/><text x=\"189.5\" y=\"69.55\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">1</text><text x=\"216.5\" y=\"69.55\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">2</text><text x=\"243.5\" y=\"69.55\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">3</text><text x=\"189.5\" y=\"96.55\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">0</text><rect x=\"205\" y=\"81\" width=\"23\" height=\"23\" rx=\"4\" fill=\"#a8dcd1\" stroke=\"#a8dcd1\" stroke-width=\".9\"/><text x=\"216.5\" y=\"96.55\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">1</text><text x=\"243.5\" y=\"96.55\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">2</text><text x=\"189.5\" y=\"123.55\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">0</text><text x=\"216.5\" y=\"123.55\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">0</text><text x=\"243.5\" y=\"123.55\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">0</text><line x1=\"266\" y1=\"89\" x2=\"292\" y2=\"89\" stroke=\"#466365\" stroke-width=\"1.8\" /><polygon points=\"292,89 284,85 284,93\" fill=\"#466365\" stroke=\"#466365\" stroke-width=\"1.8\"/><path d=\"M310 52h-5v72h5 M394 52h5v72h-5\" fill=\"none\" stroke=\"#2f2235\" stroke-width=\"1.4\"/><rect x=\"318\" y=\"54\" width=\"20\" height=\"20\" rx=\"4\" fill=\"#a8dcd1\" stroke=\"#a8dcd1\" stroke-width=\".9\"/><text x=\"328\" y=\"67.6\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">1</text><text x=\"352\" y=\"67.6\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">0</text><text x=\"376\" y=\"67.6\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">-1</text><text x=\"328\" y=\"91.6\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">0</text><rect x=\"342\" y=\"78\" width=\"20\" height=\"20\" rx=\"4\" fill=\"#a8dcd1\" stroke=\"#a8dcd1\" stroke-width=\".9\"/><text x=\"352\" y=\"91.6\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">1</text><text x=\"376\" y=\"91.6\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">2</text><text x=\"328\" y=\"115.6\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">0</text><text x=\"352\" y=\"115.6\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">0</text><text x=\"376\" y=\"115.6\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">0</text><text x=\"66\" y=\"35\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">Start</text><text x=\"217\" y=\"35\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">REF</text><text x=\"354\" y=\"35\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">RREF</text><text x=\"210\" y=\"153\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">R₂ ← R₂ − 2R₁, then R₁ ← R₁ − 2R₂</text></svg>",
+            "caption": "Eliminate below pivots for REF, then above pivots for RREF. Teal squares identify pivot positions."
+          },
+          "questions": [
+            {
+              "id": "2-1-0",
+              "prompt": "Rank of [[1,2],[2,4]]?",
+              "answer": 1,
+              "hint": "Rows are multiples.",
+              "explanation": "There is one pivot."
+            },
+            {
+              "id": "2-1-1",
+              "prompt": "Is [[1,0,2],[0,1,3]] in RREF?",
+              "answer": "True",
+              "hint": "Each leading 1 is alone in its column.",
+              "explanation": "The last column need not be zero.",
+              "choices": [
+                "True",
+                "False"
+              ]
+            },
+            {
+              "id": "2-1-2",
+              "prompt": "Is an RREF unique?",
+              "answer": "True",
+              "hint": "This is a theorem for a fixed matrix.",
+              "explanation": "Different row reduction routes reach the same RREF.",
+              "choices": [
+                "True",
+                "False"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2-2",
+          "title": "Unique, infinite or no solutions",
+          "goal": "Classify systems and express every solution parametrically.",
+          "blocks": [
+            {
+              "heading": "Consistency",
+              "text": "A row [0 … 0|b], b≠0, claims 0=b and makes a system inconsistent. Otherwise pivot equations can be solved."
+            },
+            {
+              "heading": "Free variables",
+              "text": "Nonpivot unknowns may be chosen arbitrarily. Write pivot variables in terms of them. A consistent system has a unique solution iff all unknowns pivot."
+            },
+            {
+              "heading": "Parametric vector form",
+              "text": "If x₁=3−2t, x₂=t, then x=(3,0)+t(−2,1). Particular solution plus a general homogeneous solution gives the full set."
+            },
+            {
+              "heading": "Geometric view",
+              "text": "Solution set is empty or an affine translate of the kernel of A. The homogeneous system is always consistent and its solution space is a subspace."
+            }
+          ],
+          "example": {
+            "prompt": "Solve x+2y−z=4.",
+            "solution": "Let y=s,z=t. Then x=4−2s+t. General solution: (4,0,0)+s(−2,1,0)+t(1,0,1)."
+          },
+          "trap": "Zero rows don't always mean infinitely many solutions; count free variables, not rows.",
+          "review": "A contradictory row means no solution. A consistent system with full column rank has a unique solution; otherwise express the free variables.",
+          "connection": "Classifying solutions connects geometry of line intersections with matrix rank and later invertibility.",
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 176\" role=\"img\" aria-label=\"Two lines may cross, coincide, or be parallel and distinct: unique, infinite, or no solutions.\"><rect width=\"420\" height=\"176\" fill=\"#f8f9f5\"/><line x1=\"140\" y1=\"18\" x2=\"140\" y2=\"158\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"280\" y1=\"18\" x2=\"280\" y2=\"158\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"26\" y1=\"112\" x2=\"112\" y2=\"42\" stroke=\"#466365\" stroke-width=\"1.8\" /><line x1=\"26\" y1=\"42\" x2=\"112\" y2=\"112\" stroke=\"#ed6a5a\" stroke-width=\"1.8\" /><circle cx=\"69\" cy=\"77\" r=\"4\" fill=\"#2f2235\"/><line x1=\"164\" y1=\"112\" x2=\"252\" y2=\"42\" stroke=\"#466365\" stroke-width=\"1.8\" /><line x1=\"164\" y1=\"112\" x2=\"252\" y2=\"42\" stroke=\"#ed6a5a\" stroke-width=\"1.8\" stroke-dasharray=\"6 4\"/><line x1=\"301\" y1=\"96\" x2=\"388\" y2=\"26\" stroke=\"#466365\" stroke-width=\"1.8\" /><line x1=\"301\" y1=\"127\" x2=\"388\" y2=\"57\" stroke=\"#ed6a5a\" stroke-width=\"1.8\" /><text x=\"70\" y=\"145\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">Unique</text><text x=\"210\" y=\"145\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">Infinite</text><text x=\"350\" y=\"145\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">None</text></svg>",
+            "caption": "Two lines may cross, coincide, or be parallel and distinct: unique, infinite, or no solutions."
+          },
+          "questions": [
+            {
+              "id": "2-2-0",
+              "prompt": "RREF has row [0,0|2]. Number of solutions?",
+              "answer": "None",
+              "hint": "The row means 0=2.",
+              "explanation": "Inconsistent.",
+              "mode": "self"
+            },
+            {
+              "id": "2-2-1",
+              "prompt": "A consistent system with 4 unknowns and rank 2 has how many free variables?",
+              "answer": 2,
+              "hint": "Number unknowns minus rank.",
+              "explanation": "4−2=2."
+            },
+            {
+              "id": "2-2-2",
+              "prompt": "Does every homogeneous system have at least one solution?",
+              "answer": "True",
+              "hint": "Try zero.",
+              "explanation": "A0=0.",
+              "choices": [
+                "True",
+                "False"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2-3",
+          "title": "Homogeneous systems and null space",
+          "goal": "Find kernel bases and distinguish affine solutions.",
+          "blocks": [
+            {
+              "heading": "Null space",
+              "text": "N(A)={x∈Rⁿ:Ax=0}. It is a subspace because A(ax+by)=aAx+bAy=0. The solutions to Ax=b need not form a subspace."
+            },
+            {
+              "heading": "Basis from free variables",
+              "text": "Solve Ax=0. Introduce parameters for free variables; the vector multiplying each parameter is a basis vector. Distinct parameter coordinates certify independence."
+            },
+            {
+              "heading": "Solving Ax=b",
+              "text": "If p is a particular solution, all solutions are p+N(A): if x solves, A(x−p)=0; if v∈N(A), then A(p+v)=b."
+            },
+            {
+              "heading": "Nullity",
+              "text": "The dimension of N(A) equals n−rank(A). A nontrivial homogeneous solution is evidence of column dependence."
+            }
+          ],
+          "example": {
+            "prompt": "Find a basis for the null space of A=[1 2 −1].",
+            "solution": "x=−2s+t, y=s, z=t. Basis {(-2,1,0),(1,0,1)}; nullity 2."
+          },
+          "trap": "The null space of m×n A lives in Rⁿ, not Rᵐ.",
+          "review": "For Ax=0, zero is always a solution. Read free variables to find a basis for the kernel, with dimension n−rank A.",
+          "connection": "The null space is the bridge from row-reduction to abstract subspaces, rank–nullity and injectivity.",
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 176\" role=\"img\" aria-label=\"The null space of [1 2] is the full line span((2,−1)), including zero.\"><rect width=\"420\" height=\"176\" fill=\"#f8f9f5\"/><line x1=\"13\" y1=\"12\" x2=\"13\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"39\" y1=\"12\" x2=\"39\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"65\" y1=\"12\" x2=\"65\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"91\" y1=\"12\" x2=\"91\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"117\" y1=\"12\" x2=\"117\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"143\" y1=\"12\" x2=\"143\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"169\" y1=\"12\" x2=\"169\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"195\" y1=\"12\" x2=\"195\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"221\" y1=\"12\" x2=\"221\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"247\" y1=\"12\" x2=\"247\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"273\" y1=\"12\" x2=\"273\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"299\" y1=\"12\" x2=\"299\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"325\" y1=\"12\" x2=\"325\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"351\" y1=\"12\" x2=\"351\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"377\" y1=\"12\" x2=\"377\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"403\" y1=\"12\" x2=\"403\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"7\" x2=\"408\" y2=\"7\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"33\" x2=\"408\" y2=\"33\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"59\" x2=\"408\" y2=\"59\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"85\" x2=\"408\" y2=\"85\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"111\" x2=\"408\" y2=\"111\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"137\" x2=\"408\" y2=\"137\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"163\" x2=\"408\" y2=\"163\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"85\" x2=\"408\" y2=\"85\" stroke=\"#2f2235\" stroke-width=\"1.8\" /><line x1=\"169\" y1=\"12\" x2=\"169\" y2=\"164\" stroke=\"#2f2235\" stroke-width=\"1.8\" /><text x=\"402\" y=\"80\" font-family=\"system-ui,sans-serif\" font-size=\"10\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">x</text><text x=\"179\" y=\"12\" font-family=\"system-ui,sans-serif\" font-size=\"10\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">y</text><line x1=\"65\" y1=\"33\" x2=\"299\" y2=\"150\" stroke=\"#466365\" stroke-width=\"1.8\" /><line x1=\"169\" y1=\"85\" x2=\"221\" y2=\"111\" stroke=\"#ed6a5a\" stroke-width=\"1.8\" /><polygon points=\"221,111 215.6334368540005,103.84458247200067 212.05572809000083,111\" fill=\"#ed6a5a\" stroke=\"#ed6a5a\" stroke-width=\"1.8\"/><circle cx=\"169\" cy=\"85\" r=\"3\" fill=\"#2f2235\"/><text x=\"255\" y=\"122\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">t(2,−1)</text><text x=\"325\" y=\"30\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">x + 2y = 0</text></svg>",
+            "caption": "The null space of [1 2] is the full line span((2,−1)), including zero."
+          },
+          "questions": [
+            {
+              "id": "2-3-0",
+              "prompt": "Dimension of N(A) for a 4×7 matrix of rank 3?",
+              "answer": 4,
+              "hint": "Subtract rank from number of columns.",
+              "explanation": "7−3=4."
+            },
+            {
+              "id": "2-3-1",
+              "prompt": "A basis vector for N([2 1]) with second coordinate 2?",
+              "answer": "-1,2",
+              "hint": "Solve 2x+y=0.",
+              "explanation": "2(−1)+2=0.",
+              "mode": "self"
+            },
+            {
+              "id": "2-3-2",
+              "prompt": "Is N(A) always a subspace?",
+              "answer": "True",
+              "hint": "Zero and closure follow from matrix linearity.",
+              "explanation": "A0=0 and A(ax+by)=0.",
+              "choices": [
+                "True",
+                "False"
+              ]
+            }
+          ]
+        }
+      ],
+      "review": "RREF reveals rank, consistency, free variables and every solution. Never apply an operation that changes the solution set.",
+      "figures": [
+        {
+          "key": "row",
+          "title": "Editable augmented matrix"
+        },
+        {
+          "key": "two-lines",
+          "title": "Two-equation geometry"
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "title": "Matrices and mappings",
+      "summary": "Treat matrices as representations of linear maps. Compose maps with products and use kernel and image to describe what a transformation loses or reaches.",
+      "applications": [
+        {
+          "title": "Graphics transformations",
+          "text": "Matrix composition combines transformations; the rightmost factor acts first under the column-vector convention."
+        },
+        {
+          "title": "Feature compression",
+          "text": "A nontrivial kernel identifies distinct inputs that become the same output under a linear feature map."
+        },
+        {
+          "title": "Differential models",
+          "text": "Use a matrix of coefficients to describe how coupled variables influence one another in a linear model."
+        }
+      ],
+      "lessons": [
+        {
+          "id": "3-0",
+          "title": "Matrix operations",
+          "goal": "Compute sums, products, transposes and identities.",
+          "blocks": [
+            {
+              "heading": "Matrix shape",
+              "text": "A∈Rᵐˣⁿ has m rows, n columns. A vector x∈Rⁿ is sent to Ax∈Rᵐ. Matrix addition requires equal shapes; scalar multiplication acts entrywise."
+            },
+            {
+              "heading": "Matrix multiplication",
+              "text": "For A m×n and B n×p, AB is m×p with (AB)ᵢⱼ=ΣₖAᵢₖBₖⱼ. Equivalently each column of AB is A applied to the corresponding column of B."
+            },
+            {
+              "heading": "Order matters",
+              "text": "Matrix multiplication is associative and distributive, but generally not commutative. AB may exist when BA doesn't; both may exist but disagree."
+            },
+            {
+              "heading": "Transpose and identity",
+              "text": "Aᵀ swaps row and column indices, (AB)ᵀ=BᵀAᵀ. I has 1s on diagonal and zeros elsewhere; AI=IA=A when dimensions match."
+            }
+          ],
+          "example": {
+            "prompt": "A=[[1,2],[0,1]], B=[[2,0],[1,3]]. Find AB.",
+            "solution": "AB=[[4,6],[1,3]]. BA=[[2,4],[1,5]], a useful illustration of noncommutativity."
+          },
+          "trap": "Determine output shape before multiplying.",
+          "review": "Check dimensions before adding or multiplying. Matrix products use row dot products and compositions reverse under transpose.",
+          "connection": "Matrix operations provide the algebra for representing and combining linear maps.",
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 176\" role=\"img\" aria-label=\"Row–column multiplication uses two dot products; the first gives 1·2+2·(−1)=0.\"><rect width=\"420\" height=\"176\" fill=\"#f8f9f5\"/><path d=\"M29 47h-5v80h5 M121 47h5v80h-5\" fill=\"none\" stroke=\"#2f2235\" stroke-width=\"1.4\"/><rect x=\"37\" y=\"49\" width=\"36\" height=\"36\" rx=\"4\" fill=\"#a8dcd1\" stroke=\"#a8dcd1\" stroke-width=\".9\"/><text x=\"55\" y=\"73\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">1</text><rect x=\"77\" y=\"49\" width=\"36\" height=\"36\" rx=\"4\" fill=\"#a8dcd1\" stroke=\"#a8dcd1\" stroke-width=\".9\"/><text x=\"95\" y=\"73\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">2</text><text x=\"55\" y=\"113\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">3</text><text x=\"95\" y=\"113\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">4</text><text x=\"136\" y=\"78\" font-family=\"system-ui,sans-serif\" font-size=\"20\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">·</text><path d=\"M148 47h-5v80h5 M200 47h5v80h-5\" fill=\"none\" stroke=\"#2f2235\" stroke-width=\"1.4\"/><rect x=\"156\" y=\"49\" width=\"36\" height=\"36\" rx=\"4\" fill=\"#a8dcd1\" stroke=\"#a8dcd1\" stroke-width=\".9\"/><text x=\"174\" y=\"73\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">2</text><rect x=\"156\" y=\"89\" width=\"36\" height=\"36\" rx=\"4\" fill=\"#a8dcd1\" stroke=\"#a8dcd1\" stroke-width=\".9\"/><text x=\"174\" y=\"113\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">-1</text><text x=\"231\" y=\"78\" font-family=\"system-ui,sans-serif\" font-size=\"18\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">=</text><path d=\"M264 47h-5v80h5 M316 47h5v80h-5\" fill=\"none\" stroke=\"#2f2235\" stroke-width=\"1.4\"/><rect x=\"272\" y=\"49\" width=\"36\" height=\"36\" rx=\"4\" fill=\"#a8dcd1\" stroke=\"#a8dcd1\" stroke-width=\".9\"/><text x=\"290\" y=\"73\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">0</text><text x=\"290\" y=\"113\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">2</text><text x=\"75\" y=\"144\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">2×2 matrix</text><text x=\"174\" y=\"144\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">2×1 vector</text><text x=\"291\" y=\"144\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">2×1 result</text></svg>",
+            "caption": "Row–column multiplication uses two dot products; the first gives 1·2+2·(−1)=0."
+          },
+          "questions": [
+            {
+              "id": "3-0-0",
+              "prompt": "If A is 3×5 and B is 5×2, shape of AB? Give rows, columns.",
+              "answer": "3,2",
+              "hint": "Keep outside dimensions.",
+              "explanation": "AB∈R³ˣ².",
+              "mode": "self"
+            },
+            {
+              "id": "3-0-1",
+              "prompt": "[[1,2],[3,4]](2,−1)",
+              "answer": "0,2",
+              "hint": "Row dot products.",
+              "explanation": "2−2=0; 6−4=2.",
+              "mode": "self"
+            },
+            {
+              "id": "3-0-2",
+              "prompt": "(AB)ᵀ=AᵀBᵀ always.",
+              "answer": "False",
+              "hint": "Reverse the operation order.",
+              "explanation": "(AB)ᵀ=BᵀAᵀ.",
+              "choices": [
+                "True",
+                "False"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "3-1",
+          "title": "Linear maps and standard matrices",
+          "goal": "Connect vector equations to geometric transformations.",
+          "blocks": [
+            {
+              "heading": "Linearity",
+              "text": "T:V→W is linear when T(au+bv)=aT(u)+bT(v) for all u,v and scalars a,b. Then T(0)=0, so a translation by a nonzero vector is not linear."
+            },
+            {
+              "heading": "Standard matrix",
+              "text": "For T:Rⁿ→Rᵐ, write x=Σxᵢeᵢ. Then T(x)=ΣxᵢT(eᵢ); the columns of A are the images of the standard basis vectors."
+            },
+            {
+              "heading": "Geometry",
+              "text": "Diagonal matrices scale coordinates; [[0,−1],[1,0]] rotates by 90°. [[1,k],[0,1]] shears horizontal coordinates. Rank-deficient matrices flatten directions."
+            },
+            {
+              "heading": "Composition",
+              "text": "If S(x)=Bx and T(y)=Ay then T∘S(x)=A(Bx)=(AB)x. Apply the rightmost map first; a linear map is entirely determined by its action on any basis."
+            }
+          ],
+          "example": {
+            "prompt": "Find the matrix of T(x,y)=(x+2y,3x−y).",
+            "solution": "T(e₁)=(1,3), T(e₂)=(2,−1), so A=[[1,2],[3,−1]]."
+          },
+          "trap": "Images of basis vectors become columns, not rows.",
+          "review": "A linear map preserves combinations and maps zero to zero. Its standard matrix consists of the images of standard basis vectors.",
+          "connection": "The geometric effect of a map can be computed entirely from matrix columns.",
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 176\" role=\"img\" aria-label=\"The columns Ae₁ and Ae₂ determine the image of the unit square and all vectors.\"><rect width=\"420\" height=\"176\" fill=\"#f8f9f5\"/><line x1=\"7\" y1=\"12\" x2=\"7\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"41\" y1=\"12\" x2=\"41\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"75\" y1=\"12\" x2=\"75\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"109\" y1=\"12\" x2=\"109\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"143\" y1=\"12\" x2=\"143\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"177\" y1=\"12\" x2=\"177\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"211\" y1=\"12\" x2=\"211\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"245\" y1=\"12\" x2=\"245\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"279\" y1=\"12\" x2=\"279\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"313\" y1=\"12\" x2=\"313\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"347\" y1=\"12\" x2=\"347\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"381\" y1=\"12\" x2=\"381\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"415\" y1=\"12\" x2=\"415\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"32\" x2=\"408\" y2=\"32\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"66\" x2=\"408\" y2=\"66\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"100\" x2=\"408\" y2=\"100\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"134\" x2=\"408\" y2=\"134\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"168\" x2=\"408\" y2=\"168\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"134\" x2=\"408\" y2=\"134\" stroke=\"#2f2235\" stroke-width=\"1.8\" /><line x1=\"75\" y1=\"12\" x2=\"75\" y2=\"164\" stroke=\"#2f2235\" stroke-width=\"1.8\" /><text x=\"402\" y=\"129\" font-family=\"system-ui,sans-serif\" font-size=\"10\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">x</text><text x=\"85\" y=\"12\" font-family=\"system-ui,sans-serif\" font-size=\"10\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">y</text><polygon points=\"75,134 109,134 109,100 75,100\" fill=\"#dce2c8\" stroke=\"#466365\" stroke-width=\"1.8\"/><polygon points=\"75,134 177,134 211,66 109,66\" fill=\"#a8dcd1\" stroke=\"#466365\" stroke-width=\"1.8\"/><line x1=\"75\" y1=\"134\" x2=\"177\" y2=\"134\" stroke=\"#466365\" stroke-width=\"1.8\" /><polygon points=\"177,134 169,130 169,138\" fill=\"#466365\" stroke=\"#466365\" stroke-width=\"1.8\"/><line x1=\"75\" y1=\"134\" x2=\"109\" y2=\"66\" stroke=\"#ed6a5a\" stroke-width=\"1.8\" /><polygon points=\"109,66 101.84458247200067,71.3665631459995 109,74.94427190999916\" fill=\"#ed6a5a\" stroke=\"#ed6a5a\" stroke-width=\"1.8\"/><text x=\"195\" y=\"133\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">Ae₁</text><text x=\"126\" y=\"61\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">Ae₂</text><text x=\"300\" y=\"33\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">A = [[3,1],[0,2]]</text></svg>",
+            "caption": "The columns Ae₁ and Ae₂ determine the image of the unit square and all vectors."
+          },
+          "questions": [
+            {
+              "id": "3-1-0",
+              "prompt": "Is T(x,y)=(x+1,y) linear?",
+              "answer": "False",
+              "hint": "What happens to zero?",
+              "explanation": "T(0,0)=(1,0)≠0.",
+              "choices": [
+                "True",
+                "False"
+              ]
+            },
+            {
+              "id": "3-1-1",
+              "prompt": "T(e₁)=(3,0), T(e₂)=(0,−2); T(1,2)?",
+              "answer": "3,-4",
+              "hint": "Use linearity.",
+              "explanation": "T(e₁)+2T(e₂)=(3,−4).",
+              "mode": "self"
+            },
+            {
+              "id": "3-1-2",
+              "prompt": "Which composition does AB represent?",
+              "answer": "A after B",
+              "hint": "Rightmost matrix acts first.",
+              "explanation": "ABx=A(Bx).",
+              "mode": "self"
+            }
+          ]
+        },
+        {
+          "id": "3-2",
+          "title": "Kernel, image and injectivity",
+          "goal": "Understand what a map loses and what it reaches.",
+          "blocks": [
+            {
+              "heading": "Kernel and range",
+              "text": "ker T={v:T(v)=0} and im T={T(v):v∈V} are subspaces. For standard matrix A these are the null space and the column space."
+            },
+            {
+              "heading": "Injectivity",
+              "text": "T is one-to-one iff ker T={0}. Proof: T(u)=T(v) iff T(u−v)=0; conversely a nonzero kernel vector has the same image as 0."
+            },
+            {
+              "heading": "Surjectivity",
+              "text": "T is onto W iff im T=W. For T:Rⁿ→Rᵐ this means columns span Rᵐ, hence a pivot in every row."
+            },
+            {
+              "heading": "Rank–nullity",
+              "text": "dim domain = dim ker T + dim im T. An injective map into smaller dimension is impossible; an onto map from smaller dimension is impossible. For equal finite dimensions, injective iff surjective."
+            }
+          ],
+          "example": {
+            "prompt": "T:R³→R² defined by T(x,y,z)=(x+y,z).",
+            "solution": "ker=span((1,−1,0)); rank 2 since any (a,b)=T(a,0,b). Onto but not injective."
+          },
+          "trap": "Do not confuse image with codomain; the image may be smaller.",
+          "review": "The kernel contains inputs sent to zero; the image is the range of outputs; rank–nullity relates their dimensions.",
+          "connection": "This diagnostic distinguishes injectivity and surjectivity, enabling later invertibility and diagonalization.",
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 176\" role=\"img\" aria-label=\"Projection-like T(x,y)=(x+y,0) collapses the line x+y=0 to zero and lands on the x-axis.\"><rect width=\"420\" height=\"176\" fill=\"#f8f9f5\"/><ellipse cx=\"96\" cy=\"88\" rx=\"71\" ry=\"60\" fill=\"#dce2c8\" stroke=\"#466365\"/><ellipse cx=\"326\" cy=\"88\" rx=\"65\" ry=\"60\" fill=\"#dce2c8\" stroke=\"#466365\"/><line x1=\"62\" y1=\"118\" x2=\"130\" y2=\"58\" stroke=\"#ed6a5a\" stroke-width=\"1.8\" /><circle cx=\"96\" cy=\"88\" r=\"3\" fill=\"#2f2235\"/><line x1=\"140\" y1=\"70\" x2=\"315\" y2=\"87\" stroke=\"#ed6a5a\" stroke-width=\"1.8\" /><polygon points=\"315,87 307.42423274735415,82.24523917176282 306.65073098582275,90.20775730517437\" fill=\"#ed6a5a\" stroke=\"#ed6a5a\" stroke-width=\"1.8\"/><circle cx=\"326\" cy=\"88\" r=\"4\" fill=\"#2f2235\"/><line x1=\"284\" y1=\"88\" x2=\"367\" y2=\"88\" stroke=\"#466365\" stroke-width=\"1.8\" /><text x=\"96\" y=\"20\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">Domain R²</text><text x=\"326\" y=\"20\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">Image in R²</text><text x=\"96\" y=\"151\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">ker T</text><text x=\"326\" y=\"151\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">im T</text><text x=\"211\" y=\"59\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">T(x,y)=(x+y,0)</text></svg>",
+            "caption": "Projection-like T(x,y)=(x+y,0) collapses the line x+y=0 to zero and lands on the x-axis."
+          },
+          "questions": [
+            {
+              "id": "3-2-0",
+              "prompt": "T:R²→R³ of rank 2: injective?",
+              "answer": "True",
+              "hint": "Nullity=2−2.",
+              "explanation": "Kernel is trivial.",
+              "choices": [
+                "True",
+                "False"
+              ]
+            },
+            {
+              "id": "3-2-1",
+              "prompt": "T:R²→R³ has rank 2. Is T onto R³?",
+              "answer": "False",
+              "hint": "Its rank is only 2.",
+              "explanation": "Image dimension 2<3.",
+              "choices": [
+                "True",
+                "False"
+              ]
+            },
+            {
+              "id": "3-2-2",
+              "prompt": "A linear map sends zero to…",
+              "answer": 0,
+              "hint": "Use linearity.",
+              "explanation": "T(0)=T(0v)=0T(v)=0."
+            }
+          ]
+        }
+      ],
+      "review": "A matrix is more than an array: its columns encode the images of a basis, and its rank and nullity determine important map properties.",
+      "figures": [
+        {
+          "key": "transform",
+          "title": "Linear transformation explorer"
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "title": "Vector spaces",
+      "summary": "Understand vector spaces beyond Rⁿ, prove subspace properties, choose a basis, calculate dimension and represent vectors in new coordinates.",
+      "applications": [
+        {
+          "title": "Coordinate representations",
+          "text": "Express signals or functions as coefficients in a chosen finite-dimensional family."
+        },
+        {
+          "title": "Model complexity",
+          "text": "Dimension tells how many independent coefficients describe a linear model; spanning vectors may be redundant."
+        },
+        {
+          "title": "Numerical computation",
+          "text": "A suitable basis can make representations more compact; choosing it changes coordinates, not the underlying vector."
+        }
+      ],
+      "lessons": [
+        {
+          "id": "4-0",
+          "title": "Vector spaces beyond arrows",
+          "goal": "Use vector-space axioms in non-geometric examples.",
+          "blocks": [
+            {
+              "heading": "Axioms",
+              "text": "A vector space over R supports addition and scalar multiplication, with closure, associativity, commutativity of addition, zero and additive inverses, distributivity, scalar associativity, and 1v=v."
+            },
+            {
+              "heading": "Examples",
+              "text": "Rⁿ, all m×n real matrices, polynomials of degree at most d, and solution spaces of homogeneous linear equations are vector spaces using standard operations. The vectors need not look like arrows."
+            },
+            {
+              "heading": "Polynomial vectors",
+              "text": "In P₂, write p(x)=a+bx+cx². Adding polynomials and scaling their coefficients behave exactly like coordinate-vector arithmetic in R³."
+            },
+            {
+              "heading": "Nonexamples",
+              "text": "Polynomials of exactly degree d exclude zero and may lose degree on addition; an affine line not through zero fails the zero condition; a set with nonnegative coordinates fails closure under negative scaling."
+            }
+          ],
+          "example": {
+            "prompt": "Show P₂ is a vector space using coefficient representation.",
+            "solution": "Associate a+bx+cx² with (a,b,c). The operations are componentwise, so the R³ axioms transfer. Zero is the zero polynomial."
+          },
+          "trap": "Don't assume every set of matrices or polynomials is closed.",
+          "review": "Vector spaces can contain polynomials or matrices. Check the vector-space operations and axioms, not only arrow geometry.",
+          "connection": "Abstraction allows the same basis, coordinate and linear map techniques to apply to non-geometric objects.",
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 176\" role=\"img\" aria-label=\"P₂ is a vector space of dimension 3; vectors can be represented by coefficient triples.\"><rect width=\"420\" height=\"176\" fill=\"#f8f9f5\"/><rect x=\"24\" y=\"49\" width=\"112\" height=\"67\" rx=\"4\" fill=\"#a8dcd1\" stroke=\"#466365\" stroke-width=\".9\"/><text x=\"80\" y=\"74\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"650\" text-anchor=\"middle\" fill=\"#2f2235\">Coordinates</text><text x=\"80\" y=\"95\" font-family=\"system-ui,sans-serif\" font-size=\"10\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">(a,b,c)</text><line x1=\"140\" y1=\"80\" x2=\"160\" y2=\"80\" stroke=\"#2f2235\" stroke-width=\"1.8\" /><polygon points=\"160,80 152,76 152,84\" fill=\"#2f2235\" stroke=\"#2f2235\" stroke-width=\"1.8\"/><rect x=\"164\" y=\"49\" width=\"112\" height=\"67\" rx=\"4\" fill=\"#dce2c8\" stroke=\"#466365\" stroke-width=\".9\"/><text x=\"220\" y=\"74\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"650\" text-anchor=\"middle\" fill=\"#2f2235\">Polynomial</text><text x=\"220\" y=\"95\" font-family=\"system-ui,sans-serif\" font-size=\"10\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">a + bx + cx²</text><line x1=\"280\" y1=\"80\" x2=\"300\" y2=\"80\" stroke=\"#2f2235\" stroke-width=\"1.8\" /><polygon points=\"300,80 292,76 292,84\" fill=\"#2f2235\" stroke=\"#2f2235\" stroke-width=\"1.8\"/><rect x=\"304\" y=\"49\" width=\"112\" height=\"67\" rx=\"4\" fill=\"#a8dcd1\" stroke=\"#466365\" stroke-width=\".9\"/><text x=\"360\" y=\"74\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"650\" text-anchor=\"middle\" fill=\"#2f2235\">Basis</text><text x=\"360\" y=\"95\" font-family=\"system-ui,sans-serif\" font-size=\"10\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">{1,x,x²}</text></svg>",
+            "caption": "P₂ is a vector space of dimension 3; vectors can be represented by coefficient triples."
+          },
+          "questions": [
+            {
+              "id": "4-0-0",
+              "prompt": "Dimension of P₃ (degree at most 3)?",
+              "answer": 4,
+              "hint": "Count 1,x,x²,x³.",
+              "explanation": "There are four standard monomials."
+            },
+            {
+              "id": "4-0-1",
+              "prompt": "Polynomials of degree exactly 2 form a vector space.",
+              "answer": "False",
+              "hint": "Does zero belong?",
+              "explanation": "They exclude the zero polynomial.",
+              "choices": [
+                "True",
+                "False"
+              ]
+            },
+            {
+              "id": "4-0-2",
+              "prompt": "For matrix space of 2×3 matrices, dimension?",
+              "answer": 6,
+              "hint": "Each independent entry is a coordinate.",
+              "explanation": "2·3=6."
+            }
+          ]
+        },
+        {
+          "id": "4-1",
+          "title": "Subspaces and their sums",
+          "goal": "Prove closure and spot counterexamples.",
+          "blocks": [
+            {
+              "heading": "Subspace test",
+              "text": "A subset U of V is a subspace if 0∈U and au+bv∈U for any u,v∈U and scalars a,b. This compact test is equivalent to zero, addition closure, and scalar closure."
+            },
+            {
+              "heading": "Homogeneous constraints",
+              "text": "A set satisfying homogeneous linear equations is a kernel and a subspace. Nonhomogeneous equations typically define an affine set instead."
+            },
+            {
+              "heading": "Intersection and sum",
+              "text": "U∩W is always a subspace: each closure check holds in both. U+W={u+w:u∈U,w∈W} is a subspace. U∪W generally is not."
+            },
+            {
+              "heading": "Union counterexample",
+              "text": "In R², the x-axis and y-axis are subspaces. Their union contains (1,0) and (0,1) but not their sum (1,1)."
+            }
+          ],
+          "example": {
+            "prompt": "U={(x,y,z):x−2y+z=0}. Prove it is a subspace.",
+            "solution": "0 satisfies the equation. If u,v satisfy it, then f(au+bv)=af(u)+bf(v)=0 because f is linear. Therefore U passes the test."
+          },
+          "trap": "One closure failure is enough to disprove a subspace, but proving requires all conditions.",
+          "review": "A subspace contains zero and is closed under linear combinations. Intersections and sums are subspaces; arbitrary unions need not be.",
+          "connection": "Subspace tests justify kernels and images as spaces in their own right.",
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 176\" role=\"img\" aria-label=\"The coordinate-axis union is not a subspace: the sum of two nonzero vectors on different axes may lie outside it.\"><rect width=\"420\" height=\"176\" fill=\"#f8f9f5\"/><line x1=\"10\" y1=\"12\" x2=\"10\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"34\" y1=\"12\" x2=\"34\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"58\" y1=\"12\" x2=\"58\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"82\" y1=\"12\" x2=\"82\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"106\" y1=\"12\" x2=\"106\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"130\" y1=\"12\" x2=\"130\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"154\" y1=\"12\" x2=\"154\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"178\" y1=\"12\" x2=\"178\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"202\" y1=\"12\" x2=\"202\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"226\" y1=\"12\" x2=\"226\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"250\" y1=\"12\" x2=\"250\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"274\" y1=\"12\" x2=\"274\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"298\" y1=\"12\" x2=\"298\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"322\" y1=\"12\" x2=\"322\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"346\" y1=\"12\" x2=\"346\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"370\" y1=\"12\" x2=\"370\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"394\" y1=\"12\" x2=\"394\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"418\" y1=\"12\" x2=\"418\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"16\" x2=\"408\" y2=\"16\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"40\" x2=\"408\" y2=\"40\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"64\" x2=\"408\" y2=\"64\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"88\" x2=\"408\" y2=\"88\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"112\" x2=\"408\" y2=\"112\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"136\" x2=\"408\" y2=\"136\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"160\" x2=\"408\" y2=\"160\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"88\" x2=\"408\" y2=\"88\" stroke=\"#2f2235\" stroke-width=\"1.8\" /><line x1=\"202\" y1=\"12\" x2=\"202\" y2=\"164\" stroke=\"#2f2235\" stroke-width=\"1.8\" /><text x=\"402\" y=\"83\" font-family=\"system-ui,sans-serif\" font-size=\"10\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">x</text><text x=\"212\" y=\"12\" font-family=\"system-ui,sans-serif\" font-size=\"10\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">y</text><line x1=\"34\" y1=\"88\" x2=\"370\" y2=\"88\" stroke=\"#466365\" stroke-width=\"1.8\" /><line x1=\"202\" y1=\"16\" x2=\"202\" y2=\"160\" stroke=\"#ed6a5a\" stroke-width=\"1.8\" /><circle cx=\"202\" cy=\"88\" r=\"4\" fill=\"#2f2235\"/><line x1=\"202\" y1=\"88\" x2=\"274\" y2=\"88\" stroke=\"#466365\" stroke-width=\"1.8\" /><polygon points=\"274,88 266,84 266,92\" fill=\"#466365\" stroke=\"#466365\" stroke-width=\"1.8\"/><line x1=\"202\" y1=\"88\" x2=\"202\" y2=\"40\" stroke=\"#ed6a5a\" stroke-width=\"1.8\" /><polygon points=\"202,40 198,48 206,48\" fill=\"#ed6a5a\" stroke=\"#ed6a5a\" stroke-width=\"1.8\"/><line x1=\"202\" y1=\"88\" x2=\"274\" y2=\"40\" stroke=\"#2f2235\" stroke-width=\"1.8\" /><polygon points=\"274,40 265.1247968603963,41.10940039245046 269.56239843019813,47.76580274715321\" fill=\"#2f2235\" stroke=\"#2f2235\" stroke-width=\"1.8\"/><text x=\"277\" y=\"33\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">u+v</text><text x=\"367\" y=\"79\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">U</text><text x=\"212\" y=\"20\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">W</text><text x=\"88\" y=\"155\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">U ∩ W = {0}</text></svg>",
+            "caption": "The coordinate-axis union is not a subspace: the sum of two nonzero vectors on different axes may lie outside it."
+          },
+          "questions": [
+            {
+              "id": "4-1-0",
+              "prompt": "Is {(x,y):x+y=1} a subspace?",
+              "answer": "False",
+              "hint": "Try zero.",
+              "explanation": "0+0≠1.",
+              "choices": [
+                "True",
+                "False"
+              ]
+            },
+            {
+              "id": "4-1-1",
+              "prompt": "Is U∩W always a subspace for subspaces U,W?",
+              "answer": "True",
+              "hint": "Closure holds in both.",
+              "explanation": "The common zero and linear combinations remain in both.",
+              "choices": [
+                "True",
+                "False"
+              ]
+            },
+            {
+              "id": "4-1-2",
+              "prompt": "Is the union of two arbitrary subspaces always a subspace?",
+              "answer": "False",
+              "hint": "Try the two coordinate axes.",
+              "explanation": "Their sum may be outside the union.",
+              "choices": [
+                "True",
+                "False"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "4-2",
+          "title": "Basis and dimension",
+          "goal": "Move between independence and spanning.",
+          "blocks": [
+            {
+              "heading": "Basis definition",
+              "text": "A basis is a linearly independent spanning set. Spanning gives existence of coordinates; independence gives uniqueness."
+            },
+            {
+              "heading": "Dimension",
+              "text": "Every basis of a finite-dimensional vector space has the same number of vectors, its dimension. The trivial space has dimension zero with empty basis."
+            },
+            {
+              "heading": "Find a basis from spanning generators",
+              "text": "Construct a matrix with generators as columns, row-reduce, retain corresponding original pivot columns. These are independent and span the same space."
+            },
+            {
+              "heading": "Extend or reduce",
+              "text": "Independent sets can be extended to a basis by adding vectors outside their span. Spanning sets can be reduced to a basis by removing redundant vectors. In dimension n, n independent vectors or n spanning vectors already form a basis."
+            }
+          ],
+          "example": {
+            "prompt": "Find a basis for span((1,0,1),(2,0,2),(0,1,1)).",
+            "solution": "The second is 2 times first, so remove it. First and third are independent (first two coordinates distinguish them), so they form a basis of dimension 2."
+          },
+          "trap": "Do not replace original pivot columns with RREF columns when describing the original column space.",
+          "review": "A basis both spans and is independent. All bases of a finite-dimensional vector space have the same size.",
+          "connection": "Dimension captures freedom and links generating sets to pivots and the rank theorem.",
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 176\" role=\"img\" aria-label=\"Two independent directions form a basis in R²; the parallelogram has nonzero area.\"><rect width=\"420\" height=\"176\" fill=\"#f8f9f5\"/><line x1=\"15\" y1=\"12\" x2=\"15\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"45\" y1=\"12\" x2=\"45\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"75\" y1=\"12\" x2=\"75\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"105\" y1=\"12\" x2=\"105\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"135\" y1=\"12\" x2=\"135\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"165\" y1=\"12\" x2=\"165\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"195\" y1=\"12\" x2=\"195\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"225\" y1=\"12\" x2=\"225\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"255\" y1=\"12\" x2=\"255\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"285\" y1=\"12\" x2=\"285\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"315\" y1=\"12\" x2=\"315\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"345\" y1=\"12\" x2=\"345\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"375\" y1=\"12\" x2=\"375\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"405\" y1=\"12\" x2=\"405\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"14\" x2=\"408\" y2=\"14\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"44\" x2=\"408\" y2=\"44\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"74\" x2=\"408\" y2=\"74\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"104\" x2=\"408\" y2=\"104\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"134\" x2=\"408\" y2=\"134\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"164\" x2=\"408\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"134\" x2=\"408\" y2=\"134\" stroke=\"#2f2235\" stroke-width=\"1.8\" /><line x1=\"105\" y1=\"12\" x2=\"105\" y2=\"164\" stroke=\"#2f2235\" stroke-width=\"1.8\" /><text x=\"402\" y=\"129\" font-family=\"system-ui,sans-serif\" font-size=\"10\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">x</text><text x=\"115\" y=\"12\" font-family=\"system-ui,sans-serif\" font-size=\"10\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">y</text><polygon points=\"105,134 165,134 195,74 135,74\" fill=\"#a8dcd1\" stroke=\"#466365\" stroke-width=\"1.8\"/><line x1=\"105\" y1=\"134\" x2=\"165\" y2=\"134\" stroke=\"#466365\" stroke-width=\"1.8\" /><polygon points=\"165,134 157,130 157,138\" fill=\"#466365\" stroke=\"#466365\" stroke-width=\"1.8\"/><line x1=\"105\" y1=\"134\" x2=\"135\" y2=\"74\" stroke=\"#ed6a5a\" stroke-width=\"1.8\" /><polygon points=\"135,74 127.84458247200068,79.3665631459995 135,82.94427190999916\" fill=\"#ed6a5a\" stroke=\"#ed6a5a\" stroke-width=\"1.8\"/><text x=\"165\" y=\"151\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">b₁</text><text x=\"143\" y=\"66\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">b₂</text><text x=\"300\" y=\"42\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">2 independent vectors</text><text x=\"300\" y=\"59\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">span R²</text><text x=\"300\" y=\"96\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"650\" text-anchor=\"middle\" fill=\"#2f2235\">dim R² = 2</text></svg>",
+            "caption": "Two independent directions form a basis in R²; the parallelogram has nonzero area."
+          },
+          "questions": [
+            {
+              "id": "4-2-0",
+              "prompt": "Is {(1,0),(1,1)} a basis of R²?",
+              "answer": "True",
+              "hint": "Two independent vectors in dimension 2.",
+              "explanation": "They are not scalar multiples.",
+              "choices": [
+                "True",
+                "False"
+              ]
+            },
+            {
+              "id": "4-2-1",
+              "prompt": "A spanning set of 7 vectors in dimension 5 must be…",
+              "answer": "Dependent",
+              "hint": "At most 5 can be independent.",
+              "explanation": "At least two generators are redundant.",
+              "mode": "self"
+            },
+            {
+              "id": "4-2-2",
+              "prompt": "Dimension of {0}?",
+              "answer": 0,
+              "hint": "Its basis is the empty set.",
+              "explanation": "No nonzero independent vector exists."
+            }
+          ]
+        },
+        {
+          "id": "4-3",
+          "title": "Coordinates and change of basis",
+          "goal": "Express vectors relative to a chosen ordered basis.",
+          "blocks": [
+            {
+              "heading": "Coordinates",
+              "text": "For ordered basis B=(b₁,…,bₙ), [v]ᴮ=(c₁,…,cₙ) where v=Σcᵢbᵢ. In Rⁿ, let Pᴮ=[b₁ ⋯ bₙ]; then v=Pᴮ[v]ᴮ and [v]ᴮ=(Pᴮ)⁻¹v."
+            },
+            {
+              "heading": "Changing coordinates",
+              "text": "If C is another basis, [v]ᶜ=(Pᶜ)⁻¹Pᴮ[v]ᴮ. The rightmost matrix converts B coordinates into standard coordinates; the leftmost converts standard into C."
+            },
+            {
+              "heading": "Linear map relative to bases",
+              "text": "For T with standard matrix A and bases B of domain, C of codomain, [T]ᶜᴮ=(Pᶜ)⁻¹APᴮ. Columns are C-coordinates of T(bᵢ)."
+            },
+            {
+              "heading": "Same vector, different numbers",
+              "text": "Coordinates are a representation, not the vector itself. Changing bases need not alter the actual geometric vector."
+            }
+          ],
+          "example": {
+            "prompt": "B=((1,1),(1,−1)); find [ (4,2) ]ᴮ.",
+            "solution": "Solve c₁+c₂=4, c₁−c₂=2; c₁=3,c₂=1. Coordinates (3,1)."
+          },
+          "trap": "Read the direction of the conversion carefully; Pᴮ sends B-coordinates to standard coordinates.",
+          "review": "Coordinates are coefficients in an ordered basis. Solve Bc=v to find coordinates; multiply Bc to reconstruct the vector.",
+          "connection": "Change of basis is the central method for changing matrix representations and simplifying them with eigenvectors.",
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 176\" role=\"img\" aria-label=\"The coordinates (2,3) in B=((1,0),(1,1)) reconstruct standard v=(5,3).\"><rect width=\"420\" height=\"176\" fill=\"#f8f9f5\"/><line x1=\"22\" y1=\"12\" x2=\"22\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"45\" y1=\"12\" x2=\"45\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"68\" y1=\"12\" x2=\"68\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"91\" y1=\"12\" x2=\"91\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"114\" y1=\"12\" x2=\"114\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"137\" y1=\"12\" x2=\"137\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"160\" y1=\"12\" x2=\"160\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"183\" y1=\"12\" x2=\"183\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"206\" y1=\"12\" x2=\"206\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"229\" y1=\"12\" x2=\"229\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"252\" y1=\"12\" x2=\"252\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"275\" y1=\"12\" x2=\"275\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"298\" y1=\"12\" x2=\"298\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"321\" y1=\"12\" x2=\"321\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"344\" y1=\"12\" x2=\"344\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"367\" y1=\"12\" x2=\"367\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"390\" y1=\"12\" x2=\"390\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"413\" y1=\"12\" x2=\"413\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"21\" x2=\"408\" y2=\"21\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"44\" x2=\"408\" y2=\"44\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"67\" x2=\"408\" y2=\"67\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"90\" x2=\"408\" y2=\"90\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"113\" x2=\"408\" y2=\"113\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"136\" x2=\"408\" y2=\"136\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"159\" x2=\"408\" y2=\"159\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"136\" x2=\"408\" y2=\"136\" stroke=\"#2f2235\" stroke-width=\"1.8\" /><line x1=\"68\" y1=\"12\" x2=\"68\" y2=\"164\" stroke=\"#2f2235\" stroke-width=\"1.8\" /><text x=\"402\" y=\"131\" font-family=\"system-ui,sans-serif\" font-size=\"10\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">x</text><text x=\"78\" y=\"12\" font-family=\"system-ui,sans-serif\" font-size=\"10\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">y</text><line x1=\"68\" y1=\"136\" x2=\"91\" y2=\"136\" stroke=\"#466365\" stroke-width=\"1.8\" /><polygon points=\"91,136 83,132 83,140\" fill=\"#466365\" stroke=\"#466365\" stroke-width=\"1.8\"/><line x1=\"68\" y1=\"136\" x2=\"91\" y2=\"113\" stroke=\"#ed6a5a\" stroke-width=\"1.8\" /><polygon points=\"91,113 82.51471862576143,115.8284271247462 88.1715728752538,121.48528137423857\" fill=\"#ed6a5a\" stroke=\"#ed6a5a\" stroke-width=\"1.8\"/><line x1=\"68\" y1=\"136\" x2=\"114\" y2=\"136\" stroke=\"#466365\" stroke-width=\"1.8\" /><polygon points=\"114,136 106,132 106,140\" fill=\"#466365\" stroke=\"#466365\" stroke-width=\"1.8\"/><line x1=\"114\" y1=\"136\" x2=\"183\" y2=\"67\" stroke=\"#ed6a5a\" stroke-width=\"1.8\" /><polygon points=\"183,67 174.51471862576145,69.8284271247462 180.17157287525382,75.48528137423857\" fill=\"#ed6a5a\" stroke=\"#ed6a5a\" stroke-width=\"1.8\"/><line x1=\"68\" y1=\"136\" x2=\"183\" y2=\"67\" stroke=\"#2f2235\" stroke-width=\"1.8\" /><polygon points=\"183,67 174.08207357258954,67.68599434057003 178.19803961600974,74.5459377462704\" fill=\"#2f2235\" stroke=\"#2f2235\" stroke-width=\"1.8\"/><text x=\"111\" y=\"151\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">2b₁</text><text x=\"162\" y=\"108\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">3b₂</text><text x=\"194\" y=\"55\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">v=(5,3)</text><text x=\"306\" y=\"35\" font-family=\"system-ui,sans-serif\" font-size=\"14\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#2f2235\">[v]ᴮ = (2,3)</text></svg>",
+            "caption": "The coordinates (2,3) in B=((1,0),(1,1)) reconstruct standard v=(5,3)."
+          },
+          "questions": [
+            {
+              "id": "4-3-0",
+              "prompt": "B=((1,0),(1,1)), [v]ᴮ=(2,3). Standard v?",
+              "answer": "5,3",
+              "hint": "2b₁+3b₂.",
+              "explanation": "(2,0)+(3,3)=(5,3).",
+              "mode": "self"
+            },
+            {
+              "id": "4-3-1",
+              "prompt": "For B=((2,0),(0,3)), coordinates of (4,9)?",
+              "answer": "2,3",
+              "hint": "Solve 2c₁=4,3c₂=9.",
+              "explanation": "c₁=2,c₂=3.",
+              "mode": "self"
+            },
+            {
+              "id": "4-3-2",
+              "prompt": "Can a basis be unordered if coordinates are to be uniquely represented as a tuple?",
+              "answer": "False",
+              "hint": "The order determines which coefficient maps to which vector.",
+              "explanation": "Fix an ordering of basis vectors.",
+              "choices": [
+                "True",
+                "False"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "4-4",
+          "title": "Rank, row and column spaces",
+          "goal": "Find bases of the three fundamental computational subspaces.",
+          "blocks": [
+            {
+              "heading": "Column space",
+              "text": "Col(A) is span of original columns; it is the image of x↦Ax. A basis consists of original columns whose indices are pivot columns."
+            },
+            {
+              "heading": "Row space",
+              "text": "Row(A) is the span of rows, contained in Rⁿ. Row operations preserve it, so nonzero rows of RREF form a basis."
+            },
+            {
+              "heading": "Rank equality and nullity",
+              "text": "Row rank equals column rank, both counted by pivots. If A m×n, rank≤min(m,n). Nullity=n−rank."
+            },
+            {
+              "heading": "Orthogonal relationship",
+              "text": "Ax=0 means each original row has dot product zero with x. Therefore N(A)=Row(A)⊥. Row-space and null-space dimensions sum to n."
+            }
+          ],
+          "example": {
+            "prompt": "For A=[[1,2,3],[2,4,6]], find basis dimensions.",
+            "solution": "Rank 1. Col basis { (1,2) }; Row basis {(1,2,3)}; nullity 2 and N(A)=span((−2,1,0),(−3,0,1))."
+          },
+          "trap": "The row space and column space can live in different Euclidean spaces although they have equal dimensions.",
+          "review": "Use original pivot columns for a column-space basis, nonzero RREF rows for a row-space basis, and free-variable vectors for the kernel.",
+          "connection": "These computational subspaces connect basis, rank, and dimension to systems and transformations.",
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 176\" role=\"img\" aria-label=\"There are two pivot columns and one free variable. Rank plus nullity equals the three-column domain dimension.\"><rect width=\"420\" height=\"176\" fill=\"#f8f9f5\"/><path d=\"M52 47h-5v105h5 M169 47h5v105h-5\" fill=\"none\" stroke=\"#2f2235\" stroke-width=\"1.4\"/><rect x=\"60\" y=\"49\" width=\"31\" height=\"31\" rx=\"4\" fill=\"#a8dcd1\" stroke=\"#a8dcd1\" stroke-width=\".9\"/><text x=\"75.5\" y=\"69.75\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">1</text><text x=\"110.5\" y=\"69.75\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">2</text><text x=\"145.5\" y=\"69.75\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">3</text><text x=\"75.5\" y=\"104.75\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">0</text><rect x=\"95\" y=\"84\" width=\"31\" height=\"31\" rx=\"4\" fill=\"#a8dcd1\" stroke=\"#a8dcd1\" stroke-width=\".9\"/><text x=\"110.5\" y=\"104.75\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">1</text><text x=\"145.5\" y=\"104.75\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">4</text><text x=\"75.5\" y=\"139.75\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">0</text><text x=\"110.5\" y=\"139.75\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">0</text><text x=\"145.5\" y=\"139.75\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">0</text><text x=\"110\" y=\"35\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">RREF</text><line x1=\"187\" y1=\"96\" x2=\"236\" y2=\"96\" stroke=\"#466365\" stroke-width=\"1.8\" /><polygon points=\"236,96 228,92 228,100\" fill=\"#466365\" stroke=\"#466365\" stroke-width=\"1.8\"/><rect x=\"252\" y=\"42\" width=\"143\" height=\"99\" rx=\"4\" fill=\"#dce2c8\" stroke=\"#466365\" stroke-width=\".9\"/><text x=\"323\" y=\"67\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">rank = 2</text><text x=\"323\" y=\"92\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">nullity = 1</text><text x=\"323\" y=\"117\" font-family=\"system-ui,sans-serif\" font-size=\"15\" font-weight=\"650\" text-anchor=\"middle\" fill=\"#2f2235\">2 + 1 = 3</text></svg>",
+            "caption": "There are two pivot columns and one free variable. Rank plus nullity equals the three-column domain dimension."
+          },
+          "questions": [
+            {
+              "id": "4-4-0",
+              "prompt": "Rank of a 2×6 matrix cannot exceed…",
+              "answer": 2,
+              "hint": "At most one pivot in each row.",
+              "explanation": "min(2,6)=2."
+            },
+            {
+              "id": "4-4-1",
+              "prompt": "If A has rank 3 and 5 columns, nullity?",
+              "answer": 2,
+              "hint": "Use rank–nullity.",
+              "explanation": "5−3=2."
+            },
+            {
+              "id": "4-4-2",
+              "prompt": "Does Gaussian elimination normally preserve the original column space as a set?",
+              "answer": "False",
+              "hint": "It changes rows and column coordinates.",
+              "explanation": "Only pivot column indices are preserved for basis selection.",
+              "choices": [
+                "True",
+                "False"
+              ]
+            }
+          ]
+        }
+      ],
+      "review": "A basis spans without redundancy. Rank and nullity compute dimensions; an ordered basis makes coordinates unique.",
+      "figures": [
+        {
+          "key": "proof",
+          "title": "Claim inspector"
+        },
+        {
+          "key": "basis",
+          "title": "Coordinates in a basis"
+        },
+        {
+          "key": "row",
+          "title": "Editable augmented matrix"
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "title": "Inverses and determinants",
+      "summary": "Find inverses via elementary matrices and row operations, compute determinants, and connect equivalent invertibility conditions for square matrices.",
+      "applications": [
+        {
+          "title": "Coordinate recovery",
+          "text": "Invert nonsingular transformations to reconstruct original coordinates from transformed ones."
+        },
+        {
+          "title": "Geometry scaling",
+          "text": "A determinant gives signed area or volume scale for a square linear transformation."
+        },
+        {
+          "title": "Rank diagnostics",
+          "text": "Detect loss of information when a square map is singular; a unique reconstruction is then impossible in general."
+        }
+      ],
+      "lessons": [
+        {
+          "id": "5-0",
+          "title": "Elementary matrices and inverses",
+          "goal": "Represent row operations and compute inverses.",
+          "blocks": [
+            {
+              "heading": "Elementary matrices",
+              "text": "Perform one elementary row operation on Iₘ to obtain E. Multiplying EA applies that same row operation to A. Each E is invertible because its row operation is reversible."
+            },
+            {
+              "heading": "Definition",
+              "text": "A square matrix A is invertible if a matrix B satisfies AB=BA=I. B is unique: if B,C are inverses, B=BI=B(AC)=(BA)C=C."
+            },
+            {
+              "heading": "Computing the inverse",
+              "text": "Reduce [A|I] by row operations. If the left block becomes I, the right block is A⁻¹. If the left block cannot become I, A is singular."
+            },
+            {
+              "heading": "Laws",
+              "text": "(AB)⁻¹=B⁻¹A⁻¹ and (Aᵀ)⁻¹=(A⁻¹)ᵀ. For square matrices, a one-sided inverse already implies invertibility."
+            }
+          ],
+          "example": {
+            "prompt": "Invert A=[[2,1],[1,1]].",
+            "solution": "[A|I] → swap rows → R₂←R₂−2R₁ → R₂←−R₂ → R₁←R₁−R₂. Result inverse [[1,−1],[−1,2]]. Check AA⁻¹=I."
+          },
+          "trap": "There is no general inverse obtained by reciprocating individual entries.",
+          "review": "Elementary row operations correspond to invertible elementary matrices. Reduce [A|I] to [I|A⁻¹] only when A is invertible.",
+          "connection": "Inverse computations formalize reversing a linear map and solving arbitrary right-hand sides.",
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 176\" role=\"img\" aria-label=\"Augmenting with I tracks elementary operations: when the left side becomes I, the right side is A⁻¹.\"><rect width=\"420\" height=\"176\" fill=\"#f8f9f5\"/><path d=\"M18 61h-5v62h5 M154 61h5v62h-5\" fill=\"none\" stroke=\"#2f2235\" stroke-width=\"1.4\"/><text x=\"39.5\" y=\"81.15\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">2</text><text x=\"70.5\" y=\"81.15\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">0</text><text x=\"101.5\" y=\"81.15\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">1</text><text x=\"132.5\" y=\"81.15\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">0</text><text x=\"39.5\" y=\"112.15\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">0</text><text x=\"70.5\" y=\"112.15\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">5</text><text x=\"101.5\" y=\"112.15\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">0</text><text x=\"132.5\" y=\"112.15\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">1</text><line x1=\"163\" y1=\"88\" x2=\"201\" y2=\"88\" stroke=\"#466365\" stroke-width=\"1.8\" /><polygon points=\"201,88 193,84 193,92\" fill=\"#466365\" stroke=\"#466365\" stroke-width=\"1.8\"/><path d=\"M223 61h-5v72h5 M379 61h5v72h-5\" fill=\"none\" stroke=\"#2f2235\" stroke-width=\"1.4\"/><text x=\"247\" y=\"84.4\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">1</text><text x=\"283\" y=\"84.4\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">0</text><text x=\"319\" y=\"84.4\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">1/2</text><text x=\"355\" y=\"84.4\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">0</text><text x=\"247\" y=\"120.4\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">0</text><text x=\"283\" y=\"120.4\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">1</text><text x=\"319\" y=\"120.4\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">0</text><text x=\"355\" y=\"120.4\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">1/5</text><text x=\"87\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">[A | I]</text><text x=\"298\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">[I | A⁻¹]</text><line x1=\"86\" y1=\"61\" x2=\"86\" y2=\"123\" stroke=\"#ed6a5a\" stroke-width=\"1.8\" /><line x1=\"301\" y1=\"61\" x2=\"301\" y2=\"133\" stroke=\"#ed6a5a\" stroke-width=\"1.8\" /><text x=\"210\" y=\"155\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">Scale the two rows by 1/2 and 1/5</text></svg>",
+            "caption": "Augmenting with I tracks elementary operations: when the left side becomes I, the right side is A⁻¹."
+          },
+          "questions": [
+            {
+              "id": "5-0-0",
+              "prompt": "Inverse of [[2,0],[0,5]]? Enter the four entries row by row.",
+              "answer": "0.5,0,0,0.2",
+              "hint": "Invert diagonal scalings.",
+              "explanation": "diag(1/2,1/5).",
+              "mode": "self"
+            },
+            {
+              "id": "5-0-1",
+              "prompt": "If E swaps rows 1 and 2, E⁻¹ is…",
+              "answer": "E",
+              "hint": "Swapping twice returns original.",
+              "explanation": "E²=I.",
+              "mode": "self"
+            },
+            {
+              "id": "5-0-2",
+              "prompt": "If A is singular, [A|I] can be reduced to [I|B].",
+              "answer": "False",
+              "hint": "The left rank remains unchanged.",
+              "explanation": "Rank is less than n.",
+              "choices": [
+                "True",
+                "False"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "5-1",
+          "title": "Determinants and cofactor expansion",
+          "goal": "Compute determinants and interpret sign, area and volume.",
+          "blocks": [
+            {
+              "heading": "2×2 formula",
+              "text": "For A=[[a,b],[c,d]], det(A)=ad−bc. For a transform of the plane, |det(A)| gives area scale and the sign records orientation."
+            },
+            {
+              "heading": "Cofactors",
+              "text": "Delete row i and column j to obtain minor matrix Mᵢⱼ. A cofactor is Cᵢⱼ=(−1)ⁱ⁺ʲ det(Mᵢⱼ). Expand along any row: det A=ΣⱼaᵢⱼCᵢⱼ, or any column similarly."
+            },
+            {
+              "heading": "Triangular and row operations",
+              "text": "Triangular determinant is product of diagonal entries. Row swaps negate determinant; scaling one row by c multiplies determinant by c; adding a multiple of another row does not change it."
+            },
+            {
+              "heading": "Use elimination efficiently",
+              "text": "Reduce to triangular form while tracking the determinant changes. Avoid expanding large matrices recursively when row reduction is easier."
+            }
+          ],
+          "example": {
+            "prompt": "Find determinant [[1,2,0],[0,3,4],[0,0,−2]].",
+            "solution": "Upper triangular, so det=1·3·(−2)=−6. The map reverses orientation and scales volume by 6."
+          },
+          "trap": "Scaling the whole n×n matrix by c changes determinant by cⁿ, not c.",
+          "review": "Use cofactor signs and row-operation rules consistently. A determinant determines signed area or volume scaling; zero means a collapse.",
+          "connection": "The determinant is a compact algebraic test of independence and invertibility.",
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 176\" role=\"img\" aria-label=\"The determinant is signed area scale; this transformation doubles the unit-square area.\"><rect width=\"420\" height=\"176\" fill=\"#f8f9f5\"/><polygon points=\"45,134 106,134 106,73 45,73\" fill=\"#dce2c8\" stroke=\"#466365\" stroke-width=\"1.8\"/><polygon points=\"206,134 328,134 359,73 237,73\" fill=\"#a8dcd1\" stroke=\"#466365\" stroke-width=\"1.8\"/><line x1=\"45\" y1=\"134\" x2=\"106\" y2=\"134\" stroke=\"#2f2235\" stroke-width=\"1.8\" /><polygon points=\"106,134 98,130 98,138\" fill=\"#2f2235\" stroke=\"#2f2235\" stroke-width=\"1.8\"/><line x1=\"206\" y1=\"134\" x2=\"328\" y2=\"134\" stroke=\"#466365\" stroke-width=\"1.8\" /><polygon points=\"328,134 320,130 320,138\" fill=\"#466365\" stroke=\"#466365\" stroke-width=\"1.8\"/><line x1=\"206\" y1=\"134\" x2=\"237\" y2=\"73\" stroke=\"#ed6a5a\" stroke-width=\"1.8\" /><polygon points=\"237,73 229.80966047490682,78.31968208767056 236.94154195508054,81.94408087267688\" fill=\"#ed6a5a\" stroke=\"#ed6a5a\" stroke-width=\"1.8\"/><text x=\"76\" y=\"57\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">area 1</text><text x=\"284\" y=\"55\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">area 2</text><text x=\"210\" y=\"156\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">A=[[2, 1/2],[0,1]], det A=2</text></svg>",
+            "caption": "The determinant is signed area scale; this transformation doubles the unit-square area."
+          },
+          "questions": [
+            {
+              "id": "5-1-0",
+              "prompt": "det [[3,2],[4,1]]",
+              "answer": -5,
+              "hint": "ad−bc.",
+              "explanation": "3−8=−5."
+            },
+            {
+              "id": "5-1-1",
+              "prompt": "A row replacement R₁←R₁+4R₂ changes determinant by factor…",
+              "answer": 1,
+              "hint": "This operation preserves determinant.",
+              "explanation": "Rows remain equivalent; determinant unchanged."
+            },
+            {
+              "id": "5-1-2",
+              "prompt": "If det(A)=−2 for 3×3 A, det(2A)?",
+              "answer": -16,
+              "hint": "Factor 2 from three rows.",
+              "explanation": "2³(−2)=−16."
+            }
+          ]
+        },
+        {
+          "id": "5-2",
+          "title": "Invertible matrix theorem",
+          "goal": "Connect null space, determinant, pivots, rank and geometry.",
+          "blocks": [
+            {
+              "heading": "Equivalent characterizations",
+              "text": "For n×n A: A invertible ⇔ RREF(A)=I ⇔ rank(A)=n ⇔ det(A)≠0 ⇔ Ax=0 only has x=0 ⇔ columns independent ⇔ columns span Rⁿ ⇔ x↦Ax bijective."
+            },
+            {
+              "heading": "Multiplicativity",
+              "text": "det(AB)=det(A)det(B), det(Aᵀ)=det(A); for invertible A, det(A⁻¹)=1/det(A). A zero determinant means loss of a dimension."
+            },
+            {
+              "heading": "Adjugate and Cramer’s rule",
+              "text": "If det A≠0, A⁻¹=adj(A)/det A, with adj(A) the transposed cofactor matrix. For Ax=b, xᵢ=det(Aᵢ)/det(A) replacing column i with b. Useful for theory and small systems."
+            },
+            {
+              "heading": "Proof pattern",
+              "text": "When asked to prove invertibility, select the easiest equivalent statement. A homogeneous relation, determinant or rank certificate may be dramatically simpler than computing the inverse."
+            }
+          ],
+          "example": {
+            "prompt": "A 4×4 matrix has four independent columns. Show Ax=b is solvable uniquely for every b.",
+            "solution": "Four independent vectors in R⁴ form a basis. Every b has exactly one coordinate tuple in that basis, which is precisely the solution of Ax=b."
+          },
+          "trap": "The equivalence between full row rank and full column rank requires a square matrix for invertibility.",
+          "review": "For a square matrix, full rank, trivial kernel, nonzero determinant, bijectivity, and existence of the inverse are equivalent.",
+          "connection": "The theorem integrates systems, geometric transformations, and dimension, and provides tools for eigenvalues.",
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 176\" role=\"img\" aria-label=\"For square matrices the nonzero determinant, full rank and existence of an inverse are equivalent.\"><rect width=\"420\" height=\"176\" fill=\"#f8f9f5\"/><rect x=\"24\" y=\"49\" width=\"112\" height=\"67\" rx=\"4\" fill=\"#a8dcd1\" stroke=\"#466365\" stroke-width=\".9\"/><text x=\"80\" y=\"74\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"650\" text-anchor=\"middle\" fill=\"#2f2235\">det A ≠ 0</text><text x=\"80\" y=\"95\" font-family=\"system-ui,sans-serif\" font-size=\"10\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">nonzero area</text><line x1=\"140\" y1=\"80\" x2=\"160\" y2=\"80\" stroke=\"#2f2235\" stroke-width=\"1.8\" /><polygon points=\"160,80 152,76 152,84\" fill=\"#2f2235\" stroke=\"#2f2235\" stroke-width=\"1.8\"/><rect x=\"164\" y=\"49\" width=\"112\" height=\"67\" rx=\"4\" fill=\"#dce2c8\" stroke=\"#466365\" stroke-width=\".9\"/><text x=\"220\" y=\"74\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"650\" text-anchor=\"middle\" fill=\"#2f2235\">rank A = n</text><text x=\"220\" y=\"95\" font-family=\"system-ui,sans-serif\" font-size=\"10\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">a pivot in every column</text><line x1=\"280\" y1=\"80\" x2=\"300\" y2=\"80\" stroke=\"#2f2235\" stroke-width=\"1.8\" /><polygon points=\"300,80 292,76 292,84\" fill=\"#2f2235\" stroke=\"#2f2235\" stroke-width=\"1.8\"/><rect x=\"304\" y=\"49\" width=\"112\" height=\"67\" rx=\"4\" fill=\"#a8dcd1\" stroke=\"#466365\" stroke-width=\".9\"/><text x=\"360\" y=\"74\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"650\" text-anchor=\"middle\" fill=\"#2f2235\">A⁻¹ exists</text><text x=\"360\" y=\"95\" font-family=\"system-ui,sans-serif\" font-size=\"10\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">unique Ax = b</text></svg>",
+            "caption": "For square matrices the nonzero determinant, full rank and existence of an inverse are equivalent."
+          },
+          "questions": [
+            {
+              "id": "5-2-0",
+              "prompt": "If det A=3, det A⁻¹?",
+              "answer": 0.3333333333333333,
+              "hint": "Product equals det I=1.",
+              "explanation": "det A⁻¹=1/3."
+            },
+            {
+              "id": "5-2-1",
+              "prompt": "For square A, rank n−1 implies A invertible.",
+              "answer": "False",
+              "hint": "One pivot is missing.",
+              "explanation": "The nullity is 1.",
+              "choices": [
+                "True",
+                "False"
+              ]
+            },
+            {
+              "id": "5-2-2",
+              "prompt": "If AB=I for square A,B, is A invertible?",
+              "answer": "True",
+              "hint": "A is onto and square.",
+              "explanation": "A⁻¹=B.",
+              "choices": [
+                "True",
+                "False"
+              ]
+            }
+          ]
+        }
+      ],
+      "review": "For square matrices, full rank, det≠0 and invertibility are the same condition expressed computationally, geometrically and algebraically.",
+      "figures": [
+        {
+          "key": "row",
+          "title": "Editable augmented matrix"
+        },
+        {
+          "key": "det",
+          "title": "Determinant and area scaling"
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "title": "Eigenvalues and diagonalization",
+      "summary": "Find eigenvalues and eigenspaces, distinguish multiplicities, diagonalize when possible, and analyze powers and simple dynamical systems.",
+      "applications": [
+        {
+          "title": "Discrete dynamics",
+          "text": "Eigenvalues determine which eigen-components decay, grow, or alternate in repeated linear updates."
+        },
+        {
+          "title": "Population models",
+          "text": "For a diagonalizable linear stage model, matrix powers propagate initial state over discrete time steps."
+        },
+        {
+          "title": "Computational efficiency",
+          "text": "If a useful eigenbasis is available, repeated powers of a diagonalizable operator reduce to scalar powers."
+        }
+      ],
+      "lessons": [
+        {
+          "id": "6-0",
+          "title": "Eigenvalues and eigenvectors",
+          "goal": "Find directions preserved by a linear transformation.",
+          "blocks": [
+            {
+              "heading": "Definition",
+              "text": "For square A, λ is an eigenvalue if there exists v≠0 with Av=λv. The vector may stretch, reverse or collapse, but it stays along its own line. Zero is allowed as λ, never as an eigenvector."
+            },
+            {
+              "heading": "Characteristic equation",
+              "text": "(A−λI)v=0 has a nontrivial solution iff det(A−λI)=0. Its roots are eigenvalues over the chosen field. Some real matrices have no real eigenvalues."
+            },
+            {
+              "heading": "Eigenspace",
+              "text": "Eλ=ker(A−λI) includes zero and is a subspace. Solve the homogeneous system for a basis. Its nonzero vectors are precisely eigenvectors for λ."
+            },
+            {
+              "heading": "Fast patterns",
+              "text": "Triangular eigenvalues are diagonal entries because the characteristic matrix remains triangular. An eigenvalue λ=0 is equivalent to singularity."
+            }
+          ],
+          "example": {
+            "prompt": "Find eigenvectors of A=[[3,1],[0,2]].",
+            "solution": "Eigenvalues 3,2. For λ=3: A−3I=[[0,1],[0,−1]], so y=0; E₃=span((1,0)). For λ=2: x+y=0; E₂=span((−1,1))."
+          },
+          "trap": "Never state that 0 is an eigenvector; the zero vector satisfies every eigen-equation vacuously.",
+          "review": "Solve det(A−λI)=0, then find nonzero vectors in ker(A−λI). Zero never serves as an eigenvector.",
+          "connection": "Eigenvectors describe invariant directions, the basis for diagonalization and iterations.",
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 176\" role=\"img\" aria-label=\"A diagonal map stretches the coordinate axis by their corresponding eigenvalues without changing its line.\"><rect width=\"420\" height=\"176\" fill=\"#f8f9f5\"/><line x1=\"13\" y1=\"12\" x2=\"13\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"36\" y1=\"12\" x2=\"36\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"59\" y1=\"12\" x2=\"59\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"82\" y1=\"12\" x2=\"82\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"105\" y1=\"12\" x2=\"105\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"128\" y1=\"12\" x2=\"128\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"151\" y1=\"12\" x2=\"151\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"174\" y1=\"12\" x2=\"174\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"197\" y1=\"12\" x2=\"197\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"220\" y1=\"12\" x2=\"220\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"243\" y1=\"12\" x2=\"243\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"266\" y1=\"12\" x2=\"266\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"289\" y1=\"12\" x2=\"289\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"312\" y1=\"12\" x2=\"312\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"335\" y1=\"12\" x2=\"335\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"358\" y1=\"12\" x2=\"358\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"381\" y1=\"12\" x2=\"381\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"404\" y1=\"12\" x2=\"404\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"5\" x2=\"408\" y2=\"5\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"28\" x2=\"408\" y2=\"28\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"51\" x2=\"408\" y2=\"51\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"74\" x2=\"408\" y2=\"74\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"97\" x2=\"408\" y2=\"97\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"120\" x2=\"408\" y2=\"120\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"143\" x2=\"408\" y2=\"143\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"166\" x2=\"408\" y2=\"166\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"143\" x2=\"408\" y2=\"143\" stroke=\"#2f2235\" stroke-width=\"1.8\" /><line x1=\"82\" y1=\"12\" x2=\"82\" y2=\"164\" stroke=\"#2f2235\" stroke-width=\"1.8\" /><text x=\"402\" y=\"138\" font-family=\"system-ui,sans-serif\" font-size=\"10\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">x</text><text x=\"92\" y=\"12\" font-family=\"system-ui,sans-serif\" font-size=\"10\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">y</text><line x1=\"82\" y1=\"143\" x2=\"128\" y2=\"143\" stroke=\"#466365\" stroke-width=\"1.8\" /><polygon points=\"128,143 120,139 120,147\" fill=\"#466365\" stroke=\"#466365\" stroke-width=\"1.8\"/><line x1=\"82\" y1=\"143\" x2=\"174\" y2=\"143\" stroke=\"#ed6a5a\" stroke-width=\"1.8\" /><polygon points=\"174,143 166,139 166,147\" fill=\"#ed6a5a\" stroke=\"#ed6a5a\" stroke-width=\"1.8\"/><line x1=\"82\" y1=\"143\" x2=\"82\" y2=\"120\" stroke=\"#466365\" stroke-width=\"1.8\" /><polygon points=\"82,120 78,128 86,128\" fill=\"#466365\" stroke=\"#466365\" stroke-width=\"1.8\"/><line x1=\"82\" y1=\"143\" x2=\"82\" y2=\"74\" stroke=\"#ed6a5a\" stroke-width=\"1.8\" /><polygon points=\"82,74 78,82 86,82\" fill=\"#ed6a5a\" stroke=\"#ed6a5a\" stroke-width=\"1.8\"/><text x=\"180\" y=\"133\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">2v</text><text x=\"105\" y=\"70\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">3w</text><text x=\"310\" y=\"30\" font-family=\"system-ui,sans-serif\" font-size=\"14\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#2f2235\">A = diag(2,3)</text><text x=\"310\" y=\"51\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">eigenvectors stay on line</text></svg>",
+            "caption": "A diagonal map stretches the coordinate axis by their corresponding eigenvalues without changing its line."
+          },
+          "questions": [
+            {
+              "id": "6-0-0",
+              "prompt": "Give the eigenvalues of triangular [[4,2],[0,−1]] in decreasing order.",
+              "answer": "4,-1",
+              "hint": "Read diagonal.",
+              "explanation": "λ=4,−1.",
+              "mode": "self"
+            },
+            {
+              "id": "6-0-1",
+              "prompt": "Is (0,0) an eigenvector?",
+              "answer": "False",
+              "hint": "Definition requires nonzero.",
+              "explanation": "Zero cannot determine an eigenvalue.",
+              "choices": [
+                "True",
+                "False"
+              ]
+            },
+            {
+              "id": "6-0-2",
+              "prompt": "A=[[2,0],[0,5]]. Eigenvalue of eigenvector (0,3)?",
+              "answer": 5,
+              "hint": "Apply A to v.",
+              "explanation": "Av=(0,15)=5v."
+            }
+          ]
+        },
+        {
+          "id": "6-1",
+          "title": "Characteristic polynomial and multiplicity",
+          "goal": "Distinguish repeated roots from independent eigenvectors.",
+          "blocks": [
+            {
+              "heading": "Characteristic polynomial",
+              "text": "Use det(λI−A) consistently to produce a monic degree n polynomial. Using det(A−λI) yields the same roots but may differ by sign."
+            },
+            {
+              "heading": "Algebraic multiplicity",
+              "text": "Number of times λ appears as a root. Geometric multiplicity is dim ker(A−λI), the maximum number of independent eigenvectors for λ."
+            },
+            {
+              "heading": "Multiplicity bounds",
+              "text": "For a genuine eigenvalue, 1≤ geometric multiplicity ≤ algebraic multiplicity. Eigenvectors from distinct eigenvalues are linearly independent."
+            },
+            {
+              "heading": "Trace and determinant",
+              "text": "For a split characteristic polynomial, eigenvalues counted with algebraic multiplicity add to trace(A) and multiply to det(A). Use as arithmetic checks."
+            }
+          ],
+          "example": {
+            "prompt": "A=[[2,1],[0,2]]. Analyze λ=2.",
+            "solution": "Characteristic polynomial (λ−2)² (algebraic multiplicity 2). A−2I=[[0,1],[0,0]], E₂=span((1,0)) (geometric multiplicity 1). Only one independent eigenvector."
+          },
+          "trap": "Repeated eigenvalue does not automatically prevent diagonalization; measure eigenspace dimension.",
+          "review": "Distinguish algebraic multiplicity of a root from the dimension of its eigenspace. Geometric multiplicity never exceeds algebraic.",
+          "connection": "Sufficient independent eigenvectors, not simply repeated roots, determine diagonalizability.",
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 176\" role=\"img\" aria-label=\"A repeated root can have two independent eigenvectors or only one. GM means geometric multiplicity; AM means algebraic multiplicity.\"><rect width=\"420\" height=\"176\" fill=\"#f8f9f5\"/><path d=\"M34 50h-5v66h5 M112 50h5v66h-5\" fill=\"none\" stroke=\"#2f2235\" stroke-width=\"1.4\"/><text x=\"56.5\" y=\"71.45\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">3</text><text x=\"89.5\" y=\"71.45\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">0</text><text x=\"56.5\" y=\"104.45\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">0</text><text x=\"89.5\" y=\"104.45\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">3</text><path d=\"M246 50h-5v66h5 M324 50h5v66h-5\" fill=\"none\" stroke=\"#2f2235\" stroke-width=\"1.4\"/><text x=\"268.5\" y=\"71.45\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">1</text><text x=\"301.5\" y=\"71.45\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">1</text><text x=\"268.5\" y=\"104.45\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">0</text><text x=\"301.5\" y=\"104.45\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">1</text><text x=\"73\" y=\"32\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">3I₂</text><text x=\"285\" y=\"32\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">Jordan block</text><text x=\"95\" y=\"142\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">GM = 2</text><text x=\"306\" y=\"142\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">GM = 1</text><text x=\"95\" y=\"157\" font-family=\"system-ui,sans-serif\" font-size=\"10\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">λ=3, AM=2</text><text x=\"306\" y=\"157\" font-family=\"system-ui,sans-serif\" font-size=\"10\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">λ=1, AM=2</text><line x1=\"210\" y1=\"18\" x2=\"210\" y2=\"162\" stroke=\"#2f2235\" stroke-width=\"1.8\" /></svg>",
+            "caption": "A repeated root can have two independent eigenvectors or only one. GM means geometric multiplicity; AM means algebraic multiplicity."
+          },
+          "questions": [
+            {
+              "id": "6-1-0",
+              "prompt": "A=3I₂. Geometric multiplicity of 3?",
+              "answer": 2,
+              "hint": "A−3I is zero.",
+              "explanation": "Its kernel is R²."
+            },
+            {
+              "id": "6-1-1",
+              "prompt": "A=[[1,1],[0,1]]. Geometric multiplicity of 1?",
+              "answer": 1,
+              "hint": "Compute kernel.",
+              "explanation": "x free, y=0."
+            },
+            {
+              "id": "6-1-2",
+              "prompt": "For 3×3 matrix with eigenvalues 2,−1,4, trace?",
+              "answer": 5,
+              "hint": "Sum eigenvalues with multiplicity.",
+              "explanation": "2−1+4=5."
+            }
+          ]
+        },
+        {
+          "id": "6-2",
+          "title": "Diagonalization and matrix powers",
+          "goal": "Use an eigenbasis to simplify a transformation.",
+          "blocks": [
+            {
+              "heading": "Definition",
+              "text": "A is diagonalizable if A=PDP⁻¹ for an invertible P and diagonal D. Equivalently AP=PD; columns of P are eigenvectors ordered with diagonal eigenvalues."
+            },
+            {
+              "heading": "Criterion",
+              "text": "An n×n matrix is diagonalizable over the chosen field iff it has n independent eigenvectors. n distinct field-valued eigenvalues suffice. With repeated roots, sum eigenspace dimensions."
+            },
+            {
+              "heading": "Computing powers",
+              "text": "Aᵏ=PDᵏP⁻¹ because adjacent P⁻¹P factors cancel. Dᵏ is easy: raise each diagonal entry to k. For k=0 return I."
+            },
+            {
+              "heading": "Similarity",
+              "text": "Matrices related by B=P⁻¹AP describe the same map in different bases and share the characteristic polynomial, eigenvalues, determinant, trace, and rank."
+            }
+          ],
+          "example": {
+            "prompt": "A=[[3,1],[0,2]], diagonalize.",
+            "solution": "Use eigenvectors (1,0),(−1,1). P=[[1,−1],[0,1]], D=diag(3,2), P⁻¹=[[1,1],[0,1]]. Aᵏ=[[3ᵏ,3ᵏ−2ᵏ],[0,2ᵏ]]."
+          },
+          "trap": "The order of eigenvectors in P must match eigenvalues in D.",
+          "review": "Build P from independent eigenvectors and D from corresponding eigenvalues. Then A=PDP⁻¹ and Aᵏ=PDᵏP⁻¹.",
+          "connection": "Change of basis reduces powers and repeated transformations to independent scalar operations.",
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 176\" role=\"img\" aria-label=\"With A=PDP⁻¹, compute Aᵏx by converting with P⁻¹, scaling by Dᵏ, and converting back with P.\"><rect width=\"420\" height=\"176\" fill=\"#f8f9f5\"/><rect x=\"24\" y=\"49\" width=\"112\" height=\"67\" rx=\"4\" fill=\"#a8dcd1\" stroke=\"#466365\" stroke-width=\".9\"/><text x=\"80\" y=\"74\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"650\" text-anchor=\"middle\" fill=\"#2f2235\">x</text><text x=\"80\" y=\"95\" font-family=\"system-ui,sans-serif\" font-size=\"10\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">standard coordinates</text><line x1=\"140\" y1=\"80\" x2=\"160\" y2=\"80\" stroke=\"#2f2235\" stroke-width=\"1.8\" /><polygon points=\"160,80 152,76 152,84\" fill=\"#2f2235\" stroke=\"#2f2235\" stroke-width=\"1.8\"/><rect x=\"164\" y=\"49\" width=\"112\" height=\"67\" rx=\"4\" fill=\"#dce2c8\" stroke=\"#466365\" stroke-width=\".9\"/><text x=\"220\" y=\"74\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"650\" text-anchor=\"middle\" fill=\"#2f2235\">P⁻¹x</text><text x=\"220\" y=\"95\" font-family=\"system-ui,sans-serif\" font-size=\"10\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">eigen-coordinates</text><line x1=\"280\" y1=\"80\" x2=\"300\" y2=\"80\" stroke=\"#2f2235\" stroke-width=\"1.8\" /><polygon points=\"300,80 292,76 292,84\" fill=\"#2f2235\" stroke=\"#2f2235\" stroke-width=\"1.8\"/><rect x=\"304\" y=\"49\" width=\"112\" height=\"67\" rx=\"4\" fill=\"#a8dcd1\" stroke=\"#466365\" stroke-width=\".9\"/><text x=\"360\" y=\"74\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"650\" text-anchor=\"middle\" fill=\"#2f2235\">Dᵏ</text><text x=\"360\" y=\"95\" font-family=\"system-ui,sans-serif\" font-size=\"10\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">scale each coordinate</text></svg>",
+            "caption": "With A=PDP⁻¹, compute Aᵏx by converting with P⁻¹, scaling by Dᵏ, and converting back with P."
+          },
+          "questions": [
+            {
+              "id": "6-2-0",
+              "prompt": "If a 3×3 matrix has three distinct real eigenvalues, can it be diagonalized over R?",
+              "answer": "True",
+              "hint": "Distinct eigenvectors are independent.",
+              "explanation": "Three independent eigenvectors form a basis.",
+              "choices": [
+                "True",
+                "False"
+              ]
+            },
+            {
+              "id": "6-2-1",
+              "prompt": "If D=diag(2,−1), D³ diagonal entries?",
+              "answer": "8,-1",
+              "hint": "Cube each eigenvalue.",
+              "explanation": "2³=8, (−1)³=−1.",
+              "mode": "self"
+            },
+            {
+              "id": "6-2-2",
+              "prompt": "A=[[2,1],[0,2]]. Is it diagonalizable?",
+              "answer": "False",
+              "hint": "Its 2-eigenspace has dimension 1.",
+              "explanation": "Cannot form an eigenbasis of R².",
+              "choices": [
+                "True",
+                "False"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "6-3",
+          "title": "Dynamics and synthesis",
+          "goal": "Use matrix iteration; connect every major course idea.",
+          "blocks": [
+            {
+              "heading": "Discrete dynamical system",
+              "text": "With x₀ initial state and xₖ₊₁=Axₖ, we have xₖ=Aᵏx₀. Write x₀=Σcᵢvᵢ in an eigenbasis; xₖ=Σcᵢλᵢᵏvᵢ."
+            },
+            {
+              "heading": "Stability",
+              "text": "Components with |λ|<1 decay; |λ|>1 grow unless coefficient zero. λ=1 is fixed, λ=−1 alternates. Other complex eigenvalues can produce rotation when considered in real invariant planes (extension)."
+            },
+            {
+              "heading": "Examples",
+              "text": "Recurrences uₖ₊₂=αuₖ₊₁+βuₖ can be written using companion matrix [[α,β],[1,0]] on (uₖ₊₁,uₖ). Transition matrix models update state proportions; column-stochastic matrices preserve total mass."
+            },
+            {
+              "heading": "Complete proof chain",
+              "text": "The eigenvalue problem is a homogeneous system; elimination yields eigenspaces; basis theory decides diagonalizability; determinants produce candidates; matrix multiplication supplies powers. Each earlier idea is used."
+            }
+          ],
+          "example": {
+            "prompt": "x₀=(3,8), A=diag(1/2,2), find x₃.",
+            "solution": "A³=diag(1/8,8), so x₃=(3/8,64). First component decays; second grows."
+          },
+          "trap": "Even if a matrix has a growing eigenvalue, an initial state without that component will not grow along it.",
+          "review": "Analyze powers in an eigenbasis. Magnitudes |λ|<1 decay, |λ|>1 grow, λ=−1 alternates and λ=1 remains fixed. Non-diagonalizable cases require other methods.",
+          "connection": "The synthesis combines maps, systems, basis, determinants, and eigenvalues in a concrete dynamical model.",
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 176\" role=\"img\" aria-label=\"Iteration shrinks x by ½ and doubles y. The eigenvalues determine growth and decay.\"><rect width=\"420\" height=\"176\" fill=\"#f8f9f5\"/><line x1=\"4\" y1=\"12\" x2=\"4\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"31\" y1=\"12\" x2=\"31\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"58\" y1=\"12\" x2=\"58\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"85\" y1=\"12\" x2=\"85\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"112\" y1=\"12\" x2=\"112\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"139\" y1=\"12\" x2=\"139\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"166\" y1=\"12\" x2=\"166\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"193\" y1=\"12\" x2=\"193\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"220\" y1=\"12\" x2=\"220\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"247\" y1=\"12\" x2=\"247\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"274\" y1=\"12\" x2=\"274\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"301\" y1=\"12\" x2=\"301\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"328\" y1=\"12\" x2=\"328\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"355\" y1=\"12\" x2=\"355\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"382\" y1=\"12\" x2=\"382\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"409\" y1=\"12\" x2=\"409\" y2=\"164\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"5\" x2=\"408\" y2=\"5\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"32\" x2=\"408\" y2=\"32\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"59\" x2=\"408\" y2=\"59\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"86\" x2=\"408\" y2=\"86\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"113\" x2=\"408\" y2=\"113\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"140\" x2=\"408\" y2=\"140\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"167\" x2=\"408\" y2=\"167\" stroke=\"#c8d2cb\" stroke-width=\"1.8\" /><line x1=\"12\" y1=\"140\" x2=\"408\" y2=\"140\" stroke=\"#2f2235\" stroke-width=\"1.8\" /><line x1=\"58\" y1=\"12\" x2=\"58\" y2=\"164\" stroke=\"#2f2235\" stroke-width=\"1.8\" /><text x=\"402\" y=\"135\" font-family=\"system-ui,sans-serif\" font-size=\"10\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">x</text><text x=\"68\" y=\"12\" font-family=\"system-ui,sans-serif\" font-size=\"10\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">y</text><line x1=\"58\" y1=\"140\" x2=\"166\" y2=\"113\" stroke=\"#466365\" stroke-width=\"1.8\" /><polygon points=\"166,113 157.268717498692,111.05971499970933 159.20900249898267,118.82085500087199\" fill=\"#466365\" stroke=\"#466365\" stroke-width=\"1.8\"/><line x1=\"58\" y1=\"140\" x2=\"112\" y2=\"86\" stroke=\"#ed6a5a\" stroke-width=\"1.8\" /><polygon points=\"112,86 103.51471862576143,88.8284271247462 109.1715728752538,94.48528137423857\" fill=\"#ed6a5a\" stroke=\"#ed6a5a\" stroke-width=\"1.8\"/><line x1=\"58\" y1=\"140\" x2=\"85\" y2=\"32\" stroke=\"#2f2235\" stroke-width=\"1.8\" /><polygon points=\"85,32 79.17914499912801,38.79099750101733 86.94028500029067,40.73128250130799\" fill=\"#2f2235\" stroke=\"#2f2235\" stroke-width=\"1.8\"/><text x=\"176\" y=\"112\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">x₀=(4,1)</text><text x=\"133\" y=\"84\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">x₁=(2,2)</text><text x=\"135\" y=\"28\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">x₂=(1,4)</text><text x=\"302\" y=\"52\" font-family=\"system-ui,sans-serif\" font-size=\"14\" font-weight=\"650\" text-anchor=\"middle\" fill=\"#2f2235\">A = diag(½,2)</text><text x=\"302\" y=\"73\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" fill=\"#2f2235\">horizontal decays</text></svg>",
+            "caption": "Iteration shrinks x by ½ and doubles y. The eigenvalues determine growth and decay."
+          },
+          "questions": [
+            {
+              "id": "6-3-0",
+              "prompt": "A=diag(.5,2), x₀=(4,1), x₂?",
+              "answer": "1,4",
+              "hint": "Raise each diagonal entry to 2.",
+              "explanation": "(.25·4,4·1)=(1,4).",
+              "mode": "self"
+            },
+            {
+              "id": "6-3-1",
+              "prompt": "For |λ|<1, does λᵏ→0?",
+              "answer": "True",
+              "hint": "Repeated multiplication shrinks magnitude.",
+              "explanation": "Yes.",
+              "choices": [
+                "True",
+                "False"
+              ]
+            },
+            {
+              "id": "6-3-2",
+              "prompt": "If T has eigenvector v with λ=1, Tᵏv=?",
+              "answer": "v",
+              "hint": "1 to any nonnegative integer power equals 1.",
+              "explanation": "The state is fixed.",
+              "mode": "self"
+            }
+          ]
+        }
+      ],
+      "review": "A full eigenbasis diagonalizes a map and turns iteration into scalar powers; repeated roots need a multiplicity check.",
+      "figures": [
+        {
+          "key": "eigen",
+          "title": "Eigen-directions and iteration"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "University of Waterloo Open Math: Linear Algebra 1",
+      "url": "https://open.math.uwaterloo.ca/1",
+      "note": "Primary public source for the core six-unit topic structure and study scope. Original explanations, diagrams and practice questions were authored independently."
+    },
+    {
+      "title": "University of Waterloo archived undergraduate MATH course descriptions",
+      "url": "https://ucalendar.uwaterloo.ca/2324/COURSE/course-MATH.html",
+      "note": "Archived course description used to identify scope; check the actual Winter 2027 instructor outline for assessment policies."
+    },
+    {
+      "title": "OpenStax College Algebra 2e",
+      "url": "https://openstax.org/details/books/college-algebra-2e",
+      "note": "Supplementary openly accessible algebra and linear system reference."
+    },
+    {
+      "title": "MIT OpenCourseWare 18.06 Linear Algebra",
+      "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+      "note": "Supplementary resource; may cover advanced topics outside Waterloo MATH 136."
+    },
+    {
+      "title": "Data provenance",
+      "note": "No large dataset or repository was collected. Figures are original mathematical constructions and user-editable synthetic examples; no official assessment bank or copyrighted course notes was reproduced."
+    }
+  ]
+}

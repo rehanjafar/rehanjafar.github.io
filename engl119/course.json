@@ -1,0 +1,1746 @@
+{
+  "id": "engl119",
+  "title": "ENGL 119",
+  "subtitle": "Communications in Mathematics & Computer Science",
+  "description": "Learn to communicate mathematics and computing ideas accurately for different audiences. An independently written study guide aligned with publicly available University of Waterloo course objectives and older syllabi; Winter 2027 assessment, deadlines and allowed assistance remain unverified. Original fictional examples, private writing exercises and self-assessment support practice, not submission.",
+  "legacyProgressKey": "engl119.progress.v1",
+  "chapters": [
+    {
+      "id": "01",
+      "title": "Communication fundamentals",
+      "summary": "Learn to identify a reader’s needs, choose a genre, and design precise sentences and coherent paragraphs.",
+      "applications": [
+        {
+          "title": "Explaining a program to a teammate",
+          "text": "Share the failing behavior, evidence and next test rather than a generic description of the code."
+        },
+        {
+          "title": "Tutorial for a new student",
+          "text": "Define prior knowledge and use concrete steps and expected results in a coherent sequence."
+        },
+        {
+          "title": "Research summary",
+          "text": "Use measured comparisons and one controlling idea per paragraph to make the result understandable."
+        }
+      ],
+      "review": "Before drafting, name the audience, desired outcome and genre. Draft around a concrete main claim. Then test each sentence for necessity, clarity and precision, and each paragraph for a single organizing purpose.",
+      "figures": [
+        {
+          "key": "audience",
+          "title": "Audience switch"
+        },
+        {
+          "key": "writing",
+          "title": "Paragraph workbench"
+        }
+      ],
+      "lessons": [
+        {
+          "id": "01.1",
+          "title": "Audience, purpose & genre",
+          "goal": "Make a communication plan before composing a message.",
+          "blocks": [
+            {
+              "heading": "Communication is a decision",
+              "text": "Start by specifying who must understand what and what they must be able to do afterwards. A colleague debugging a program needs implementation details; a manager deciding whether to release it needs risk, impact and options. The same underlying facts can support both messages, but their selection and organization should differ."
+            },
+            {
+              "heading": "The rhetorical situation",
+              "text": "Separate context (what happened), audience (what readers know, want and can do), purpose (your intended outcome), message (key point), genre (the expected kind of artifact) and constraints (time, accessibility, length, policy). If a reader has limited time, front-load what changes their decision. A reader learning a topic may need an explanatory sequence instead."
+            },
+            {
+              "heading": "Choose the genre deliberately",
+              "text": "A bug report records reproduction steps and observed versus expected behavior. A recommendation memo asks a decision-maker to act. A tutorial helps a learner complete a task. A critical review evaluates a source. A slide provides a visual aid for an oral explanation. Changing genre changes the organizing principle, not simply the heading."
+            },
+            {
+              "heading": "Respect knowledge and access",
+              "text": "Never confuse plain language with inaccurate simplification. Define unfamiliar terms at first use, use descriptive links and provide textual equivalents for important visuals. Consider who is impacted, not just who can approve your action."
+            }
+          ],
+          "example": {
+            "prompt": "Original scenario: a cache reduces loading delay in an internal test.",
+            "solution": "To a developer: “The test fixture returned a cached result in 120 ms versus 200 ms without caching. Verify expiry behavior next.” To an operations lead: “The trial suggests faster responses for repeated requests. We have not yet tested stale data, so keep the change behind a flag.” Different audiences, same limits."
+          },
+          "trap": "Check common pitfalls: named a specific audience. · The main conclusion is visible early. · Both versions preserve the evidence and its limits.",
+          "review": "A communication plan starts with one actual reader and their next decision. Match genre, language and detail to that decision, and keep the original evidence and caveats intact.",
+          "connection": "This is the controlling constraint for every subsequent choice in Chapter 01: editing sentences and arranging paragraphs both depend on what the reader needs to understand or do.",
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 260\" role=\"img\" aria-label=\"Same evidence, different decisions\"><title>Same evidence, different decisions</title><rect x=\"1\" y=\"1\" width=\"718\" height=\"258\" rx=\"7\" fill=\"#fffdf6\" stroke=\"#cbd1c2\" stroke-width=\"1.3\"/><text x=\"24\" y=\"30\" fill=\"#2f2235\" font-size=\"17\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Same evidence, different decisions</text><rect x=\"245\" y=\"47\" width=\"230\" height=\"65\" rx=\"7\" fill=\"#dce2c8\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"360\" y=\"66\" fill=\"#2f2235\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,sans-serif\">Evidence</text><text x=\"360\" y=\"83\" fill=\"#2f2235\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" font-family=\"system-ui,sans-serif\">120 vs 200 ms</text><text x=\"360\" y=\"99\" fill=\"#2f2235\" font-size=\"11\" font-weight=\"400\" text-anchor=\"middle\" font-family=\"system-ui,sans-serif\">staleness untested</text><path d=\"M360 113 V130 H124 V147\" stroke=\"#466365\" fill=\"none\" stroke-width=\"1.5\"/><rect x=\"14\" y=\"148\" width=\"220\" height=\"79\" rx=\"7\" fill=\"#a8dcd1\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"124\" y=\"166\" fill=\"#2f2235\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,sans-serif\">Developer</text><text x=\"124\" y=\"186\" fill=\"#2f2235\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" font-family=\"system-ui,sans-serif\">expiry test</text><text x=\"124\" y=\"205\" fill=\"#2f2235\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" font-family=\"system-ui,sans-serif\">implementation detail</text><path d=\"M360 113 V130 H360 V147\" stroke=\"#466365\" fill=\"none\" stroke-width=\"1.5\"/><rect x=\"250\" y=\"148\" width=\"220\" height=\"79\" rx=\"7\" fill=\"#a8dcd1\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"360\" y=\"166\" fill=\"#2f2235\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,sans-serif\">Manager</text><text x=\"360\" y=\"186\" fill=\"#2f2235\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" font-family=\"system-ui,sans-serif\">release decision</text><text x=\"360\" y=\"205\" fill=\"#2f2235\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" font-family=\"system-ui,sans-serif\">risk &amp; impact</text><path d=\"M360 113 V130 H596 V147\" stroke=\"#466365\" fill=\"none\" stroke-width=\"1.5\"/><rect x=\"486\" y=\"148\" width=\"220\" height=\"79\" rx=\"7\" fill=\"#a8dcd1\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"596\" y=\"166\" fill=\"#2f2235\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,sans-serif\">Student</text><text x=\"596\" y=\"186\" fill=\"#2f2235\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" font-family=\"system-ui,sans-serif\">define cache</text><text x=\"596\" y=\"205\" fill=\"#2f2235\" font-size=\"12\" font-weight=\"400\" text-anchor=\"middle\" font-family=\"system-ui,sans-serif\">plain explanation</text></svg>",
+            "caption": "The underlying synthetic observation is unchanged. Reader needs determine vocabulary, detail and the next action."
+          },
+          "questions": [
+            {
+              "id": "01.1-q1",
+              "prompt": "A team lead must decide whether a prototype is ready to release. What should come first?",
+              "answer": "A recommendation with evidence and remaining risks",
+              "choices": [
+                "A history of the programming language",
+                "A recommendation with evidence and remaining risks",
+                "A full listing of source code"
+              ],
+              "hint": "Apply the principle explained in this subchapter. Identify what the reader needs and what the evidence actually supports.",
+              "explanation": "Decision-makers need the conclusion, evidence and risk before optional details."
+            },
+            {
+              "id": "01.1-q2",
+              "prompt": "Which is a useful audience description?",
+              "answer": "First-year students setting up the compiler without prior C experience",
+              "choices": [
+                "People who may read this",
+                "Everyone who uses the internet",
+                "First-year students setting up the compiler without prior C experience"
+              ],
+              "hint": "Apply the principle explained in this subchapter. Identify what the reader needs and what the evidence actually supports.",
+              "explanation": "A useful audience description gives prior knowledge, situation and task."
+            },
+            {
+              "id": "01.1-q3",
+              "prompt": "A tutorial differs from a critical review mainly because…",
+              "answer": "it helps readers complete a task",
+              "choices": [
+                "it helps readers complete a task",
+                "it must have longer sentences",
+                "it never contains evidence"
+              ],
+              "hint": "Apply the principle explained in this subchapter. Identify what the reader needs and what the evidence actually supports.",
+              "explanation": "A tutorial organizes information around accomplishing an action."
+            },
+            {
+              "id": "01.1-practice",
+              "prompt": "Choose a fictional university app feature. Write two three-sentence briefs: one for a technical teammate and one for a nontechnical student. Each must preserve the same facts and uncertainty.",
+              "answer": "Self-assessment checklist: I named a specific audience. · The main conclusion is visible early. · Both versions preserve the evidence and its limits.",
+              "hint": "Name the audience’s next decision. · Keep one main claim and one concrete example. · Check that your plain-language version does not omit a material limitation.",
+              "explanation": "Complete the original practice task in your own words; use the checklist to review evidence and identify a next revision. This is not an assessed course submission.",
+              "mode": "self"
+            }
+          ]
+        },
+        {
+          "id": "01.2",
+          "title": "Plain language & precision",
+          "goal": "Write clear sentences without sacrificing technical meaning.",
+          "blocks": [
+            {
+              "heading": "Put the actor and action together",
+              "text": "Prefer a subject that names what performs an action and a verb that states the action. Active voice is useful when responsibility matters. Passive voice is appropriate when the agent is unknown or less important than the method. “The script checks input” is clear; “Inputs were checked automatically” can work when describing the procedure."
+            },
+            {
+              "heading": "Replace empty phrases",
+              "text": "Words such as “in order to,” “due to the fact that,” and “at this point in time” often have shorter equivalents. Replace nominalizations with verbs where possible: “performed an evaluation of” becomes “evaluated.” But do not remove necessary qualifiers like “under the stated assumptions.”"
+            },
+            {
+              "heading": "Make comparisons measurable",
+              "text": "“Fast” is underspecified. Name the metric, baseline, workload, unit, measurement conditions and uncertainty. “The median runtime fell from 40 to 32 ms on 30 independent runs using the same input” is more defensible than “20% better” with no context."
+            },
+            {
+              "heading": "Define notation and terms",
+              "text": "Introduce terms a reader will need. Distinguish precision from complexity: “asymptotic running time” is exact in a relevant context; a general audience may need “how runtime grows as the input gets larger.” Use a consistent name for the same quantity throughout."
+            }
+          ],
+          "example": {
+            "prompt": "Original wordy sentence",
+            "solution": "Before: “An investigation of the feasibility of the implementation was conducted by us in order to ascertain performance.” After: “We tested whether the implementation met its response-time target.” The revision names the actor, action and specific purpose."
+          },
+          "trap": "Check common pitfalls: My sentence identifies an action. · Unmeasured claims remain qualified. · removed needless words without changing the meaning.",
+          "review": "Name the actor, action, testable comparison and conditions. Prefer direct verbs and measurable quantities, without erasing necessary qualifications.",
+          "connection": "After defining audience and purpose, Chapter 01 shows how sentences make that purpose legible; the next lesson uses those clear sentences to build coherent paragraphs.",
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 230\" role=\"img\" aria-label=\"Precision changes meaning\"><title>Precision changes meaning</title><rect x=\"1\" y=\"1\" width=\"718\" height=\"228\" rx=\"7\" fill=\"#fffdf6\" stroke=\"#cbd1c2\" stroke-width=\"1.3\"/><text x=\"24\" y=\"30\" fill=\"#2f2235\" font-size=\"17\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Precision changes meaning</text><rect x=\"18\" y=\"58\" width=\"334\" height=\"139\" rx=\"7\" fill=\"#dce2c8\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"34\" y=\"84\" fill=\"#2f2235\" font-size=\"14\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Vague claim</text><text x=\"34\" y=\"118\" fill=\"#2f2235\" font-size=\"20\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">“Faster”</text><text x=\"34\" y=\"153\" fill=\"#466365\" font-size=\"12\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">No metric, baseline or scope</text><rect x=\"368\" y=\"58\" width=\"334\" height=\"139\" rx=\"7\" fill=\"#a8dcd1\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"384\" y=\"84\" fill=\"#2f2235\" font-size=\"14\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Precise claim</text><text x=\"384\" y=\"118\" fill=\"#2f2235\" font-size=\"20\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">80 → 64 ms</text><text x=\"384\" y=\"153\" fill=\"#466365\" font-size=\"12\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Median latency; test workload</text></svg>",
+            "caption": "A meaningful performance statement specifies metric, baseline and relevant conditions; 16 ms less than 80 ms is a 20% relative decrease."
+          },
+          "questions": [
+            {
+              "id": "01.2-q1",
+              "prompt": "Which version best preserves precision?",
+              "answer": "Under the test workload, median latency declined from 80 to 64 ms.",
+              "choices": [
+                "The new routine is extremely good.",
+                "Under the test workload, median latency declined from 80 to 64 ms.",
+                "Performance was made more optimal."
+              ],
+              "hint": "Apply the principle explained in this subchapter. Identify what the reader needs and what the evidence actually supports.",
+              "explanation": "The measured metric, condition and concrete comparison make the claim interpretable."
+            },
+            {
+              "id": "01.2-q2",
+              "prompt": "Which revision reduces a nominalization?",
+              "answer": "The team verified the output.",
+              "choices": [
+                "The team performed a verification of output.",
+                "Verification of the output was performed.",
+                "The team verified the output."
+              ],
+              "hint": "Apply the principle explained in this subchapter. Identify what the reader needs and what the evidence actually supports.",
+              "explanation": "A direct verb makes the sentence shorter and clearer."
+            },
+            {
+              "id": "01.2-q3",
+              "prompt": "When should you keep a technical term?",
+              "answer": "When it expresses a necessary distinction and is explained for the audience",
+              "choices": [
+                "Whenever it sounds impressive",
+                "When it expresses a necessary distinction and is explained for the audience",
+                "Never"
+              ],
+              "hint": "Apply the principle explained in this subchapter. Identify what the reader needs and what the evidence actually supports.",
+              "explanation": "Plain language is about access and precision, not eliminating all specialized vocabulary."
+            },
+            {
+              "id": "01.2-practice",
+              "prompt": "Rewrite this original practice sentence: “Due to the fact that the results of the process were demonstrated to be comparatively improved, consideration should be given to its implementation.” Add a demand for evidence instead of assuming improvement.",
+              "answer": "Self-assessment checklist: My sentence identifies an action. · Unmeasured claims remain qualified. · I removed needless words without changing the meaning.",
+              "hint": "Find the actual verb. · Replace the vague comparison with a measurable criterion. · Do not invent a result: say what must be measured.",
+              "explanation": "Complete the original practice task in your own words; use the checklist to review evidence and identify a next revision. This is not an assessed course submission.",
+              "mode": "self"
+            }
+          ]
+        },
+        {
+          "id": "01.3",
+          "title": "Paragraphs, cohesion & organization",
+          "goal": "Build paragraphs that develop one claim and lead to the next.",
+          "blocks": [
+            {
+              "heading": "One paragraph, one job",
+              "text": "A paragraph develops a controlling idea rather than simply filling a page. Introduce the claim, provide concrete evidence, interpret it, and connect it to the overall purpose. The order can vary, but a reader should identify what every paragraph contributes."
+            },
+            {
+              "heading": "Known to new information",
+              "text": "Start a sentence from something the reader already recognizes and move toward what is new. Repeat key concepts rather than switching to confusing synonyms. Use transition words only when they describe the real logical relationship: contrast, cause, addition or consequence."
+            },
+            {
+              "heading": "Build a reverse outline",
+              "text": "After drafting, summarize each paragraph in one short statement. If one paragraph has three unrelated jobs, divide it. If two paragraphs do the same job, combine or distinguish them. In a report, arrange findings by the question or decision, not necessarily the order in which you discovered them."
+            },
+            {
+              "heading": "Opening and ending",
+              "text": "The first paragraph should give context and establish the issue. A conclusion should explain implications or the next action rather than introducing unexamined evidence. Headings let readers scan; they should express meaning (“Failed builds declined after validation”), not merely decoration."
+            }
+          ],
+          "example": {
+            "prompt": "Original weak paragraph",
+            "solution": "“The API returns errors. We used Python. Users were confused.” A more coherent structure identifies a single claim: “The API’s error responses impeded onboarding. In three test scenarios, invalid input returned the same generic message. As a result, the interface could not tell testers which input to fix. Distinguish errors by cause before the next trial.”"
+          },
+          "trap": "Check common pitfalls: One claim controls the paragraph. · Evidence and interpretation are distinguishable. · The next step follows from the evidence.",
+          "review": "Give a paragraph one job: claim, supporting observation, interpretation and next step or transition. Reverse-outline a draft to expose repetition and unsupported leaps.",
+          "connection": "All three fundamentals align here: audience sets the paragraph’s purpose, sentence precision makes the evidence readable, and organization makes the chain of reasoning visible.",
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 200\" role=\"img\" aria-label=\"Paragraph architecture\"><title>Paragraph architecture</title><rect x=\"1\" y=\"1\" width=\"718\" height=\"198\" rx=\"7\" fill=\"#fffdf6\" stroke=\"#cbd1c2\" stroke-width=\"1.3\"/><text x=\"24\" y=\"30\" fill=\"#2f2235\" font-size=\"17\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Paragraph architecture</text><rect x=\"16\" y=\"64\" width=\"160\" height=\"93\" rx=\"7\" fill=\"#dce2c8\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"26\" y=\"86\" fill=\"#466365\" font-size=\"10\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">01</text><text x=\"26\" y=\"111\" fill=\"#2f2235\" font-size=\"14\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Claim</text><text x=\"26\" y=\"136\" fill=\"#466365\" font-size=\"11\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">One controlling idea</text><path d=\"M178 111 L189 111\" fill=\"none\" stroke=\"#466365\" stroke-width=\"1.5\"/><path d=\"M189 111 l-7 -4 l0 8 z\" fill=\"#466365\" /><rect x=\"192\" y=\"64\" width=\"160\" height=\"93\" rx=\"7\" fill=\"#a8dcd1\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"202\" y=\"86\" fill=\"#466365\" font-size=\"10\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">02</text><text x=\"202\" y=\"111\" fill=\"#2f2235\" font-size=\"14\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Evidence</text><text x=\"202\" y=\"136\" fill=\"#466365\" font-size=\"11\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Concrete observation</text><path d=\"M354 111 L365 111\" fill=\"none\" stroke=\"#466365\" stroke-width=\"1.5\"/><path d=\"M365 111 l-7 -4 l0 8 z\" fill=\"#466365\" /><rect x=\"368\" y=\"64\" width=\"160\" height=\"93\" rx=\"7\" fill=\"#dce2c8\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"378\" y=\"86\" fill=\"#466365\" font-size=\"10\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">03</text><text x=\"378\" y=\"111\" fill=\"#2f2235\" font-size=\"14\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Interpretation</text><text x=\"378\" y=\"136\" fill=\"#466365\" font-size=\"11\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Why it supports claim</text><path d=\"M530 111 L541 111\" fill=\"none\" stroke=\"#466365\" stroke-width=\"1.5\"/><path d=\"M541 111 l-7 -4 l0 8 z\" fill=\"#466365\" /><rect x=\"544\" y=\"64\" width=\"160\" height=\"93\" rx=\"7\" fill=\"#a8dcd1\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"554\" y=\"86\" fill=\"#466365\" font-size=\"10\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">04</text><text x=\"554\" y=\"111\" fill=\"#2f2235\" font-size=\"14\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Connection</text><text x=\"554\" y=\"136\" fill=\"#466365\" font-size=\"11\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Next decision or idea</text></svg>",
+            "caption": "A paragraph moves from a claim to specific evidence and explains the relationship before moving on."
+          },
+          "questions": [
+            {
+              "id": "01.3-q1",
+              "prompt": "A reverse outline is useful mainly to…",
+              "answer": "check the function and order of paragraphs",
+              "choices": [
+                "count commas",
+                "check the function and order of paragraphs",
+                "replace source citations"
+              ],
+              "hint": "Apply the principle explained in this subchapter. Identify what the reader needs and what the evidence actually supports.",
+              "explanation": "It reveals duplicate, misplaced or underdeveloped claims."
+            },
+            {
+              "id": "01.3-q2",
+              "prompt": "Which connector correctly signals contrast?",
+              "answer": "However",
+              "choices": [
+                "Therefore",
+                "For example",
+                "However"
+              ],
+              "hint": "Apply the principle explained in this subchapter. Identify what the reader needs and what the evidence actually supports.",
+              "explanation": "However signals a contrast; therefore signals a consequence."
+            },
+            {
+              "id": "01.3-q3",
+              "prompt": "Which is the best report heading?",
+              "answer": "Results that matter to the decision",
+              "choices": [
+                "Things",
+                "Results that matter to the decision",
+                "Miscellaneous"
+              ],
+              "hint": "Apply the principle explained in this subchapter. Identify what the reader needs and what the evidence actually supports.",
+              "explanation": "Descriptive headings make the purpose of the section apparent."
+            },
+            {
+              "id": "01.3-practice",
+              "prompt": "Draft a four-sentence paragraph about an invented program with misleading error messages. State the claim, a hypothetical observation labelled as such, interpretation and proposed next step.",
+              "answer": "Self-assessment checklist: One claim controls the paragraph. · Evidence and interpretation are distinguishable. · The next step follows from the evidence.",
+              "hint": "Make the topic sentence testable. · Explain the evidence rather than letting it speak for itself. · Check the logical relationship between every adjacent sentence.",
+              "explanation": "Complete the original practice task in your own words; use the checklist to review evidence and identify a next revision. This is not an assessed course submission.",
+              "mode": "self"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "title": "Research & academic writing",
+      "summary": "Read technical papers actively, assess credible evidence, cite responsibly and build defensible arguments.",
+      "applications": [
+        {
+          "title": "Literature search",
+          "text": "Find sources relevant to a narrow research question, evaluate methods and record precise locators."
+        },
+        {
+          "title": "Critical review",
+          "text": "Distinguish the reported result, interpretation, contribution and study limitations."
+        },
+        {
+          "title": "Evidence-based discussion",
+          "text": "Use traceable source notes and a warrant to support each claim; compare alternative explanations."
+        }
+      ],
+      "review": "Trace every significant claim to a source and its method. Compare evidence with the actual research question, maintain accurate attribution, and explain why evidence supports the conclusion without overstating scope.",
+      "figures": [
+        {
+          "key": "source",
+          "title": "Source ledger"
+        },
+        {
+          "key": "argument",
+          "title": "Claim and evidence builder"
+        }
+      ],
+      "lessons": [
+        {
+          "id": "02.1",
+          "title": "Reading technical papers",
+          "goal": "Extract the question, method, evidence, limitations and contribution.",
+          "blocks": [
+            {
+              "heading": "Read in passes",
+              "text": "First inspect the title, abstract, conclusion, section headings, figures and references. Ask what question the paper addresses, what kind of work it is, and whether it is relevant. Second, read details, identify assumptions and follow the central claim to evidence. Third, reconstruct the method, check difficult reasoning and record open questions if the topic matters to you."
+            },
+            {
+              "heading": "Distinguish paper types",
+              "text": "A theory paper may establish a theorem under stated assumptions; an empirical paper measures behavior under conditions; a systems paper describes an artifact and evaluation. A proof is not evidence of practical speed unless conditions connect the theorem to actual implementation. A laboratory result may not generalize to a different population or device."
+            },
+            {
+              "heading": "Make evidence traceable",
+              "text": "For each central result, record what the authors measured or proved, where it appears, and what it supports. Write your own notes, preserve page or section identifiers, and distinguish your questions from the authors’ claims. Check baselines, confounders, assumptions and reproducibility."
+            },
+            {
+              "heading": "Explain the contribution",
+              "text": "A contribution is what the study adds to existing knowledge, not simply its topic. A fair summary preserves scope and uncertainty. Criticism should engage the relevant methods or logic rather than dismissing a paper because you found it difficult."
+            }
+          ],
+          "example": {
+            "prompt": "Original mock abstract (fictional)",
+            "solution": "“We compare two queue implementations on synthetic workloads. Across ten fixed-size runs, B uses less memory than A. Both implementations satisfy the same tested interface; concurrent clients were not evaluated.” Claim: lower observed memory for these tests. Limitation: no concurrent evaluation. Not justified: B is superior for every production workload."
+          },
+          "trap": "Check common pitfalls: My summary preserves the study’s scope. · traced a claim to a specific section or figure. · My question addresses an actual assumption or unresolved issue.",
+          "review": "Read in passes: identify question and contribution, examine method and evidence, then evaluate limitations. Distinguish what authors observed from their interpretation.",
+          "connection": "Chapter 02 starts with reading so that research questions, citation choices and arguments later rest on an accurate understanding of source scope.",
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 200\" role=\"img\" aria-label=\"Reading a paper in three passes\"><title>Reading a paper in three passes</title><rect x=\"1\" y=\"1\" width=\"718\" height=\"198\" rx=\"7\" fill=\"#fffdf6\" stroke=\"#cbd1c2\" stroke-width=\"1.3\"/><text x=\"24\" y=\"30\" fill=\"#2f2235\" font-size=\"17\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Reading a paper in three passes</text><rect x=\"16\" y=\"64\" width=\"218.66666666666666\" height=\"93\" rx=\"7\" fill=\"#dce2c8\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"26\" y=\"86\" fill=\"#466365\" font-size=\"10\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">01</text><text x=\"26\" y=\"111\" fill=\"#2f2235\" font-size=\"14\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Overview</text><text x=\"26\" y=\"136\" fill=\"#466365\" font-size=\"11\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Question &amp; contribution</text><path d=\"M236.66666666666666 111 L247.66666666666666 111\" fill=\"none\" stroke=\"#466365\" stroke-width=\"1.5\"/><path d=\"M247.66666666666666 111 l-7 -4 l0 8 z\" fill=\"#466365\" /><rect x=\"250.66666666666666\" y=\"64\" width=\"218.66666666666666\" height=\"93\" rx=\"7\" fill=\"#a8dcd1\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"260.66666666666663\" y=\"86\" fill=\"#466365\" font-size=\"10\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">02</text><text x=\"260.66666666666663\" y=\"111\" fill=\"#2f2235\" font-size=\"14\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Method</text><text x=\"260.66666666666663\" y=\"136\" fill=\"#466365\" font-size=\"11\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Design &amp; evidence</text><path d=\"M471.3333333333333 111 L482.3333333333333 111\" fill=\"none\" stroke=\"#466365\" stroke-width=\"1.5\"/><path d=\"M482.3333333333333 111 l-7 -4 l0 8 z\" fill=\"#466365\" /><rect x=\"485.3333333333333\" y=\"64\" width=\"218.66666666666666\" height=\"93\" rx=\"7\" fill=\"#dce2c8\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"495.3333333333333\" y=\"86\" fill=\"#466365\" font-size=\"10\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">03</text><text x=\"495.3333333333333\" y=\"111\" fill=\"#2f2235\" font-size=\"14\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Evaluation</text><text x=\"495.3333333333333\" y=\"136\" fill=\"#466365\" font-size=\"11\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Limitations &amp; claim boundary</text></svg>",
+            "caption": "Start broad, inspect how the evidence was produced, then evaluate how far the conclusion can travel."
+          },
+          "questions": [
+            {
+              "id": "02.1-q1",
+              "prompt": "A paper proves a bound for sorted input. What can you say about unsorted input?",
+              "answer": "The bound cannot be generalized without further analysis.",
+              "choices": [
+                "The bound necessarily holds unchanged.",
+                "The bound cannot be generalized without further analysis.",
+                "The paper is invalid."
+              ],
+              "hint": "Apply the principle explained in this subchapter. Identify what the reader needs and what the evidence actually supports.",
+              "explanation": "A theorem is tied to its hypotheses. A different setting needs evidence or proof."
+            },
+            {
+              "id": "02.1-q2",
+              "prompt": "An abstract claims improved accuracy. What should a critical reader inspect next?",
+              "answer": "Evaluation data, baseline and metric",
+              "choices": [
+                "Evaluation data, baseline and metric",
+                "Only author affiliations",
+                "The length of the bibliography"
+              ],
+              "hint": "Apply the principle explained in this subchapter. Identify what the reader needs and what the evidence actually supports.",
+              "explanation": "The evaluation tells you what the improvement means."
+            },
+            {
+              "id": "02.1-q3",
+              "prompt": "Which is a research contribution?",
+              "answer": "The paper proves a new bound under explicit assumptions.",
+              "choices": [
+                "The paper discusses search engines.",
+                "The author is interested in programming.",
+                "The paper proves a new bound under explicit assumptions."
+              ],
+              "hint": "Apply the principle explained in this subchapter. Identify what the reader needs and what the evidence actually supports.",
+              "explanation": "A contribution adds identifiable knowledge rather than stating a topic."
+            },
+            {
+              "id": "02.1-practice",
+              "prompt": "Read a publicly available math or CS paper (choose a topic you understand). In your own words, identify its question, type of claim, evidence, two assumptions or limitations, and one question you would ask the authors.",
+              "answer": "Self-assessment checklist: My summary preserves the study’s scope. · I traced a claim to a specific section or figure. · My question addresses an actual assumption or unresolved issue.",
+              "hint": "Use the abstract to orient, not substitute for the evidence. · Locate one table, experiment or proof on which the conclusion depends. · Check if conclusions exceed measurement or assumptions.",
+              "explanation": "Complete the original practice task in your own words; use the checklist to review evidence and identify a next revision. This is not an assessed course submission.",
+              "mode": "self"
+            }
+          ]
+        },
+        {
+          "id": "02.2",
+          "title": "Research questions & credible sources",
+          "goal": "Find relevant evidence and judge its authority and quality.",
+          "blocks": [
+            {
+              "heading": "Narrow your question",
+              "text": "Start broad and narrow along a measurable dimension: “How can software be efficient?” becomes “How do two search algorithms scale with increasing size on a defined class of input?” A researchable question states a comparison, population, condition or problem without assuming an answer."
+            },
+            {
+              "heading": "Search strategically",
+              "text": "List key concepts and synonyms, then combine terms using database search operators. Follow relevant references backwards and citations forward. Start with university library databases and reputable scholarly venues; use general web searches for official documentation or discovery, not as the sole authority for research claims."
+            },
+            {
+              "heading": "Evaluate claims at the source",
+              "text": "Check authorship, venue or publisher, date and version, method, transparency, potential incentives, relevance and limitations. Peer-reviewed does not mean infallible. Official documentation is strong evidence of intended software behavior, but measurement in your environment is still needed for performance claims."
+            },
+            {
+              "heading": "Organize research responsibly",
+              "text": "Keep a source ledger containing exact reference details, URL/DOI, purpose, relevant page or section, a paraphrase in your own words, and what claim it supports. Mark unread or unverified sources. Avoid citing work you have not inspected."
+            }
+          ],
+          "example": {
+            "prompt": "Original research problem",
+            "solution": "A student wonders whether “all text editors improve productivity.” A narrower question is whether a specific keyboard command reduces time to complete a defined editing task for novice users. A vendor advertisement establishes the feature exists, not its causal effect on productivity."
+          },
+          "trap": "Check common pitfalls: My question is answerable and neutral. · identified what each source can support. · recorded traceable bibliographic metadata.",
+          "review": "Turn a broad topic into a focused, testable research question; judge whether each source is relevant, authoritative, methodologically interpretable and current enough.",
+          "connection": "The reading framework supplies the evaluation criteria; this lesson applies them to finding sources before Chapter 02 moves to summarizing and using evidence.",
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 276\" role=\"img\" aria-label=\"From topic to usable source\"><title>From topic to usable source</title><rect x=\"1\" y=\"1\" width=\"718\" height=\"274\" rx=\"7\" fill=\"#fffdf6\" stroke=\"#cbd1c2\" stroke-width=\"1.3\"/><text x=\"24\" y=\"30\" fill=\"#2f2235\" font-size=\"17\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">From topic to usable source</text><rect x=\"48\" y=\"49\" width=\"624\" height=\"39\" rx=\"7\" fill=\"#a8dcd1\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"60\" y=\"64\" fill=\"#2f2235\" font-size=\"13\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Broad topic</text><text x=\"60\" y=\"79\" fill=\"#466365\" font-size=\"11\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Algorithm performance</text><rect x=\"105\" y=\"97\" width=\"510\" height=\"39\" rx=\"7\" fill=\"#dce2c8\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"117\" y=\"112\" fill=\"#2f2235\" font-size=\"13\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Question</text><text x=\"117\" y=\"127\" fill=\"#466365\" font-size=\"11\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Runtime vs input size?</text><rect x=\"162\" y=\"145\" width=\"396\" height=\"39\" rx=\"7\" fill=\"#a8dcd1\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"174\" y=\"160\" fill=\"#2f2235\" font-size=\"13\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Evidence screen</text><text x=\"174\" y=\"175\" fill=\"#466365\" font-size=\"11\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Authority · method · date</text><rect x=\"219\" y=\"193\" width=\"282\" height=\"39\" rx=\"7\" fill=\"#dce2c8\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"231\" y=\"208\" fill=\"#2f2235\" font-size=\"13\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Usable source</text><text x=\"231\" y=\"223\" fill=\"#466365\" font-size=\"11\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Relevant claim + limitations</text></svg>",
+            "caption": "Source selection narrows a broad interest into evidence that directly addresses a defined question."
+          },
+          "questions": [
+            {
+              "id": "02.2-q1",
+              "prompt": "Which research question is best scoped?",
+              "answer": "Does changing array size affect runtime of this search algorithm on random inputs?",
+              "choices": [
+                "Is technology good?",
+                "Does changing array size affect runtime of this search algorithm on random inputs?",
+                "Why is every new language better?"
+              ],
+              "hint": "Apply the principle explained in this subchapter. Identify what the reader needs and what the evidence actually supports.",
+              "explanation": "The second question identifies a comparison and measurable outcome."
+            },
+            {
+              "id": "02.2-q2",
+              "prompt": "What can official API docs establish most directly?",
+              "answer": "The intended interface and documented behavior",
+              "choices": [
+                "That every implementation is faster than competitors",
+                "The intended interface and documented behavior",
+                "The actual latency of your production requests"
+              ],
+              "hint": "Apply the principle explained in this subchapter. Identify what the reader needs and what the evidence actually supports.",
+              "explanation": "Documentation describes the interface; empirical performance requires measurements."
+            },
+            {
+              "id": "02.2-q3",
+              "prompt": "A source has been cited thousands of times. Does this prove its claim?",
+              "answer": "No; inspect evidence and context",
+              "choices": [
+                "Yes",
+                "No; inspect evidence and context"
+              ],
+              "hint": "Apply the principle explained in this subchapter. Identify what the reader needs and what the evidence actually supports.",
+              "explanation": "Citation volume is not a substitute for examining the evidence."
+            },
+            {
+              "id": "02.2-practice",
+              "prompt": "Create a source ledger for two public sources on a narrow CS or math question. Record each source’s claim, type, method, relevant evidence, limitation and citation details.",
+              "answer": "Self-assessment checklist: My question is answerable and neutral. · I identified what each source can support. · I recorded traceable bibliographic metadata.",
+              "hint": "Use one primary source when possible. · Look for a source that might challenge your initial hypothesis. · Distinguish documentation, scholarly research and opinion.",
+              "explanation": "Complete the original practice task in your own words; use the checklist to review evidence and identify a next revision. This is not an assessed course submission.",
+              "mode": "self"
+            }
+          ]
+        },
+        {
+          "id": "02.3",
+          "title": "Ethical summary, paraphrase & citation",
+          "goal": "Integrate sources accurately while preserving your own analysis.",
+          "blocks": [
+            {
+              "heading": "Summary versus paraphrase",
+              "text": "A summary condenses a larger argument to its central points. A paraphrase restates a specific idea in your own linguistic and structural choices while retaining the meaning. A quotation preserves exact words and uses the required marking. All three require clear attribution when drawing on a source."
+            },
+            {
+              "heading": "A transparent paraphrasing process",
+              "text": "Read the source until you understand it. Close it, explain the idea to yourself, then write your version. Reopen it to check accuracy, scope and independence of wording. Add citation according to required style. Substituting a few synonyms while preserving the source structure is not adequate."
+            },
+            {
+              "heading": "Cite claims and artifacts",
+              "text": "Cite data, ideas, diagrams, borrowed code and other attributable material as appropriate. Place citations close to the claims they support, supply references that let a reader locate the original, and distinguish your own results from those of others. Ask the instructor what citation style is required."
+            },
+            {
+              "heading": "Integrity and tooling",
+              "text": "Your learning depends on doing the thinking and writing yourself. Do not submit practice models, generated rewrites or work written by someone else as your own. Course rules govern collaboration, AI, reuse, citations and proofreading. If unsure, ask before using a tool or source."
+            }
+          ],
+          "example": {
+            "prompt": "Original fictional source passage",
+            "solution": "Source: “In a simulation with identical seeds, resizing the buffer reduced queue overflow during bursts. Results do not establish behavior on production traffic.” Acceptable paraphrase: “The simulated workload experienced fewer overflow events when the buffer was resized, but the experiment did not test real traffic.” Add attribution in the style required. The limitation is essential."
+          },
+          "trap": "Check common pitfalls: My paraphrase uses independent sentence structure. · My summary and paraphrase preserve limitations. · clearly distinguished my analysis from source claims.",
+          "review": "Use your own organization and words for a paraphrase, label direct quotations distinctly, preserve qualifications, and cite the exact source of borrowed claims.",
+          "connection": "Credible evidence becomes usable only when its ownership and meaning are clear; this enables the argument and source review at the end of Chapter 02.",
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 230\" role=\"img\" aria-label=\"Source integration\"><title>Source integration</title><rect x=\"1\" y=\"1\" width=\"718\" height=\"228\" rx=\"7\" fill=\"#fffdf6\" stroke=\"#cbd1c2\" stroke-width=\"1.3\"/><text x=\"24\" y=\"30\" fill=\"#2f2235\" font-size=\"17\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Source integration</text><rect x=\"18\" y=\"58\" width=\"334\" height=\"139\" rx=\"7\" fill=\"#dce2c8\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"34\" y=\"84\" fill=\"#2f2235\" font-size=\"14\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Source idea</text><text x=\"34\" y=\"118\" fill=\"#2f2235\" font-size=\"20\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Meaning + scope</text><text x=\"34\" y=\"153\" fill=\"#466365\" font-size=\"12\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Read, understand, record locator</text><rect x=\"368\" y=\"58\" width=\"334\" height=\"139\" rx=\"7\" fill=\"#a8dcd1\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"384\" y=\"84\" fill=\"#2f2235\" font-size=\"14\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Your analysis</text><text x=\"384\" y=\"118\" fill=\"#2f2235\" font-size=\"20\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Independent expression</text><text x=\"384\" y=\"153\" fill=\"#466365\" font-size=\"12\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Cite source; interpret in context</text></svg>",
+            "caption": "Attribution and independent expression are separate requirements; a citation alone does not make copied wording a paraphrase."
+          },
+          "questions": [
+            {
+              "id": "02.3-q1",
+              "prompt": "You change five words in a source sentence and cite it, but retain its distinctive structure. What is the best next step?",
+              "answer": "Re-express the idea independently or use a properly marked quotation",
+              "choices": [
+                "Submit it as paraphrase",
+                "Re-express the idea independently or use a properly marked quotation",
+                "Remove the citation"
+              ],
+              "hint": "Apply the principle explained in this subchapter. Identify what the reader needs and what the evidence actually supports.",
+              "explanation": "Attribution alone does not make overly close wording an independent paraphrase."
+            },
+            {
+              "id": "02.3-q2",
+              "prompt": "Which claim needs attribution?",
+              "answer": "A specific measured result from a paper",
+              "choices": [
+                "An ordinary greeting",
+                "A specific measured result from a paper",
+                "Your own observation labelled as your result"
+              ],
+              "hint": "Apply the principle explained in this subchapter. Identify what the reader needs and what the evidence actually supports.",
+              "explanation": "Readers should be able to locate the source of borrowed evidence."
+            },
+            {
+              "id": "02.3-q3",
+              "prompt": "What makes a summary ethical?",
+              "answer": "It captures central claims accurately with attribution",
+              "choices": [
+                "It omits every caveat",
+                "It captures central claims accurately with attribution",
+                "It rewrites every original sentence"
+              ],
+              "hint": "Apply the principle explained in this subchapter. Identify what the reader needs and what the evidence actually supports.",
+              "explanation": "A summary condenses the work while preserving meaning, scope and ownership."
+            },
+            {
+              "id": "02.3-practice",
+              "prompt": "Using the invented source above, write a one-sentence summary, a two-sentence paraphrase and a properly marked direct quotation. Label each. Write one additional sentence of your own analysis that is clearly distinguishable from the source.",
+              "answer": "Self-assessment checklist: My paraphrase uses independent sentence structure. · My summary and paraphrase preserve limitations. · I clearly distinguished my analysis from source claims.",
+              "hint": "Explain the finding from memory first. · Preserve the qualification about simulated workloads. · Use a placeholder citation in this practice; real work needs actual source details.",
+              "explanation": "Complete the original practice task in your own words; use the checklist to review evidence and identify a next revision. This is not an assessed course submission.",
+              "mode": "self"
+            }
+          ]
+        },
+        {
+          "id": "02.4",
+          "title": "Argument, evidence & critical review",
+          "goal": "Make defensible claims and evaluate reasoning instead of merely reporting results.",
+          "blocks": [
+            {
+              "heading": "Build a claim chain",
+              "text": "A claim is an assertion. Evidence is the data, proof, documented observation or validated source supporting it. A warrant explains why the evidence bears on the claim. A qualifier limits the claim to supported conditions. A rebuttal addresses alternative explanations."
+            },
+            {
+              "heading": "Avoid category errors",
+              "text": "A faster prototype on one test does not prove superiority under every workload. Correlation is not automatically causal evidence. A counterexample disproves a universal claim, but one supporting example does not prove it. The strength of an argument depends on matching evidence to the claim."
+            },
+            {
+              "heading": "Critical review structure",
+              "text": "Introduce the source and its question, briefly summarize its central contribution, then evaluate particular strengths and weaknesses using explicit standards. Explain why those strengths or weaknesses matter. End with a balanced judgment of what the work achieves and what remains open."
+            },
+            {
+              "heading": "Synthesize instead of listing",
+              "text": "A literature review organizes ideas by issue, approach or disagreement, not just a succession of summaries. Compare methods, evidence and limitations. State whether two results really conflict or were produced under different conditions."
+            }
+          ],
+          "example": {
+            "prompt": "Original practice review",
+            "solution": "“Implementation B reduced memory use in the authors’ synthetic comparison. The matched input improves interpretability, but there was no concurrent workload or production dataset. Thus the experiment supports lower memory use under its measured setting; the general production claim remains premature.”"
+          },
+          "trap": "Check common pitfalls: connected evidence to the claim. · considered an alternative explanation. · My conclusion is no stronger than my evidence.",
+          "review": "Build an argument using claims, evidence, reasoning and qualifications. A critical review evaluates how well a method supports a conclusion, including alternative interpretations.",
+          "connection": "This integrates the entire chapter: a defensible argument depends on careful reading, credible sources and traceable, accurate integration.",
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 200\" role=\"img\" aria-label=\"Evidence-based reasoning\"><title>Evidence-based reasoning</title><rect x=\"1\" y=\"1\" width=\"718\" height=\"198\" rx=\"7\" fill=\"#fffdf6\" stroke=\"#cbd1c2\" stroke-width=\"1.3\"/><text x=\"24\" y=\"30\" fill=\"#2f2235\" font-size=\"17\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Evidence-based reasoning</text><rect x=\"16\" y=\"64\" width=\"160\" height=\"93\" rx=\"7\" fill=\"#dce2c8\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"26\" y=\"86\" fill=\"#466365\" font-size=\"10\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">01</text><text x=\"26\" y=\"111\" fill=\"#2f2235\" font-size=\"14\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Claim</text><text x=\"26\" y=\"136\" fill=\"#466365\" font-size=\"11\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">What you conclude</text><path d=\"M178 111 L189 111\" fill=\"none\" stroke=\"#466365\" stroke-width=\"1.5\"/><path d=\"M189 111 l-7 -4 l0 8 z\" fill=\"#466365\" /><rect x=\"192\" y=\"64\" width=\"160\" height=\"93\" rx=\"7\" fill=\"#a8dcd1\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"202\" y=\"86\" fill=\"#466365\" font-size=\"10\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">02</text><text x=\"202\" y=\"111\" fill=\"#2f2235\" font-size=\"14\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Evidence</text><text x=\"202\" y=\"136\" fill=\"#466365\" font-size=\"11\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">What was observed</text><path d=\"M354 111 L365 111\" fill=\"none\" stroke=\"#466365\" stroke-width=\"1.5\"/><path d=\"M365 111 l-7 -4 l0 8 z\" fill=\"#466365\" /><rect x=\"368\" y=\"64\" width=\"160\" height=\"93\" rx=\"7\" fill=\"#dce2c8\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"378\" y=\"86\" fill=\"#466365\" font-size=\"10\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">03</text><text x=\"378\" y=\"111\" fill=\"#2f2235\" font-size=\"14\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Warrant</text><text x=\"378\" y=\"136\" fill=\"#466365\" font-size=\"11\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Why evidence supports claim</text><path d=\"M530 111 L541 111\" fill=\"none\" stroke=\"#466365\" stroke-width=\"1.5\"/><path d=\"M541 111 l-7 -4 l0 8 z\" fill=\"#466365\" /><rect x=\"544\" y=\"64\" width=\"160\" height=\"93\" rx=\"7\" fill=\"#a8dcd1\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"554\" y=\"86\" fill=\"#466365\" font-size=\"10\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">04</text><text x=\"554\" y=\"111\" fill=\"#2f2235\" font-size=\"14\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Boundary</text><text x=\"554\" y=\"136\" fill=\"#466365\" font-size=\"11\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Conditions &amp; uncertainty</text></svg>",
+            "caption": "A claim is not established by evidence alone: the warrant explains why that evidence supports the claim and the boundary limits generalization."
+          },
+          "questions": [
+            {
+              "id": "02.4-q1",
+              "prompt": "A universal claim is disproved by…",
+              "answer": "one valid counterexample",
+              "choices": [
+                "one valid counterexample",
+                "one supporting example",
+                "a more confident conclusion"
+              ],
+              "hint": "Apply the principle explained in this subchapter. Identify what the reader needs and what the evidence actually supports.",
+              "explanation": "A universal statement must hold for every allowed case. One valid counterexample defeats it."
+            },
+            {
+              "id": "02.4-q2",
+              "prompt": "Which sentence is a warrant?",
+              "answer": "Because the input and hardware were matched, the measured change is less likely to reflect those factors.",
+              "choices": [
+                "The dataset has 500 rows.",
+                "The median fell by 8 ms.",
+                "Because the input and hardware were matched, the measured change is less likely to reflect those factors."
+              ],
+              "hint": "Apply the principle explained in this subchapter. Identify what the reader needs and what the evidence actually supports.",
+              "explanation": "The warrant connects the evidence to an interpretation."
+            },
+            {
+              "id": "02.4-q3",
+              "prompt": "Which structure best suits critical review?",
+              "answer": "Source summary, criteria-based evaluation, qualified judgment",
+              "choices": [
+                "Source summary, criteria-based evaluation, qualified judgment",
+                "A chronological list of every page",
+                "Only personal reaction"
+              ],
+              "hint": "Apply the principle explained in this subchapter. Identify what the reader needs and what the evidence actually supports.",
+              "explanation": "A critical review combines accurate summary and reasoned assessment."
+            },
+            {
+              "id": "02.4-practice",
+              "prompt": "Use a fictional result: algorithm A completed all 5 hand-selected examples; B completed 4. Write an argument for further investigation, not universal superiority. Include claim, evidence, warrant, qualification and a specific counter-test.",
+              "answer": "Self-assessment checklist: I connected evidence to the claim. · I considered an alternative explanation. · My conclusion is no stronger than my evidence.",
+              "hint": "Hand-selected tests may be biased. · Distinguish correctness from generality. · Suggest a test that could genuinely falsify your explanation.",
+              "explanation": "Complete the original practice task in your own words; use the checklist to review evidence and identify a next revision. This is not an assessed course submission.",
+              "mode": "self"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "title": "Technical & professional documents",
+      "summary": "Translate communication fundamentals into explanations, instructions, professional correspondence, proposals and reports.",
+      "applications": [
+        {
+          "title": "README or installation instructions",
+          "text": "List prerequisites, execution steps, expected output and recovery for a clean setup."
+        },
+        {
+          "title": "Technical decision memo",
+          "text": "Lead with a specific request or recommendation, compare tradeoffs, and name owner and next step."
+        },
+        {
+          "title": "Project explanation",
+          "text": "Use an original evidence inventory to distinguish your contribution from the team result, and retain the scope of each test."
+        }
+      ],
+      "review": "Choose the document genre for the reader’s task. Make definitions observable, instructions reproducible, recommendations measurable, and professional claims honest. Do not invent outcomes or hide limitations.",
+      "figures": [
+        {
+          "key": "procedure",
+          "title": "Procedure and verification checklist"
+        },
+        {
+          "key": "audience",
+          "title": "Audience switch"
+        }
+      ],
+      "lessons": [
+        {
+          "id": "03.1",
+          "title": "Technical explanations & definitions",
+          "goal": "Explain systems and mathematical ideas in an order that a reader can follow.",
+          "blocks": [
+            {
+              "heading": "Start with the task",
+              "text": "Define what the system does, why it matters, and the inputs and outputs before diving into implementation. For a mathematical explanation, identify the object, assumptions and result. Then unpack the reasoning in steps that a learner can reproduce."
+            },
+            {
+              "heading": "Move from concrete to abstract",
+              "text": "Introduce a small example and show the mechanism before introducing general notation if the audience is unfamiliar. Define every symbol near its first use. Use dimensions, units and domains: n is an integer count, t is elapsed seconds, and p is a probability between 0 and 1."
+            },
+            {
+              "heading": "Use examples, non-examples and comparisons",
+              "text": "An example illustrates how a concept works. A non-example identifies a boundary or common misunderstanding. Analogies are helpful when they map a specific feature, but explicitly state where the analogy stops. A stack resembles a pile of plates because the last item placed is the first removed; not every property of physical plates applies."
+            },
+            {
+              "heading": "Support reproducibility",
+              "text": "For a procedure, specify prerequisites, exact inputs, expected output, and what to do if it fails. Mark optional steps. Explain why a step is needed and distinguish implementation details from essential conceptual requirements."
+            }
+          ],
+          "example": {
+            "prompt": "Original explanation: binary search",
+            "solution": "Given a sorted list and a target, binary search compares the target to the middle item, discards the half that cannot contain it, and repeats. On [2,5,9,14,21], searching for 14 first compares 9, keeps the right half, then finds 14. Without sorting, discarding a half is not justified."
+          },
+          "trap": "Check common pitfalls: The definition comes before advanced details. · My example obeys the assumptions. · A reader could independently follow the process.",
+          "review": "Define unfamiliar terms where needed, explain the system in a logical order, give a worked example, and explicitly state assumptions and limitations.",
+          "connection": "Chapter 03 applies the audience and evidence principles to technical genres; definitions and examples provide building blocks for instructions, reports and explanations.",
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 200\" role=\"img\" aria-label=\"From concept to understanding\"><title>From concept to understanding</title><rect x=\"1\" y=\"1\" width=\"718\" height=\"198\" rx=\"7\" fill=\"#fffdf6\" stroke=\"#cbd1c2\" stroke-width=\"1.3\"/><text x=\"24\" y=\"30\" fill=\"#2f2235\" font-size=\"17\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">From concept to understanding</text><rect x=\"16\" y=\"64\" width=\"160\" height=\"93\" rx=\"7\" fill=\"#dce2c8\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"26\" y=\"86\" fill=\"#466365\" font-size=\"10\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">01</text><text x=\"26\" y=\"111\" fill=\"#2f2235\" font-size=\"14\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Context</text><text x=\"26\" y=\"136\" fill=\"#466365\" font-size=\"11\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">What problem?</text><path d=\"M178 111 L189 111\" fill=\"none\" stroke=\"#466365\" stroke-width=\"1.5\"/><path d=\"M189 111 l-7 -4 l0 8 z\" fill=\"#466365\" /><rect x=\"192\" y=\"64\" width=\"160\" height=\"93\" rx=\"7\" fill=\"#a8dcd1\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"202\" y=\"86\" fill=\"#466365\" font-size=\"10\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">02</text><text x=\"202\" y=\"111\" fill=\"#2f2235\" font-size=\"14\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Definition</text><text x=\"202\" y=\"136\" fill=\"#466365\" font-size=\"11\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Name &amp; distinguish</text><path d=\"M354 111 L365 111\" fill=\"none\" stroke=\"#466365\" stroke-width=\"1.5\"/><path d=\"M365 111 l-7 -4 l0 8 z\" fill=\"#466365\" /><rect x=\"368\" y=\"64\" width=\"160\" height=\"93\" rx=\"7\" fill=\"#dce2c8\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"378\" y=\"86\" fill=\"#466365\" font-size=\"10\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">03</text><text x=\"378\" y=\"111\" fill=\"#2f2235\" font-size=\"14\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Mechanism</text><text x=\"378\" y=\"136\" fill=\"#466365\" font-size=\"11\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">How it works</text><path d=\"M530 111 L541 111\" fill=\"none\" stroke=\"#466365\" stroke-width=\"1.5\"/><path d=\"M541 111 l-7 -4 l0 8 z\" fill=\"#466365\" /><rect x=\"544\" y=\"64\" width=\"160\" height=\"93\" rx=\"7\" fill=\"#a8dcd1\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"554\" y=\"86\" fill=\"#466365\" font-size=\"10\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">04</text><text x=\"554\" y=\"111\" fill=\"#2f2235\" font-size=\"14\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Example</text><text x=\"554\" y=\"136\" fill=\"#466365\" font-size=\"11\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Trace concrete input</text></svg>",
+            "caption": "Readers need a purpose and vocabulary before mechanism; a concrete example tests whether the definition is understandable."
+          },
+          "questions": [
+            {
+              "id": "03.1-q1",
+              "prompt": "A proof uses n throughout. What should you do?",
+              "answer": "Define its domain and what it represents near first use",
+              "choices": [
+                "Assume the reader knows the meaning",
+                "Define its domain and what it represents near first use",
+                "Use different letters each time"
+              ],
+              "hint": "Apply the principle explained in this subchapter. Identify what the reader needs and what the evidence actually supports.",
+              "explanation": "Readers need defined notation to interpret each step."
+            },
+            {
+              "id": "03.1-q2",
+              "prompt": "Which fact is essential for binary search?",
+              "answer": "Items are sorted under the relevant ordering",
+              "choices": [
+                "Items are sorted under the relevant ordering",
+                "Items must be positive",
+                "The list is stored on a server"
+              ],
+              "hint": "Apply the principle explained in this subchapter. Identify what the reader needs and what the evidence actually supports.",
+              "explanation": "The discard step relies on ordering."
+            },
+            {
+              "id": "03.1-q3",
+              "prompt": "A good explanation example should…",
+              "answer": "show a mechanism under explicit assumptions",
+              "choices": [
+                "show a mechanism under explicit assumptions",
+                "be as complicated as possible",
+                "replace a general definition entirely"
+              ],
+              "hint": "Apply the principle explained in this subchapter. Identify what the reader needs and what the evidence actually supports.",
+              "explanation": "Examples make ideas tangible but do not replace definitions."
+            },
+            {
+              "id": "03.1-practice",
+              "prompt": "Explain recursion, correlation, or binary search to a first-year student in 100–150 words. Include a concrete example, a boundary condition, and a short check for understanding.",
+              "answer": "Self-assessment checklist: The definition comes before advanced details. · My example obeys the assumptions. · A reader could independently follow the process.",
+              "hint": "Define the term without assuming familiarity. · Choose an example small enough to trace by hand. · Identify an assumption or common error.",
+              "explanation": "Complete the original practice task in your own words; use the checklist to review evidence and identify a next revision. This is not an assessed course submission.",
+              "mode": "self"
+            }
+          ]
+        },
+        {
+          "id": "03.2",
+          "title": "Instructions, README & usability",
+          "goal": "Design an instruction set that gets a new user from start to a verified outcome.",
+          "blocks": [
+            {
+              "heading": "Write for a genuine task",
+              "text": "Explain what the instructions accomplish and who they are for. State supported systems, dependencies, access requirements and a safe starting condition. Provide ordered steps where sequence matters; use bullets when order is irrelevant."
+            },
+            {
+              "heading": "Use a consistent pattern",
+              "text": "For each step, where appropriate provide action, location, expected observation and recovery. Separate commands from output, use placeholders clearly, and make failure conditions explicit. A successful install is evidenced by a usable entry point, not just the absence of an error."
+            },
+            {
+              "heading": "README structure",
+              "text": "Include purpose, quick start, prerequisites, a tiny example, testing, limitations, troubleshooting and links to longer docs. Use technically correct terminology and runnable examples. A screenshot can orient the reader but should not be the only explanation of essential steps."
+            },
+            {
+              "heading": "Usability test your documentation",
+              "text": "Ask someone new to the project to attempt the instructions without coaching. Record where they hesitate, make errors or take detours. Revise the instructions; retest the same observable goal. Do not treat a familiar maintainer’s success as proof that novice instructions are usable."
+            }
+          ],
+          "example": {
+            "prompt": "Original instruction fragment",
+            "solution": "Weak: “Install stuff and run the program.” Improved pattern: “From the project directory, run the documented test command. A successful run prints the test summary and exits with status 0. If the command is missing, confirm that you installed the version of the runtime listed in Prerequisites.” Exact commands depend on the project; do not invent them."
+          },
+          "trap": "Check common pitfalls: Prerequisites are explicit. · Each action is reasonably verifiable. · A plausible failure has a safe recovery path.",
+          "review": "Make prerequisites, ordered actions, expected outcomes and troubleshooting explicit. Verify instructions with a new user or clean environment rather than assuming they work.",
+          "connection": "A technical explanation tells a reader what a system is; instructions translate it into a sequence a reader can actually execute and verify.",
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 200\" role=\"img\" aria-label=\"A usable instruction set\"><title>A usable instruction set</title><rect x=\"1\" y=\"1\" width=\"718\" height=\"198\" rx=\"7\" fill=\"#fffdf6\" stroke=\"#cbd1c2\" stroke-width=\"1.3\"/><text x=\"24\" y=\"30\" fill=\"#2f2235\" font-size=\"17\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">A usable instruction set</text><rect x=\"16\" y=\"64\" width=\"160\" height=\"93\" rx=\"7\" fill=\"#dce2c8\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"26\" y=\"86\" fill=\"#466365\" font-size=\"10\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">01</text><text x=\"26\" y=\"111\" fill=\"#2f2235\" font-size=\"14\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Prerequisites</text><text x=\"26\" y=\"136\" fill=\"#466365\" font-size=\"11\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Check starting state</text><path d=\"M178 111 L189 111\" fill=\"none\" stroke=\"#466365\" stroke-width=\"1.5\"/><path d=\"M189 111 l-7 -4 l0 8 z\" fill=\"#466365\" /><rect x=\"192\" y=\"64\" width=\"160\" height=\"93\" rx=\"7\" fill=\"#a8dcd1\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"202\" y=\"86\" fill=\"#466365\" font-size=\"10\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">02</text><text x=\"202\" y=\"111\" fill=\"#2f2235\" font-size=\"14\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Action</text><text x=\"202\" y=\"136\" fill=\"#466365\" font-size=\"11\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">One clear step</text><path d=\"M354 111 L365 111\" fill=\"none\" stroke=\"#466365\" stroke-width=\"1.5\"/><path d=\"M365 111 l-7 -4 l0 8 z\" fill=\"#466365\" /><rect x=\"368\" y=\"64\" width=\"160\" height=\"93\" rx=\"7\" fill=\"#dce2c8\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"378\" y=\"86\" fill=\"#466365\" font-size=\"10\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">03</text><text x=\"378\" y=\"111\" fill=\"#2f2235\" font-size=\"14\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Observe</text><text x=\"378\" y=\"136\" fill=\"#466365\" font-size=\"11\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Expected outcome</text><path d=\"M530 111 L541 111\" fill=\"none\" stroke=\"#466365\" stroke-width=\"1.5\"/><path d=\"M541 111 l-7 -4 l0 8 z\" fill=\"#466365\" /><rect x=\"544\" y=\"64\" width=\"160\" height=\"93\" rx=\"7\" fill=\"#a8dcd1\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"554\" y=\"86\" fill=\"#466365\" font-size=\"10\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">04</text><text x=\"554\" y=\"111\" fill=\"#2f2235\" font-size=\"14\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Verify</text><text x=\"554\" y=\"136\" fill=\"#466365\" font-size=\"11\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Success test or recovery</text></svg>",
+            "caption": "A usable procedure gives readers a way to detect success and recover from a failure—not merely a list of commands."
+          },
+          "questions": [
+            {
+              "id": "03.2-q1",
+              "prompt": "What is a reliable usability-test outcome?",
+              "answer": "A first-time reader completes the task with the stated prerequisites",
+              "choices": [
+                "The author knows the instructions by heart",
+                "A first-time reader completes the task with the stated prerequisites",
+                "The README has many headings"
+              ],
+              "hint": "Apply the principle explained in this subchapter. Identify what the reader needs and what the evidence actually supports.",
+              "explanation": "Observed independent completion tests whether instructions serve the audience."
+            },
+            {
+              "id": "03.2-q2",
+              "prompt": "What belongs in a quick start?",
+              "answer": "The shortest safe path to a verified first success",
+              "choices": [
+                "Every historical design decision",
+                "The shortest safe path to a verified first success",
+                "Only a project slogan"
+              ],
+              "hint": "Apply the principle explained in this subchapter. Identify what the reader needs and what the evidence actually supports.",
+              "explanation": "Quick start should make the tool usable promptly."
+            },
+            {
+              "id": "03.2-q3",
+              "prompt": "When should instructions state expected output?",
+              "answer": "Whenever it helps the reader verify progress",
+              "choices": [
+                "Whenever it helps the reader verify progress",
+                "Never",
+                "Only after the final step"
+              ],
+              "hint": "Apply the principle explained in this subchapter. Identify what the reader needs and what the evidence actually supports.",
+              "explanation": "Observable intermediate results help readers locate mistakes."
+            },
+            {
+              "id": "03.2-practice",
+              "prompt": "Make a short README outline for a fictional command-line calculator. Include inputs, example run, expected output, test command placeholder, limitations and one troubleshooting branch. Ask someone to walk through it, or role-play a first-time user.",
+              "answer": "Self-assessment checklist: Prerequisites are explicit. · Each action is reasonably verifiable. · A plausible failure has a safe recovery path.",
+              "hint": "Distinguish instructions from conceptual explanation. · Show an observable success signal. · Do not suggest downloading or running unknown programs.",
+              "explanation": "Complete the original practice task in your own words; use the checklist to review evidence and identify a next revision. This is not an assessed course submission.",
+              "mode": "self"
+            }
+          ]
+        },
+        {
+          "id": "03.3",
+          "title": "Professional emails & memos",
+          "goal": "Communicate status, decisions and requests in action-oriented formats.",
+          "blocks": [
+            {
+              "heading": "Email is a task-oriented genre",
+              "text": "Use a specific subject line, appropriate greeting, purpose, relevant context, requested action, deadline if needed, and a courteous close. For a request, give the recipient enough information to respond without unnecessary back-and-forth. Avoid vague subjects and excessive apology."
+            },
+            {
+              "heading": "Memos support internal decisions",
+              "text": "A memo identifies the intended reader, author, date and subject, then states purpose, relevant evidence, interpretation, recommendation and next steps. Organize by decision rather than by the writer’s chronology. A short executive summary helps readers who do not need all the technical details."
+            },
+            {
+              "heading": "Deliver difficult news clearly",
+              "text": "State the issue honestly, explain the known effect, distinguish confirmed facts from hypotheses, and offer a specific next action. Avoid blame and speculation. A deadline or blocker should have an owner and a plan rather than a vague promise."
+            },
+            {
+              "heading": "Professional boundaries",
+              "text": "Check attachments, links, recipient and whether confidential information belongs in the message. Respect the reader’s time and established conventions. Never invent experience or claim completed work that has not been verified."
+            }
+          ],
+          "example": {
+            "prompt": "Original scenario: fictional team delivery",
+            "solution": "Subject: “Parser tests: two failures need review before Friday.” First sentence states status and effect. Next identifies the two synthetic cases, impact and remaining work. Close with a precise request for someone to validate the proposed fix. The success measure is a documented decision and reproducible tests, not politeness alone."
+          },
+          "trap": "Check common pitfalls: The subject is specific. · My evidence and requested action are clear. · Tone is professional and the next step is realistic.",
+          "review": "Front-load the request or decision, supply enough background and evidence, and specify an owner and deadline. Use concise action-oriented professional tone.",
+          "connection": "This adapts the general explanation and instruction skills to workplace communication, where the reader must identify decisions and actions quickly.",
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 200\" role=\"img\" aria-label=\"An action-oriented memo\"><title>An action-oriented memo</title><rect x=\"1\" y=\"1\" width=\"718\" height=\"198\" rx=\"7\" fill=\"#fffdf6\" stroke=\"#cbd1c2\" stroke-width=\"1.3\"/><text x=\"24\" y=\"30\" fill=\"#2f2235\" font-size=\"17\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">An action-oriented memo</text><rect x=\"16\" y=\"64\" width=\"160\" height=\"93\" rx=\"7\" fill=\"#dce2c8\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"26\" y=\"86\" fill=\"#466365\" font-size=\"10\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">01</text><text x=\"26\" y=\"111\" fill=\"#2f2235\" font-size=\"14\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Subject</text><text x=\"26\" y=\"136\" fill=\"#466365\" font-size=\"11\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Specific decision</text><path d=\"M178 111 L189 111\" fill=\"none\" stroke=\"#466365\" stroke-width=\"1.5\"/><path d=\"M189 111 l-7 -4 l0 8 z\" fill=\"#466365\" /><rect x=\"192\" y=\"64\" width=\"160\" height=\"93\" rx=\"7\" fill=\"#a8dcd1\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"202\" y=\"86\" fill=\"#466365\" font-size=\"10\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">02</text><text x=\"202\" y=\"111\" fill=\"#2f2235\" font-size=\"14\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Opening</text><text x=\"202\" y=\"136\" fill=\"#466365\" font-size=\"11\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Request or conclusion</text><path d=\"M354 111 L365 111\" fill=\"none\" stroke=\"#466365\" stroke-width=\"1.5\"/><path d=\"M365 111 l-7 -4 l0 8 z\" fill=\"#466365\" /><rect x=\"368\" y=\"64\" width=\"160\" height=\"93\" rx=\"7\" fill=\"#dce2c8\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"378\" y=\"86\" fill=\"#466365\" font-size=\"10\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">03</text><text x=\"378\" y=\"111\" fill=\"#2f2235\" font-size=\"14\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Context</text><text x=\"378\" y=\"136\" fill=\"#466365\" font-size=\"11\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Evidence &amp; options</text><path d=\"M530 111 L541 111\" fill=\"none\" stroke=\"#466365\" stroke-width=\"1.5\"/><path d=\"M541 111 l-7 -4 l0 8 z\" fill=\"#466365\" /><rect x=\"544\" y=\"64\" width=\"160\" height=\"93\" rx=\"7\" fill=\"#a8dcd1\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"554\" y=\"86\" fill=\"#466365\" font-size=\"10\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">04</text><text x=\"554\" y=\"111\" fill=\"#2f2235\" font-size=\"14\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Close</text><text x=\"554\" y=\"136\" fill=\"#466365\" font-size=\"11\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Owner · action · date</text></svg>",
+            "caption": "In a workplace document, the decision or request comes first; background and rationale support the action."
+          },
+          "questions": [
+            {
+              "id": "03.3-q1",
+              "prompt": "Which subject best suits a project status request?",
+              "answer": "API validation: confirm the new sample input by Tuesday",
+              "choices": [
+                "Hey",
+                "Questions",
+                "API validation: confirm the new sample input by Tuesday"
+              ],
+              "hint": "Apply the principle explained in this subchapter. Identify what the reader needs and what the evidence actually supports.",
+              "explanation": "The subject names the topic and request."
+            },
+            {
+              "id": "03.3-q2",
+              "prompt": "A short decision memo should lead with…",
+              "answer": "A relevant recommendation and purpose",
+              "choices": [
+                "A relevant recommendation and purpose",
+                "A personal biography",
+                "A detailed account of unrelated work"
+              ],
+              "hint": "Apply the principle explained in this subchapter. Identify what the reader needs and what the evidence actually supports.",
+              "explanation": "Decision-makers need the purpose and conclusion promptly."
+            },
+            {
+              "id": "03.3-q3",
+              "prompt": "You have a hypothesis about a bug but no confirmation. How should you phrase it?",
+              "answer": "Label it as a hypothesis and propose a diagnostic",
+              "choices": [
+                "State the cause as proven",
+                "Label it as a hypothesis and propose a diagnostic",
+                "Avoid reporting the issue"
+              ],
+              "hint": "Apply the principle explained in this subchapter. Identify what the reader needs and what the evidence actually supports.",
+              "explanation": "Honest status distinguishes observations and explanations."
+            },
+            {
+              "id": "03.3-practice",
+              "prompt": "Write a practice email to a fictional teammate about a missing test result. Include subject, specific request, known evidence and a deadline only if your imagined scenario justifies one. Then outline a decision memo for the same facts.",
+              "answer": "Self-assessment checklist: The subject is specific. · My evidence and requested action are clear. · Tone is professional and the next step is realistic.",
+              "hint": "Put the actionable request in the first few lines. · Identify what is missing without assigning blame. · Do not attach private data to a practice email.",
+              "explanation": "Complete the original practice task in your own words; use the checklist to review evidence and identify a next revision. This is not an assessed course submission.",
+              "mode": "self"
+            }
+          ]
+        },
+        {
+          "id": "03.4",
+          "title": "Reports, proposals & executive summaries",
+          "goal": "Choose a report structure and formulate a feasible evidence-based proposal.",
+          "blocks": [
+            {
+              "heading": "Report architecture",
+              "text": "Technical reports often move from problem and context to method, results, discussion, limits and conclusion. The exact genre matters: a design report emphasizes alternatives and requirements; a research report emphasizes method and evidence. Headings should communicate the reader’s journey."
+            },
+            {
+              "heading": "Executive summary",
+              "text": "A standalone summary briefly states the issue, what was done, what was found, implications or recommendation and limitations. It must not make claims absent from the body. A busy reader should be able to understand the decision without reading every section."
+            },
+            {
+              "heading": "Proposal reasoning",
+              "text": "Describe a specific problem and stakeholders, explain why existing options are insufficient, compare feasible alternatives, recommend an approach and justify the choice. Define scope, cost/time, risks, evaluation criteria and what would change the recommendation. Avoid overpromising."
+            },
+            {
+              "heading": "Results versus discussion",
+              "text": "Results report observations; discussion interprets their meaning and uncertainty. A chart of median latency is evidence; an assertion that a particular architectural choice caused it requires suitable controls. Report negative or inconclusive findings when they matter."
+            }
+          ],
+          "example": {
+            "prompt": "Original proposal outline",
+            "solution": "Problem: novice users frequently select an invalid input file in a fictional test setup. Alternatives: clearer input labels, validation before submission, or both. Evaluate the proportion of successful first attempts and time-to-completion using the same tasks. Limitation: the observed issue came from staged tests, not a representative production sample."
+          },
+          "trap": "Check common pitfalls: The problem has a defined audience and scope. · My alternatives are compared fairly. · Success and failure are measurable.",
+          "review": "Distinguish observations from interpretation, compare feasible alternatives, state criteria and risks, and write a standalone summary faithful to the report.",
+          "connection": "Reports and proposals combine Chapter 03 genres: explain the problem, document how evidence was produced, recommend an action and specify how it can be evaluated.",
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 200\" role=\"img\" aria-label=\"From problem to recommendation\"><title>From problem to recommendation</title><rect x=\"1\" y=\"1\" width=\"718\" height=\"198\" rx=\"7\" fill=\"#fffdf6\" stroke=\"#cbd1c2\" stroke-width=\"1.3\"/><text x=\"24\" y=\"30\" fill=\"#2f2235\" font-size=\"17\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">From problem to recommendation</text><rect x=\"16\" y=\"64\" width=\"160\" height=\"93\" rx=\"7\" fill=\"#dce2c8\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"26\" y=\"86\" fill=\"#466365\" font-size=\"10\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">01</text><text x=\"26\" y=\"111\" fill=\"#2f2235\" font-size=\"14\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Problem</text><text x=\"26\" y=\"136\" fill=\"#466365\" font-size=\"11\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Readers &amp; constraints</text><path d=\"M178 111 L189 111\" fill=\"none\" stroke=\"#466365\" stroke-width=\"1.5\"/><path d=\"M189 111 l-7 -4 l0 8 z\" fill=\"#466365\" /><rect x=\"192\" y=\"64\" width=\"160\" height=\"93\" rx=\"7\" fill=\"#a8dcd1\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"202\" y=\"86\" fill=\"#466365\" font-size=\"10\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">02</text><text x=\"202\" y=\"111\" fill=\"#2f2235\" font-size=\"14\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Alternatives</text><text x=\"202\" y=\"136\" fill=\"#466365\" font-size=\"11\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Options &amp; tradeoffs</text><path d=\"M354 111 L365 111\" fill=\"none\" stroke=\"#466365\" stroke-width=\"1.5\"/><path d=\"M365 111 l-7 -4 l0 8 z\" fill=\"#466365\" /><rect x=\"368\" y=\"64\" width=\"160\" height=\"93\" rx=\"7\" fill=\"#dce2c8\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"378\" y=\"86\" fill=\"#466365\" font-size=\"10\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">03</text><text x=\"378\" y=\"111\" fill=\"#2f2235\" font-size=\"14\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Evidence</text><text x=\"378\" y=\"136\" fill=\"#466365\" font-size=\"11\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Results &amp; limitations</text><path d=\"M530 111 L541 111\" fill=\"none\" stroke=\"#466365\" stroke-width=\"1.5\"/><path d=\"M541 111 l-7 -4 l0 8 z\" fill=\"#466365\" /><rect x=\"544\" y=\"64\" width=\"160\" height=\"93\" rx=\"7\" fill=\"#a8dcd1\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"554\" y=\"86\" fill=\"#466365\" font-size=\"10\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">04</text><text x=\"554\" y=\"111\" fill=\"#2f2235\" font-size=\"14\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Decision</text><text x=\"554\" y=\"136\" fill=\"#466365\" font-size=\"11\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Criteria · plan · risk</text></svg>",
+            "caption": "A recommendation is a reasoned comparison, not simply a positive description of a preferred solution."
+          },
+          "questions": [
+            {
+              "id": "03.4-q1",
+              "prompt": "What is appropriate in a report’s Results section?",
+              "answer": "Observed measurements and outputs",
+              "choices": [
+                "Observed measurements and outputs",
+                "An unsupported claim of universal superiority",
+                "A motivational slogan"
+              ],
+              "hint": "Apply the principle explained in this subchapter. Identify what the reader needs and what the evidence actually supports.",
+              "explanation": "Results establish observations; discussion evaluates meaning."
+            },
+            {
+              "id": "03.4-q2",
+              "prompt": "An executive summary should be…",
+              "answer": "standalone and faithful to the report",
+              "choices": [
+                "a copy of the introduction",
+                "standalone and faithful to the report",
+                "only a list of citations"
+              ],
+              "hint": "Apply the principle explained in this subchapter. Identify what the reader needs and what the evidence actually supports.",
+              "explanation": "It condenses the full argument and outcome."
+            },
+            {
+              "id": "03.4-q3",
+              "prompt": "What makes a proposal falsifiable?",
+              "answer": "Specific acceptance criteria and evaluation conditions",
+              "choices": [
+                "Specific acceptance criteria and evaluation conditions",
+                "A promise that it is the best solution",
+                "An undefined notion of quality"
+              ],
+              "hint": "Apply the principle explained in this subchapter. Identify what the reader needs and what the evidence actually supports.",
+              "explanation": "Clear criteria allow evidence to support or reject a recommendation."
+            },
+            {
+              "id": "03.4-practice",
+              "prompt": "Outline a 1-page proposal for an invented campus software usability issue. Compare two alternatives, state a recommendation, define measurable acceptance criteria and identify one limitation.",
+              "answer": "Self-assessment checklist: The problem has a defined audience and scope. · My alternatives are compared fairly. · Success and failure are measurable.",
+              "hint": "Choose a problem with an observable symptom. · Compare alternatives on the same criteria. · Make the claim conditional on evidence that has not yet been collected.",
+              "explanation": "Complete the original practice task in your own words; use the checklist to review evidence and identify a next revision. This is not an assessed course submission.",
+              "mode": "self"
+            }
+          ]
+        },
+        {
+          "id": "03.5",
+          "title": "Career communication & interviews",
+          "goal": "Recognize how evidence, audience and professional integrity apply to career materials.",
+          "blocks": [
+            {
+              "heading": "Read a role before responding",
+              "text": "Identify the tasks, skills and eligibility requirements in a fictional or real posting. Separate required qualifications from preferred ones, then make a private evidence inventory of what you can honestly demonstrate. Never claim qualifications you do not have."
+            },
+            {
+              "heading": "Evidence over adjectives",
+              "text": "A résumé description should identify the work performed, scope, method and observable outcome when verified. “Hardworking team player” is vague. A more concrete description can name the part of the work you owned and how it was tested. Do not invent metrics simply to add a number."
+            },
+            {
+              "heading": "Explain projects without exaggeration",
+              "text": "For an interview, prepare a spoken explanation that starts with the research question or user need, states your role, walks through one decision and test, and discusses a meaningful limitation or lesson. If another person contributed, identify the division of responsibility accurately."
+            },
+            {
+              "heading": "Application integrity",
+              "text": "Draft your own submission materials using real facts. This preparation guide does not generate employer-facing responses or claim to tailor applications. Use a private outline or evidence worksheet; follow actual employer and course rules."
+            }
+          ],
+          "example": {
+            "prompt": "Original fictional exercise",
+            "solution": "An invented student wrote a data-cleaning routine and tested ten fabricated inputs. An honest evidence inventory records the routine, checks and observed outcomes; it does not claim “production deployment” or an unmeasured accuracy improvement."
+          },
+          "trap": "Check common pitfalls: All factual claims are verifiable. · My individual role is clear. · can explain one technical decision and limitation.",
+          "review": "Create an honest private evidence inventory before writing your own career materials. Separate personal contribution, tested observations and unknown outcomes.",
+          "connection": "The same workplace communication principles apply to explaining your work: audience-specific claims need evidence, honest scope and clear next steps.",
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 230\" role=\"img\" aria-label=\"Contribution versus outcome\"><title>Contribution versus outcome</title><rect x=\"1\" y=\"1\" width=\"718\" height=\"228\" rx=\"7\" fill=\"#fffdf6\" stroke=\"#cbd1c2\" stroke-width=\"1.3\"/><text x=\"24\" y=\"30\" fill=\"#2f2235\" font-size=\"17\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Contribution versus outcome</text><rect x=\"18\" y=\"58\" width=\"334\" height=\"139\" rx=\"7\" fill=\"#dce2c8\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"34\" y=\"84\" fill=\"#2f2235\" font-size=\"14\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Your contribution</text><text x=\"34\" y=\"118\" fill=\"#2f2235\" font-size=\"20\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Task you actually did</text><text x=\"34\" y=\"153\" fill=\"#466365\" font-size=\"12\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Method &amp; responsibility</text><rect x=\"368\" y=\"58\" width=\"334\" height=\"139\" rx=\"7\" fill=\"#a8dcd1\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"384\" y=\"84\" fill=\"#2f2235\" font-size=\"14\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Shared outcome</text><text x=\"384\" y=\"118\" fill=\"#2f2235\" font-size=\"20\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">What the team measured</text><text x=\"384\" y=\"153\" fill=\"#466365\" font-size=\"12\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Attribute; limit untested claims</text></svg>",
+            "caption": "Distinguish individually verified work from collective outcomes. Missing or unmeasured results must not be invented."
+          },
+          "questions": [
+            {
+              "id": "03.5-q1",
+              "prompt": "What is the best way to handle an unmeasured performance result?",
+              "answer": "Use only verified observations and identify the unmeasured result as unknown",
+              "choices": [
+                "Invent a conservative percentage",
+                "Use only verified observations and identify the unmeasured result as unknown",
+                "Claim the tool is definitely faster"
+              ],
+              "hint": "Apply the principle explained in this subchapter. Identify what the reader needs and what the evidence actually supports.",
+              "explanation": "Professional communication depends on factual accuracy."
+            },
+            {
+              "id": "03.5-q2",
+              "prompt": "Which interview preparation technique is most useful?",
+              "answer": "Practice explaining one decision and the evidence for it",
+              "choices": [
+                "Memorize a generic claim",
+                "Practice explaining one decision and the evidence for it",
+                "Avoid discussing limitations"
+              ],
+              "hint": "Apply the principle explained in this subchapter. Identify what the reader needs and what the evidence actually supports.",
+              "explanation": "Concrete reasoning demonstrates understanding and ownership."
+            },
+            {
+              "id": "03.5-q3",
+              "prompt": "When describing team work, you should…",
+              "answer": "distinguish your contribution from shared outcomes",
+              "choices": [
+                "claim the whole project as your own",
+                "omit the team",
+                "distinguish your contribution from shared outcomes"
+              ],
+              "hint": "Apply the principle explained in this subchapter. Identify what the reader needs and what the evidence actually supports.",
+              "explanation": "Clear attribution communicates what you actually did."
+            },
+            {
+              "id": "03.5-practice",
+              "prompt": "Make a private inventory of one real project: objective, your contribution, method, tested result, limitation and what you learned. Rehearse a one-minute explanation in your own words; do not paste the practice example into an employer form.",
+              "answer": "Self-assessment checklist: All factual claims are verifiable. · My individual role is clear. · I can explain one technical decision and limitation.",
+              "hint": "Choose the work you understand best. · Prepare a detail you can explain if asked to drill down. · If you did not measure something, leave the metric out.",
+              "explanation": "Complete the original practice task in your own words; use the checklist to review evidence and identify a next revision. This is not an assessed course submission.",
+              "mode": "self"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "title": "Visual & oral communication",
+      "summary": "Choose truthful visual encodings, design slides and posters, rehearse talks, and translate research for the public.",
+      "applications": [
+        {
+          "title": "Benchmark visualization",
+          "text": "Display absolute and relative changes with a clearly identified baseline and sampling conditions."
+        },
+        {
+          "title": "Research poster",
+          "text": "Use an informative headline, one visual anchor, direct labels and a contextual caption."
+        },
+        {
+          "title": "Short technical presentation",
+          "text": "Allocate rehearsal time by segment and ensure evidence, limitation and takeaway are spoken, not just shown."
+        }
+      ],
+      "review": "Select visuals by question and use honest scales, labels, units and conditions. Build a readable visual hierarchy. Rehearse the spoken explanation with realistic time for evidence and limitations. Keep the same standards across audiences.",
+      "figures": [
+        {
+          "key": "figure",
+          "title": "Chart baseline comparison"
+        },
+        {
+          "key": "storyboard",
+          "title": "Storyboard and rehearsal timer"
+        }
+      ],
+      "lessons": [
+        {
+          "id": "04.1",
+          "title": "Tables, charts & mathematical evidence",
+          "goal": "Choose an accurate visual and explain what its data can actually support.",
+          "blocks": [
+            {
+              "heading": "Choose by the analytical question",
+              "text": "Use a table for precise lookup, a bar chart for distinct categories, a line chart for an ordered time or input series, a scatterplot for relationships between two numerical variables, and a histogram for distribution shape. Do not use a line to connect unordered categories."
+            },
+            {
+              "heading": "Make comparisons honest",
+              "text": "Label units, baseline, scales, sampling conditions and uncertainty. When comparing lengths of bars, a zero baseline normally preserves proportional differences. A nonzero axis can be appropriate for a line chart to examine variation, but disclose it clearly; never let an axis hide meaningful context."
+            },
+            {
+              "heading": "Show uncertainty and sample context",
+              "text": "Report sample size, whether values are single observations or aggregated, and the meaning of error bars. A narrow variation band is not automatically a confidence interval. A correlation does not prove a cause; a small difference may be measurement noise."
+            },
+            {
+              "heading": "Accessible visual explanations",
+              "text": "Use direct labels and shape/texture when color alone would encode meaning. Provide an informative caption stating what is displayed, the relevant conditions, and what the reader should notice. Provide alt text or a text summary for key graphics."
+            }
+          ],
+          "example": {
+            "prompt": "Original synthetic dataset",
+            "solution": "Median load time: baseline 200 ms, candidate 180 ms on ten synthetic trials each. A zero-baseline bar chart shows a 20 ms absolute difference (10% relative reduction). A chart beginning at 170 ms exaggerates relative bar length (30 versus 10); it still shows the numbers but distorts intuitive magnitude. No statistical or production claim follows."
+          },
+          "trap": "Check common pitfalls: The visual matches the variable type. · Axis and units are honest and legible. · My caption names the important limits.",
+          "review": "Choose the visual that answers your question, label units and scale, distinguish observation from inference, and state sample and uncertainty context.",
+          "connection": "Chapter 04 begins with truthful numerical visuals because posters, presentations and public explanations rely on the same evidence standard.",
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 300\" role=\"img\" aria-label=\"Honest visual comparison\"><title>Honest visual comparison</title><rect x=\"1\" y=\"1\" width=\"718\" height=\"298\" rx=\"7\" fill=\"#fffdf6\" stroke=\"#cbd1c2\" stroke-width=\"1.3\"/><text x=\"24\" y=\"30\" fill=\"#2f2235\" font-size=\"17\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Honest visual comparison</text><text x=\"29\" y=\"52\" fill=\"#466365\" font-size=\"12\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Median latency (ms)</text><line x1=\"70\" x2=\"445\" y1=\"245\" y2=\"245\" stroke=\"#d3d6c7\"/><text x=\"60\" y=\"249\" fill=\"#466365\" font-size=\"11\" font-weight=\"400\" text-anchor=\"end\" font-family=\"system-ui,sans-serif\">0</text><line x1=\"70\" x2=\"445\" y1=\"197.5\" y2=\"197.5\" stroke=\"#d3d6c7\"/><text x=\"60\" y=\"201.5\" fill=\"#466365\" font-size=\"11\" font-weight=\"400\" text-anchor=\"end\" font-family=\"system-ui,sans-serif\">50</text><line x1=\"70\" x2=\"445\" y1=\"150\" y2=\"150\" stroke=\"#d3d6c7\"/><text x=\"60\" y=\"154\" fill=\"#466365\" font-size=\"11\" font-weight=\"400\" text-anchor=\"end\" font-family=\"system-ui,sans-serif\">100</text><line x1=\"70\" x2=\"445\" y1=\"102.5\" y2=\"102.5\" stroke=\"#d3d6c7\"/><text x=\"60\" y=\"106.5\" fill=\"#466365\" font-size=\"11\" font-weight=\"400\" text-anchor=\"end\" font-family=\"system-ui,sans-serif\">150</text><line x1=\"70\" x2=\"445\" y1=\"55\" y2=\"55\" stroke=\"#d3d6c7\"/><text x=\"60\" y=\"59\" fill=\"#466365\" font-size=\"11\" font-weight=\"400\" text-anchor=\"end\" font-family=\"system-ui,sans-serif\">200</text><rect x=\"130\" y=\"55\" width=\"100\" height=\"190\" rx=\"7\" fill=\"#466365\" stroke=\"#466365\" stroke-width=\"1.3\"/><rect x=\"290\" y=\"74\" width=\"100\" height=\"171\" rx=\"7\" fill=\"#a8dcd1\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"180\" y=\"46\" fill=\"#2f2235\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,sans-serif\">200</text><text x=\"340\" y=\"65\" fill=\"#2f2235\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,sans-serif\">180</text><text x=\"180\" y=\"268\" fill=\"#2f2235\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,sans-serif\">Baseline</text><text x=\"340\" y=\"268\" fill=\"#2f2235\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,sans-serif\">Candidate</text><rect x=\"474\" y=\"105\" width=\"218\" height=\"97\" rx=\"7\" fill=\"#dce2c8\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"490\" y=\"132\" fill=\"#2f2235\" font-size=\"18\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">20 ms less</text><text x=\"490\" y=\"161\" fill=\"#2f2235\" font-size=\"17\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">10% reduction</text><text x=\"490\" y=\"184\" fill=\"#466365\" font-size=\"11\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Synthetic comparison</text></svg>",
+            "caption": "Synthetic baseline 200 ms and candidate 180 ms: zero-based bars represent a 20 ms absolute and 10% relative reduction. No causal claim follows."
+          },
+          "questions": [
+            {
+              "id": "04.1-q1",
+              "prompt": "Which chart best shows paired numerical observations of input size and runtime?",
+              "answer": "Scatterplot",
+              "choices": [
+                "Pie chart",
+                "Scatterplot",
+                "Unordered text headings"
+              ],
+              "hint": "Apply the principle explained in this subchapter. Identify what the reader needs and what the evidence actually supports.",
+              "explanation": "Scatterplots show relationships between numerical variables."
+            },
+            {
+              "id": "04.1-q2",
+              "prompt": "Baseline 200 ms, candidate 180 ms. Relative reduction?",
+              "answer": "10%",
+              "choices": [
+                "20%",
+                "10%",
+                "90%"
+              ],
+              "hint": "Apply the principle explained in this subchapter. Identify what the reader needs and what the evidence actually supports.",
+              "explanation": "(200−180)/200 = 10%."
+            },
+            {
+              "id": "04.1-q3",
+              "prompt": "What does a small observed difference alone prove?",
+              "answer": "Nothing about causality or uncertainty without suitable design",
+              "choices": [
+                "Universal superiority",
+                "Nothing about causality or uncertainty without suitable design",
+                "A lower error rate"
+              ],
+              "hint": "Apply the principle explained in this subchapter. Identify what the reader needs and what the evidence actually supports.",
+              "explanation": "Evidence needs a design and uncertainty context."
+            },
+            {
+              "id": "04.1-practice",
+              "prompt": "Use the Figure Lab to toggle the axis baseline and data type. Explain why the chart changes visual impression without changing the numbers. Write a caption that includes measured metric, sample scope, main observation and limitation.",
+              "answer": "Self-assessment checklist: The visual matches the variable type. · Axis and units are honest and legible. · My caption names the important limits.",
+              "hint": "Identify the analytical question before picking a visual. · Compute both absolute and relative difference correctly. · Make the caption distinguish evidence from claim.",
+              "explanation": "Complete the original practice task in your own words; use the checklist to review evidence and identify a next revision. This is not an assessed course submission.",
+              "mode": "self"
+            }
+          ]
+        },
+        {
+          "id": "04.2",
+          "title": "Posters, slides & visual hierarchy",
+          "goal": "Design visuals that work for both scanning and listening.",
+          "blocks": [
+            {
+              "heading": "Start with the message",
+              "text": "A poster is an independently scannable argument; a slide is a support for spoken explanation. Identify the one result or idea your audience should remember. Structure with a short headline, visual anchor and concise explanation before supplemental detail."
+            },
+            {
+              "heading": "Hierarchy and layout",
+              "text": "Use typography, spacing and alignment to establish section order. Avoid crowding or decorating every element equally. The reading direction should be obvious. Leave whitespace. Use a sufficiently large text size and high contrast; verify readability at the actual distance or device."
+            },
+            {
+              "heading": "Show, then explain",
+              "text": "Use diagrams when spatial relationships matter, and charts for numerical comparisons. Avoid pasting long paragraphs onto slides. Label parts directly and present important data in readable units. A figure without a takeaway risks being visually attractive but intellectually ambiguous."
+            },
+            {
+              "heading": "Make content accessible",
+              "text": "Avoid depending exclusively on color or tiny print. Add captions, descriptive headings and alternative text. For multimedia, provide captions or transcripts. In a poster session, prepare both a one-minute and three-minute explanation to fit audience interest."
+            }
+          ],
+          "example": {
+            "prompt": "Original slide sketch",
+            "solution": "Weak: title “Results” with eight small bullets. Better: headline “Validation catches malformed files before rendering,” one diagram with Input → Validate → Render/Reject, a short result note specifying the synthetic tests, and a visible qualification. The slide supports the narration; it does not contain a complete speech."
+          },
+          "trap": "Check common pitfalls: My slide has a distinct central message. · Visuals explain rather than decorate. · The sequence supports the spoken narrative.",
+          "review": "Give a visual one main message, guide reading with hierarchy and alignment, label evidence directly, and supply accessible alternatives to visual or color-only encodings.",
+          "connection": "This lesson turns the chart and evidence decisions into layouts that readers can scan independently or follow during a presentation.",
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 276\" role=\"img\" aria-label=\"Visual hierarchy, in order\"><title>Visual hierarchy, in order</title><rect x=\"1\" y=\"1\" width=\"718\" height=\"274\" rx=\"7\" fill=\"#fffdf6\" stroke=\"#cbd1c2\" stroke-width=\"1.3\"/><text x=\"24\" y=\"30\" fill=\"#2f2235\" font-size=\"17\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Visual hierarchy, in order</text><rect x=\"60\" y=\"49\" width=\"600\" height=\"39\" rx=\"7\" fill=\"#a8dcd1\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"72\" y=\"64\" fill=\"#2f2235\" font-size=\"13\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Headline</text><text x=\"72\" y=\"79\" fill=\"#466365\" font-size=\"11\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">The result that matters</text><rect x=\"124\" y=\"97\" width=\"472\" height=\"39\" rx=\"7\" fill=\"#dce2c8\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"136\" y=\"112\" fill=\"#2f2235\" font-size=\"13\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Figure</text><text x=\"136\" y=\"127\" fill=\"#466365\" font-size=\"11\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Evidence, direct labels</text><rect x=\"191\" y=\"145\" width=\"338\" height=\"39\" rx=\"7\" fill=\"#a8dcd1\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"203\" y=\"160\" fill=\"#2f2235\" font-size=\"13\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Caption</text><text x=\"203\" y=\"175\" fill=\"#466365\" font-size=\"11\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Conditions &amp; interpretation</text></svg>",
+            "caption": "The largest element states the main point, the visual provides evidence, and the caption explains what can be concluded."
+          },
+          "questions": [
+            {
+              "id": "04.2-q1",
+              "prompt": "What is the biggest difference between a poster and a slide deck?",
+              "answer": "A poster usually needs independent scannability, whereas slides can depend on narration",
+              "choices": [
+                "Posters must be blue",
+                "A poster usually needs independent scannability, whereas slides can depend on narration",
+                "Slides should never contain charts"
+              ],
+              "hint": "Apply the principle explained in this subchapter. Identify what the reader needs and what the evidence actually supports.",
+              "explanation": "The audience’s reading context changes the amount and organization of visible content."
+            },
+            {
+              "id": "04.2-q2",
+              "prompt": "Which slide heading is most informative?",
+              "answer": "Three failed cases expose an input-validation gap",
+              "choices": [
+                "Stuff",
+                "Research",
+                "Three failed cases expose an input-validation gap"
+              ],
+              "hint": "Apply the principle explained in this subchapter. Identify what the reader needs and what the evidence actually supports.",
+              "explanation": "A conclusion-oriented heading tells the audience why the slide matters."
+            },
+            {
+              "id": "04.2-q3",
+              "prompt": "When is color alone sufficient to distinguish important categories?",
+              "answer": "It is better to include labels or redundant cues",
+              "choices": [
+                "Always",
+                "When the designer likes the palette",
+                "It is better to include labels or redundant cues"
+              ],
+              "hint": "Apply the principle explained in this subchapter. Identify what the reader needs and what the evidence actually supports.",
+              "explanation": "Redundant encoding helps readers who cannot distinguish colors reliably."
+            },
+            {
+              "id": "04.2-practice",
+              "prompt": "Sketch a 3-slide presentation for a fictional result: problem, one central mechanism, evidence/limitation. Test whether each slide can be summarized in one sentence. Use the Storyboard Lab to plan a timed sequence.",
+              "answer": "Self-assessment checklist: My slide has a distinct central message. · Visuals explain rather than decorate. · The sequence supports the spoken narrative.",
+              "hint": "Limit each slide to one main point. · Make headings convey meaning. · Ensure visual labels remain visible in monochrome.",
+              "explanation": "Complete the original practice task in your own words; use the checklist to review evidence and identify a next revision. This is not an assessed course submission.",
+              "mode": "self"
+            }
+          ]
+        },
+        {
+          "id": "04.3",
+          "title": "Oral presentation & storytelling",
+          "goal": "Construct and rehearse a concise evidence-based talk.",
+          "blocks": [
+            {
+              "heading": "Structure a spoken argument",
+              "text": "Open with a relevant problem, explain why it matters, introduce the approach, provide key evidence, state limitations and conclude with the central takeaway or next step. Unlike a written report, a talk cannot be reread at will, so use signposts and selective repetition."
+            },
+            {
+              "heading": "Speak for understanding",
+              "text": "Use manageable sentence lengths, pause after important claims, and define specialized terms aloud. Aim to explain one idea at a time. Do not speed through a dense slide to cover everything. A talk’s success is audience understanding, not sheer number of words."
+            },
+            {
+              "heading": "Time and rehearse realistically",
+              "text": "Estimate duration using actual rehearsals. A 4-minute talk at 130 words/minute allows about 520 words, but pauses and visual explanation reduce the usable count. Rehearse with slides, record elapsed time and fix confusing transitions. Keep a buffer for questions or interruptions."
+            },
+            {
+              "heading": "Handle questions",
+              "text": "Listen fully, restate or clarify if needed, answer the question directly, then give supporting detail. If you do not know, say so and name the evidence that would resolve the uncertainty. Avoid guessing to appear confident."
+            }
+          ],
+          "example": {
+            "prompt": "Original talk outline",
+            "solution": "0:00–0:25 problem; 0:25–1:10 mechanism; 1:10–2:15 evidence; 2:15–2:45 limitations; 2:45–3:00 conclusion. Example takeaway: “This synthetic test shows the validator catches these malformed cases; next test real inputs.” No unsupported claim."
+          },
+          "trap": "Check common pitfalls: rehearsed to the allotted time. · My main point appears early and late. · can answer limitations without guessing.",
+          "review": "Use a timed, rehearsed sequence of problem, approach, evidence, limitation and takeaway. Pause, define terms and handle questions with calibrated uncertainty.",
+          "connection": "Oral presentation combines visual hierarchy with audience-specific explanation; the next lesson transfers these skills to public audiences and media.",
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 235\" role=\"img\" aria-label=\"A three-minute talk\"><title>A three-minute talk</title><rect x=\"1\" y=\"1\" width=\"718\" height=\"233\" rx=\"7\" fill=\"#fffdf6\" stroke=\"#cbd1c2\" stroke-width=\"1.3\"/><text x=\"24\" y=\"30\" fill=\"#2f2235\" font-size=\"17\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">A three-minute talk</text><rect x=\"27\" y=\"88\" width=\"92.5\" height=\"63\" rx=\"7\" fill=\"#a8dcd1\" stroke=\"#fffdf6\" stroke-width=\"1.3\"/><text x=\"73.25\" y=\"111\" fill=\"#2f2235\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,sans-serif\">Problem</text><text x=\"73.25\" y=\"132\" fill=\"#2f2235\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,sans-serif\">25 s</text><rect x=\"119.5\" y=\"88\" width=\"166.5\" height=\"63\" rx=\"7\" fill=\"#dce2c8\" stroke=\"#fffdf6\" stroke-width=\"1.3\"/><text x=\"202.75\" y=\"111\" fill=\"#2f2235\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,sans-serif\">Approach</text><text x=\"202.75\" y=\"132\" fill=\"#2f2235\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,sans-serif\">45 s</text><rect x=\"286\" y=\"88\" width=\"240.5\" height=\"63\" rx=\"7\" fill=\"#466365\" stroke=\"#fffdf6\" stroke-width=\"1.3\"/><text x=\"406.25\" y=\"111\" fill=\"#fffdf6\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,sans-serif\">Evidence</text><text x=\"406.25\" y=\"132\" fill=\"#fffdf6\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,sans-serif\">65 s</text><rect x=\"526.5\" y=\"88\" width=\"111\" height=\"63\" rx=\"7\" fill=\"#a8dcd1\" stroke=\"#fffdf6\" stroke-width=\"1.3\"/><text x=\"582\" y=\"111\" fill=\"#2f2235\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,sans-serif\">Limits</text><text x=\"582\" y=\"132\" fill=\"#2f2235\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,sans-serif\">30 s</text><rect x=\"637.5\" y=\"88\" width=\"55.5\" height=\"63\" rx=\"7\" fill=\"#dce2c8\" stroke=\"#fffdf6\" stroke-width=\"1.3\"/><text x=\"665.25\" y=\"111\" fill=\"#2f2235\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,sans-serif\">Close</text><text x=\"665.25\" y=\"132\" fill=\"#2f2235\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,sans-serif\">15 s</text><text x=\"27\" y=\"178\" fill=\"#466365\" font-size=\"12\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">0:00</text><text x=\"693\" y=\"178\" fill=\"#466365\" font-size=\"12\" font-weight=\"400\" text-anchor=\"end\" font-family=\"system-ui,sans-serif\">3:00</text><text x=\"360\" y=\"211\" fill=\"#2f2235\" font-size=\"13\" font-weight=\"400\" text-anchor=\"middle\" font-family=\"system-ui,sans-serif\">Allocate time proportionally; rehearse, then revise the budget.</text></svg>",
+            "caption": "A three-minute rehearsal budget allocates 180 seconds. Time for evidence and limitations must not disappear beneath an overlong opening."
+          },
+          "questions": [
+            {
+              "id": "04.3-q1",
+              "prompt": "A 4-minute slot at 130 words/minute gives roughly how many words before accounting for pauses?",
+              "answer": "520",
+              "choices": [
+                "130",
+                "520",
+                "1300"
+              ],
+              "hint": "Apply the principle explained in this subchapter. Identify what the reader needs and what the evidence actually supports.",
+              "explanation": "4 × 130 = 520, but actual speaking time also includes pauses."
+            },
+            {
+              "id": "04.3-q2",
+              "prompt": "What is appropriate if asked an unknown technical question?",
+              "answer": "Say what is known, what is unknown, and how it could be tested",
+              "choices": [
+                "Invent a plausible answer",
+                "Say what is known, what is unknown, and how it could be tested",
+                "Repeat your last slide"
+              ],
+              "hint": "Apply the principle explained in this subchapter. Identify what the reader needs and what the evidence actually supports.",
+              "explanation": "Calibrated uncertainty is more professional than guessing."
+            },
+            {
+              "id": "04.3-q3",
+              "prompt": "What does a good oral transition accomplish?",
+              "answer": "Tells listeners how the next idea relates to the preceding one",
+              "choices": [
+                "Adds another unrelated fact",
+                "Tells listeners how the next idea relates to the preceding one",
+                "Fills all silence"
+              ],
+              "hint": "Apply the principle explained in this subchapter. Identify what the reader needs and what the evidence actually supports.",
+              "explanation": "Listeners need explicit orientation because they cannot skim backwards."
+            },
+            {
+              "id": "04.3-practice",
+              "prompt": "Use the Storyboard Lab to outline a three-minute math or CS talk and run a timed rehearsal. Ask a listener to identify your main claim and one limitation. Record what they missed, then revise.",
+              "answer": "Self-assessment checklist: I rehearsed to the allotted time. · My main point appears early and late. · I can answer limitations without guessing.",
+              "hint": "Begin with the audience’s problem. · Describe one example instead of every detail. · Reserve time for a clear closing statement.",
+              "explanation": "Complete the original practice task in your own words; use the checklist to review evidence and identify a next revision. This is not an assessed course submission.",
+              "mode": "self"
+            }
+          ]
+        },
+        {
+          "id": "04.4",
+          "title": "Public communication, ethics & uncertainty",
+          "goal": "Translate research for non-experts without overstating its impact.",
+          "blocks": [
+            {
+              "heading": "Translate meaning, not just vocabulary",
+              "text": "A public audience may care about consequences, assumptions and who is affected, rather than implementation details. Start with the practical question, use a concrete analogy, define the key term, describe the evidence, and clarify what remains uncertain."
+            },
+            {
+              "heading": "Risk and numerical context",
+              "text": "Avoid framing relative changes without absolute baselines. A change from 1 in 1,000 to 2 in 1,000 is a doubling but also an absolute increase of 1 in 1,000. Both facts matter. Report the time interval, population and selection conditions where relevant."
+            },
+            {
+              "heading": "Ethical persuasion",
+              "text": "Do not selectively hide limitations, confuse observation with inference, use misleading visuals or imply certainty that the evidence does not support. Consider stakeholders who face costs or risks, and describe tradeoffs honestly. Distinguish recommendation from fact."
+            },
+            {
+              "heading": "Different media",
+              "text": "A blog post can use narrative and annotated figures, a podcast needs audible contextual explanation, and a public talk needs a simple memorable structure. The medium changes presentation, not evidence standards."
+            }
+          ],
+          "example": {
+            "prompt": "Original public brief",
+            "solution": "Technical: “The procedure reduced the test fixture error rate from 4% to 2% using a fixed sample.” Public: “In our example test set, two fewer errors occurred per hundred tasks after the change. That is promising, but we do not yet know whether real users would see the same result.” Neither implies a real-world guarantee."
+          },
+          "trap": "Check common pitfalls: The language is accessible to non-experts. · My numerical context preserves the baseline. · The limitations are visible rather than hidden.",
+          "review": "Translate interpretation and practical stakes, retain absolute and relative numerical measures, and communicate limitations consistently across different media.",
+          "connection": "This completes Chapter 04 by integrating visual accuracy, spoken explanation, and ethical audience adaptation for non-experts.",
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 226\" role=\"img\" aria-label=\"Relative and absolute risk\"><title>Relative and absolute risk</title><rect x=\"1\" y=\"1\" width=\"718\" height=\"224\" rx=\"7\" fill=\"#fffdf6\" stroke=\"#cbd1c2\" stroke-width=\"1.3\"/><text x=\"24\" y=\"30\" fill=\"#2f2235\" font-size=\"17\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Relative and absolute risk</text><rect x=\"42\" y=\"49\" width=\"300\" height=\"145\" rx=\"7\" fill=\"#a8dcd1\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"58\" y=\"76\" fill=\"#2f2235\" font-size=\"12\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Before</text><text x=\"58\" y=\"109\" fill=\"#2f2235\" font-size=\"26\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">1 / 1,000</text><text x=\"58\" y=\"141\" fill=\"#466365\" font-size=\"17\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">0.1%</text><text x=\"58\" y=\"172\" fill=\"#466365\" font-size=\"12\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Baseline risk</text><rect x=\"380\" y=\"49\" width=\"300\" height=\"145\" rx=\"7\" fill=\"#dce2c8\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"396\" y=\"76\" fill=\"#2f2235\" font-size=\"12\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">After</text><text x=\"396\" y=\"109\" fill=\"#2f2235\" font-size=\"26\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">2 / 1,000</text><text x=\"396\" y=\"141\" fill=\"#466365\" font-size=\"17\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">0.2%</text><text x=\"396\" y=\"172\" fill=\"#466365\" font-size=\"12\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Relative: 2×</text><text x=\"360\" y=\"215\" fill=\"#2f2235\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,sans-serif\">Absolute increase = 1 / 1,000 = 0.1 percentage points</text></svg>",
+            "caption": "An increase from 1 in 1000 to 2 in 1000 doubles the risk, but the absolute increase is 1 per 1000 (0.1 percentage points). Both frames matter."
+          },
+          "questions": [
+            {
+              "id": "04.4-q1",
+              "prompt": "Risk increases from 1 in 1000 to 2 in 1000. Which is most informative?",
+              "answer": "It doubled; absolute increase 1 per 1000",
+              "choices": [
+                "It doubled; absolute increase 1 per 1000",
+                "It became 100% likely",
+                "It increased by 1000 percentage points"
+              ],
+              "hint": "Apply the principle explained in this subchapter. Identify what the reader needs and what the evidence actually supports.",
+              "explanation": "Relative and absolute measures together communicate magnitude."
+            },
+            {
+              "id": "04.4-q2",
+              "prompt": "A technical study has only simulated evidence. A public headline should…",
+              "answer": "retain the simulation qualification",
+              "choices": [
+                "claim proven real-world success",
+                "retain the simulation qualification",
+                "omit the study’s conditions"
+              ],
+              "hint": "Apply the principle explained in this subchapter. Identify what the reader needs and what the evidence actually supports.",
+              "explanation": "A broader audience deserves the same accuracy."
+            },
+            {
+              "id": "04.4-q3",
+              "prompt": "For an audio-only explanation of a graph, include…",
+              "answer": "the important comparison in words, units and context",
+              "choices": [
+                "“as you can see” without details",
+                "the important comparison in words, units and context",
+                "every pixel color"
+              ],
+              "hint": "Apply the principle explained in this subchapter. Identify what the reader needs and what the evidence actually supports.",
+              "explanation": "Audio must carry the essential visual information."
+            },
+            {
+              "id": "04.4-practice",
+              "prompt": "Rewrite a fictional result for a campus news audience: “At n=100, median completion time fell from 60 to 45 seconds in a simulated task.” Use a headline, a two-sentence explanation and one limitation. Then draft an audio-only version in your own words.",
+              "answer": "Self-assessment checklist: The language is accessible to non-experts. · My numerical context preserves the baseline. · The limitations are visible rather than hidden.",
+              "hint": "Compute the relative change only if it helps. · Retain the word simulated or an equivalent. · Do not imply that 100 represents all possible users.",
+              "explanation": "Complete the original practice task in your own words; use the checklist to review evidence and identify a next revision. This is not an assessed course submission.",
+              "mode": "self"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "title": "Collaboration & portfolio",
+      "summary": "Coordinate team communication, give actionable feedback, revise structurally and build an independent capstone portfolio.",
+      "applications": [
+        {
+          "title": "Project handoff",
+          "text": "Record tasks, test evidence, decisions and rationale before transferring ownership."
+        },
+        {
+          "title": "Peer review",
+          "text": "Identify the exact passage, reader effect and criterion, and ask a specific question or suggest a change."
+        },
+        {
+          "title": "Portfolio reflection",
+          "text": "Document evidence of improvement across research, writing, visuals, presentation and revision, without presenting practice artifacts as an assessed submission."
+        }
+      ],
+      "review": "Record actual decisions, owners and criteria. Use feedback as evidence for meaningful revisions. Verify final claims and figures, then reflect on why changes improved understanding. Self-assess your own portfolio using six dimensions.",
+      "figures": [
+        {
+          "key": "peer",
+          "title": "Peer review scenarios"
+        },
+        {
+          "key": "editor",
+          "title": "Revision choices"
+        },
+        {
+          "key": "capstone",
+          "title": "Capstone checklist and rubric"
+        }
+      ],
+      "lessons": [
+        {
+          "id": "05.1",
+          "title": "Collaboration, meetings & peer feedback",
+          "goal": "Coordinate a team task and offer actionable, respectful critique.",
+          "blocks": [
+            {
+              "heading": "Design team communication",
+              "text": "Agree on roles, deliverables, decision procedure, communication channels, check-in frequency and deadlines. Keep a shared record of decisions including rationale and owner. Define done by observable criteria rather than vague effort."
+            },
+            {
+              "heading": "Run useful meetings",
+              "text": "A meeting agenda lists purpose, decisions required, inputs and timing. During the meeting, clarify assumptions and record action items. Send a concise follow-up covering decisions, owners, deadlines and unresolved items; do not treat discussion as agreement without confirmation."
+            },
+            {
+              "heading": "Feedback is evidence, not judgment",
+              "text": "Identify a passage or behavior, describe its effect on the intended reader, connect it to a criterion, and offer a question or specific improvement. “The intro is confusing” is less helpful than “I cannot tell which workload the comparison uses until paragraph three; can you move that condition next to the result?”"
+            },
+            {
+              "heading": "Receive feedback thoughtfully",
+              "text": "Separate personal preference from evidence of confusion or actual error. Ask clarifying questions, prioritize changes that affect purpose or accuracy, retain justified decisions and record what changed. Peer feedback should aid independent authorship, not replace it."
+            }
+          ],
+          "example": {
+            "prompt": "Original feedback comparison",
+            "solution": "Unhelpful: “This is bad; rewrite it.” Actionable: “The chart caption gives a median but never names the unit or workload. I cannot evaluate the comparison. Add both pieces and state what the baseline represents.” The revision target is explicit."
+          },
+          "trap": "Check common pitfalls: Feedback cites a specific issue. · Action items have owner, output and deadline. · My critique preserves the original author’s responsibility.",
+          "review": "Assign concrete owners and deadlines, record decisions and rationale, and give specific criterion-based feedback that helps another person revise independently.",
+          "connection": "Chapter 05 moves the individual communication skills into collaborative workflows where decisions and feedback must be explicit for a shared outcome.",
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 200\" role=\"img\" aria-label=\"Actionable peer feedback\"><title>Actionable peer feedback</title><rect x=\"1\" y=\"1\" width=\"718\" height=\"198\" rx=\"7\" fill=\"#fffdf6\" stroke=\"#cbd1c2\" stroke-width=\"1.3\"/><text x=\"24\" y=\"30\" fill=\"#2f2235\" font-size=\"17\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Actionable peer feedback</text><rect x=\"16\" y=\"64\" width=\"160\" height=\"93\" rx=\"7\" fill=\"#dce2c8\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"26\" y=\"86\" fill=\"#466365\" font-size=\"10\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">01</text><text x=\"26\" y=\"111\" fill=\"#2f2235\" font-size=\"14\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Locate</text><text x=\"26\" y=\"136\" fill=\"#466365\" font-size=\"11\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Point to passage</text><path d=\"M178 111 L189 111\" fill=\"none\" stroke=\"#466365\" stroke-width=\"1.5\"/><path d=\"M189 111 l-7 -4 l0 8 z\" fill=\"#466365\" /><rect x=\"192\" y=\"64\" width=\"160\" height=\"93\" rx=\"7\" fill=\"#a8dcd1\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"202\" y=\"86\" fill=\"#466365\" font-size=\"10\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">02</text><text x=\"202\" y=\"111\" fill=\"#2f2235\" font-size=\"14\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Effect</text><text x=\"202\" y=\"136\" fill=\"#466365\" font-size=\"11\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Reader difficulty</text><path d=\"M354 111 L365 111\" fill=\"none\" stroke=\"#466365\" stroke-width=\"1.5\"/><path d=\"M365 111 l-7 -4 l0 8 z\" fill=\"#466365\" /><rect x=\"368\" y=\"64\" width=\"160\" height=\"93\" rx=\"7\" fill=\"#dce2c8\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"378\" y=\"86\" fill=\"#466365\" font-size=\"10\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">03</text><text x=\"378\" y=\"111\" fill=\"#2f2235\" font-size=\"14\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Criterion</text><text x=\"378\" y=\"136\" fill=\"#466365\" font-size=\"11\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Why it matters</text><path d=\"M530 111 L541 111\" fill=\"none\" stroke=\"#466365\" stroke-width=\"1.5\"/><path d=\"M541 111 l-7 -4 l0 8 z\" fill=\"#466365\" /><rect x=\"544\" y=\"64\" width=\"160\" height=\"93\" rx=\"7\" fill=\"#a8dcd1\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"554\" y=\"86\" fill=\"#466365\" font-size=\"10\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">04</text><text x=\"554\" y=\"111\" fill=\"#2f2235\" font-size=\"14\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Next step</text><text x=\"554\" y=\"136\" fill=\"#466365\" font-size=\"11\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Question or suggestion</text></svg>",
+            "caption": "Useful feedback points to an observable feature, describes its effect on a reader, and proposes a specific revision direction."
+          },
+          "questions": [
+            {
+              "id": "05.1-q1",
+              "prompt": "What is a strong action item?",
+              "answer": "Alex: run the three defined input checks and share the results before next meeting",
+              "choices": [
+                "Someone should test more",
+                "Alex: run the three defined input checks and share the results before next meeting",
+                "Try to make the app better"
+              ],
+              "hint": "Apply the principle explained in this subchapter. Identify what the reader needs and what the evidence actually supports.",
+              "explanation": "The owner, task, evidence and deadline are clear."
+            },
+            {
+              "id": "05.1-q2",
+              "prompt": "Which feedback is most helpful?",
+              "answer": "The second paragraph makes a new claim but supplies no source; add evidence or narrow the claim.",
+              "choices": [
+                "It is awful.",
+                "Everything is perfect.",
+                "The second paragraph makes a new claim but supplies no source; add evidence or narrow the claim."
+              ],
+              "hint": "Apply the principle explained in this subchapter. Identify what the reader needs and what the evidence actually supports.",
+              "explanation": "Specific criterion-based feedback supports revision."
+            },
+            {
+              "id": "05.1-q3",
+              "prompt": "Should all peer suggestions be accepted automatically?",
+              "answer": "No; evaluate them against purpose, evidence and assignment requirements",
+              "choices": [
+                "Yes",
+                "No; evaluate them against purpose, evidence and assignment requirements"
+              ],
+              "hint": "Apply the principle explained in this subchapter. Identify what the reader needs and what the evidence actually supports.",
+              "explanation": "Peer review is collaborative learning, not surrender of judgment."
+            },
+            {
+              "id": "05.1-practice",
+              "prompt": "Use the Peer Review Lab to select appropriate feedback on original sample snippets. Then draft one agenda and three action items for a fictional project meeting; every action should have an owner, deliverable and time.",
+              "answer": "Self-assessment checklist: Feedback cites a specific issue. · Action items have owner, output and deadline. · My critique preserves the original author’s responsibility.",
+              "hint": "Comment on the artifact, not the writer. · Distinguish decision, discussion and follow-up. · Make action items independently checkable.",
+              "explanation": "Complete the original practice task in your own words; use the checklist to review evidence and identify a next revision. This is not an assessed course submission.",
+              "mode": "self"
+            }
+          ]
+        },
+        {
+          "id": "05.2",
+          "title": "Revision, editing & proofreading",
+          "goal": "Use a multi-pass revision workflow rather than repairing disconnected sentences.",
+          "blocks": [
+            {
+              "heading": "Revision is structural",
+              "text": "First evaluate purpose, claim, evidence and organization. Reverse-outline paragraphs and check whether the reader can follow the central idea. Add missing reasoning, rearrange sections and remove unsupported claims. Fixing grammar first can waste time if entire sections need rewriting."
+            },
+            {
+              "heading": "Editing is sentence-level",
+              "text": "After structure, improve clarity, precision and flow. Check subject-verb agreement, pronoun references, parallel construction, punctuation, fragments and run-ons. Technical writing should keep notation, units, terminology and tense consistent."
+            },
+            {
+              "heading": "Proofreading is final verification",
+              "text": "Read slowly for typos and formatting. Check citations against reference entries, confirm every figure and table is referenced, verify numerical values against source data, inspect links and compare the submitted file with requirements. Read aloud or use text-to-speech for awkwardness."
+            },
+            {
+              "heading": "Maintain a revision log",
+              "text": "Record what changed and why, especially when responding to peer feedback. Test the revised artifact with the intended reader or against a relevant rubric. A polished surface is not proof of correctness."
+            }
+          ],
+          "example": {
+            "prompt": "Original revision",
+            "solution": "Draft: “The benchmark was successful. It is 30% faster.” First check what metric and baseline justify the claim. Then restructure: “On the single synthetic workload, the measured runtime declined from 100 to 70 ms. Further trials are needed to assess whether the improvement generalizes.” Only after that, proofread the numbers and label."
+          },
+          "trap": "Check common pitfalls: made at least one substantive revision. · My numbers, terms and sources are consistent. · recorded why the major changes were necessary.",
+          "review": "Revise claims and structure first, edit sentences second, and proofread citations, figures and quantities last. Log changes and retest comprehension.",
+          "connection": "Feedback from the preceding lesson is converted into a revision process; those changes provide evidence for the capstone reflection.",
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 276\" role=\"img\" aria-label=\"Three revision passes\"><title>Three revision passes</title><rect x=\"1\" y=\"1\" width=\"718\" height=\"274\" rx=\"7\" fill=\"#fffdf6\" stroke=\"#cbd1c2\" stroke-width=\"1.3\"/><text x=\"24\" y=\"30\" fill=\"#2f2235\" font-size=\"17\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Three revision passes</text><rect x=\"48\" y=\"49\" width=\"624\" height=\"39\" rx=\"7\" fill=\"#a8dcd1\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"60\" y=\"64\" fill=\"#2f2235\" font-size=\"13\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Revision</text><text x=\"60\" y=\"79\" fill=\"#466365\" font-size=\"11\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Purpose · claims · evidence</text><rect x=\"105\" y=\"97\" width=\"510\" height=\"39\" rx=\"7\" fill=\"#dce2c8\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"117\" y=\"112\" fill=\"#2f2235\" font-size=\"13\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Editing</text><text x=\"117\" y=\"127\" fill=\"#466365\" font-size=\"11\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Sentences · flow · notation</text><rect x=\"162\" y=\"145\" width=\"396\" height=\"39\" rx=\"7\" fill=\"#a8dcd1\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"174\" y=\"160\" fill=\"#2f2235\" font-size=\"13\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Proofreading</text><text x=\"174\" y=\"175\" fill=\"#466365\" font-size=\"11\" font-weight=\"400\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">Citations · values · links</text></svg>",
+            "caption": "Start with high-impact structural changes. Correcting grammar first can waste time if the argument itself needs rewriting."
+          },
+          "questions": [
+            {
+              "id": "05.2-q1",
+              "prompt": "Which issue belongs in the first revision pass?",
+              "answer": "A central claim lacks supporting evidence",
+              "choices": [
+                "A misplaced comma",
+                "A central claim lacks supporting evidence",
+                "A missing period"
+              ],
+              "hint": "Apply the principle explained in this subchapter. Identify what the reader needs and what the evidence actually supports.",
+              "explanation": "Fix the document’s reasoning and structure before polishing sentences."
+            },
+            {
+              "id": "05.2-q2",
+              "prompt": "Which is parallel?",
+              "answer": "Collect data, analyze results, and write a report",
+              "choices": [
+                "Collecting data, analyze results, and a report",
+                "Collect data, analyze results, and write a report",
+                "Data collection, analyze and wrote"
+              ],
+              "hint": "Apply the principle explained in this subchapter. Identify what the reader needs and what the evidence actually supports.",
+              "explanation": "Each list item begins with the same grammatical form."
+            },
+            {
+              "id": "05.2-q3",
+              "prompt": "Proofreading a figure includes…",
+              "answer": "checking data, units, labels and citation against the source",
+              "choices": [
+                "checking data, units, labels and citation against the source",
+                "changing every color",
+                "removing uncertainty statements"
+              ],
+              "hint": "Apply the principle explained in this subchapter. Identify what the reader needs and what the evidence actually supports.",
+              "explanation": "A figure is part of the argument and needs verification."
+            },
+            {
+              "id": "05.2-practice",
+              "prompt": "Revisit one practice draft from this course. Use a first pass for logic and structure, a second for clarity and a final pass for punctuation, citations and numbers. Record the three most meaningful changes and why they improve the reader’s interpretation.",
+              "answer": "Self-assessment checklist: I made at least one substantive revision. · My numbers, terms and sources are consistent. · I recorded why the major changes were necessary.",
+              "hint": "Find unsupported claims before grammar. · Check parallel lists for matching grammatical form. · Recalculate every numeric comparison.",
+              "explanation": "Complete the original practice task in your own words; use the checklist to review evidence and identify a next revision. This is not an assessed course submission.",
+              "mode": "self"
+            }
+          ]
+        },
+        {
+          "id": "05.3",
+          "title": "Reflection & capstone communication portfolio",
+          "goal": "Demonstrate transferable skills through an original practice project and self-assessment.",
+          "blocks": [
+            {
+              "heading": "Select a narrow communication problem",
+              "text": "Choose a math or computer science topic you can explain and investigate without relying on private materials. Examples include algorithm scaling, numerical precision, accessible software, or the distinction between correlation and causation. Define one audience and one clear question."
+            },
+            {
+              "heading": "Build an integrated portfolio",
+              "text": "Create an original source ledger, a critical source review, a short technical explanation or recommendation memo, a chart or diagram with caption, and a timed spoken presentation. Keep each artifact focused on the same central question but adapt the genre and audience. Work from verifiable facts; explicitly label invented data."
+            },
+            {
+              "heading": "Reflect on choices",
+              "text": "Reflection is analysis of your own decisions, not a diary entry. State what you attempted, what feedback or evidence you obtained, what you changed, and why that change improved the artifact. Identify one skill that transfers to a different context and one goal for future work."
+            },
+            {
+              "heading": "Evaluate your outcome",
+              "text": "Use the self-assessment rubric: audience/purpose, evidence and integrity, structure, clarity, visual/oral accessibility, and revision/collaboration. Rate carefully, cite concrete evidence and plan the next revision. The practice score is not the instructor’s grade; actual assignments and permitted tools may differ."
+            }
+          ],
+          "example": {
+            "prompt": "Original capstone plan",
+            "solution": "Topic: understanding the effects of input size on a simple search algorithm. Source ledger: one textbook or official educational source, one relevant expert reading. Deliverables: one-page original explanation, original example chart explicitly labelled synthetic or a verified measurement, and a 3-minute oral explanation. Evaluate with a reader’s unassisted understanding and revise."
+          },
+          "trap": "Check common pitfalls: completed a source ledger with traceable references. · created and revised my own written, visual and oral artifacts. · My rubric ratings are backed by concrete evidence.",
+          "review": "Integrate research, explanation, visualization, delivery and independent revision into your own practice portfolio. Rate yourself with evidence rather than appearance.",
+          "connection": "The capstone draws from all five chapters: audience and structure, research and argument, professional documents, visuals and speech, collaboration and revision.",
+          "figure": {
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 268\" role=\"img\" aria-label=\"An integrated portfolio\"><title>An integrated portfolio</title><rect x=\"1\" y=\"1\" width=\"718\" height=\"266\" rx=\"7\" fill=\"#fffdf6\" stroke=\"#cbd1c2\" stroke-width=\"1.3\"/><text x=\"24\" y=\"30\" fill=\"#2f2235\" font-size=\"17\" font-weight=\"700\" text-anchor=\"start\" font-family=\"system-ui,sans-serif\">An integrated portfolio</text><rect x=\"271\" y=\"119\" width=\"178\" height=\"52\" rx=\"7\" fill=\"#dce2c8\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"360\" y=\"150\" fill=\"#2f2235\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,sans-serif\">Original portfolio</text><line x1=\"360\" y1=\"146\" x2=\"106\" y2=\"87\" stroke=\"#466365\" stroke-dasharray=\"3 4\"/><rect x=\"20\" y=\"65\" width=\"172\" height=\"44\" rx=\"7\" fill=\"#a8dcd1\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"106\" y=\"91\" fill=\"#2f2235\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,sans-serif\">Source ledger</text><line x1=\"360\" y1=\"146\" x2=\"106\" y2=\"206\" stroke=\"#466365\" stroke-dasharray=\"3 4\"/><rect x=\"20\" y=\"184\" width=\"172\" height=\"44\" rx=\"7\" fill=\"#a8dcd1\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"106\" y=\"210\" fill=\"#2f2235\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,sans-serif\">Technical memo</text><line x1=\"360\" y1=\"146\" x2=\"614\" y2=\"87\" stroke=\"#466365\" stroke-dasharray=\"3 4\"/><rect x=\"528\" y=\"65\" width=\"172\" height=\"44\" rx=\"7\" fill=\"#a8dcd1\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"614\" y=\"91\" fill=\"#2f2235\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,sans-serif\">Visual &amp; caption</text><line x1=\"360\" y1=\"146\" x2=\"614\" y2=\"206\" stroke=\"#466365\" stroke-dasharray=\"3 4\"/><rect x=\"528\" y=\"184\" width=\"172\" height=\"44\" rx=\"7\" fill=\"#a8dcd1\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"614\" y=\"210\" fill=\"#2f2235\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,sans-serif\">Timed talk</text><line x1=\"360\" y1=\"146\" x2=\"357\" y2=\"227\" stroke=\"#466365\" stroke-dasharray=\"3 4\"/><rect x=\"271\" y=\"205\" width=\"172\" height=\"44\" rx=\"7\" fill=\"#a8dcd1\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"357\" y=\"231\" fill=\"#2f2235\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,sans-serif\">Revision log</text><rect x=\"271\" y=\"119\" width=\"178\" height=\"52\" rx=\"7\" fill=\"#dce2c8\" stroke=\"#466365\" stroke-width=\"1.3\"/><text x=\"360\" y=\"150\" fill=\"#2f2235\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"system-ui,sans-serif\">Original portfolio</text></svg>",
+            "caption": "One narrow question links all artifacts. The capstone verifies that the learner can explain and revise their own evidence-based work."
+          },
+          "questions": [
+            {
+              "id": "05.3-q1",
+              "prompt": "What makes a reflection analytically useful?",
+              "answer": "A decision, evidence of its effect, revision and next goal",
+              "choices": [
+                "A list of feelings without specifics",
+                "A decision, evidence of its effect, revision and next goal",
+                "A copied example"
+              ],
+              "hint": "Apply the principle explained in this subchapter. Identify what the reader needs and what the evidence actually supports.",
+              "explanation": "Reflection connects process and evidence to improvement."
+            },
+            {
+              "id": "05.3-q2",
+              "prompt": "Should the practice rubric be assumed to match the Winter 2027 grading rubric?",
+              "answer": "No; the instructor’s actual outline and rubric govern",
+              "choices": [
+                "Yes",
+                "No; the instructor’s actual outline and rubric govern"
+              ],
+              "hint": "Apply the principle explained in this subchapter. Identify what the reader needs and what the evidence actually supports.",
+              "explanation": "The official term-specific assessment remains unverified."
+            },
+            {
+              "id": "05.3-q3",
+              "prompt": "A communication portfolio is strong when…",
+              "answer": "the creator can explain, verify and revise its claims for intended readers",
+              "choices": [
+                "it has many glossy pages regardless of content",
+                "the creator can explain, verify and revise its claims for intended readers",
+                "it contains someone else’s finished text"
+              ],
+              "hint": "Apply the principle explained in this subchapter. Identify what the reader needs and what the evidence actually supports.",
+              "explanation": "Transferable communication relies on understanding, ownership, and audience outcomes."
+            },
+            {
+              "id": "05.3-practice",
+              "prompt": "Use the Capstone Studio to define your own practice topic, set the audience and evidence plan, and check deliverables as you complete them independently. Save a brief reflection about your process. This is preparation, not an actual course assignment.",
+              "answer": "Self-assessment checklist: I completed a source ledger with traceable references. · I created and revised my own written, visual and oral artifacts. · My rubric ratings are backed by concrete evidence.",
+              "hint": "Choose a topic you can defend without a script. · Do not treat example data as real evidence. · Use revision notes to support self-assessment.",
+              "explanation": "Complete the original practice task in your own words; use the checklist to review evidence and identify a next revision. This is not an assessed course submission.",
+              "mode": "self"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Official ENGL 119 teaching portal",
+      "url": "https://uwaterloo.ca/english-teaching-portal/engl-119",
+      "note": "Confirms the course title, academic and workplace communication scope, and written/oral work for Mathematics and CS students."
+    },
+    {
+      "title": "Winter 2022 · Van de Kemp",
+      "url": "https://uwaterloo.ca/english/undergraduate-studies/english-syllabus-archive/119-w22-van-kemp",
+      "note": "Past examples: critical reading and review, research, professional communication, group speaking and peer review."
+    },
+    {
+      "title": "Winter 2022 · Hancock",
+      "url": "https://uwaterloo.ca/english/undergraduate-studies/english-syllabus-archive/119-w22-hancock",
+      "note": "Past examples: writing for multiple audiences, visual communication, research synthesis, posters and public presentations."
+    },
+    {
+      "title": "Winter 2018 · Jonahs",
+      "url": "https://uwaterloo.ca/english/english-course-list/english-syllabus-archive/119-w18-jonahs",
+      "note": "Past examples: rhetorical analysis, readability, workplace documents, proposals and oral presentation."
+    },
+    {
+      "title": "Writing and Communication Centre resources",
+      "url": "https://uwaterloo.ca/writing-and-communication-centre/wcc-resources",
+      "note": "Further study in writing, speaking, drafting, revision, citations and source integration."
+    },
+    {
+      "title": "Paraphrase",
+      "url": "https://uwaterloo.ca/writing-and-communication-centre/paraphrase",
+      "note": "Strategies for accurate source integration and independent expression."
+    },
+    {
+      "title": "Citation styles and guides",
+      "url": "https://uwaterloo.ca/writing-and-communication-centre/citation-styles-and-guides",
+      "note": "Choose the style required by your instructor or discipline."
+    },
+    {
+      "title": "Writing and Communication Centre workshops",
+      "url": "https://uwaterloo.ca/writing-and-communication-centre/writing-and-communication-centre-workshops",
+      "note": "Optional self-directed workshops and practice in academic communication."
+    },
+    {
+      "title": "Reviewing written work",
+      "url": "https://uwaterloo.ca/academic-integrity/integrity-students/reviewing-written-work",
+      "note": "University guidance on supporting the writing process while maintaining authorship."
+    },
+    {
+      "title": "Writing and Communication Centre",
+      "url": "https://uwaterloo.ca/writing-and-communication-centre",
+      "note": "Get feedback on your own writing and presentations."
+    },
+    {
+      "title": "Provenance & external data",
+      "note": "No large data repositories or databases were downloaded. The guide uses original, fictional scenarios and synthetic benchmark numbers (clearly labelled), independently authored lessons, and the public Waterloo catalogue, archived syllabi and Writing and Communication Centre sources listed above. The course remains independent; the live Winter 2027 rubric was not verified."
+    }
+  ]
+}
