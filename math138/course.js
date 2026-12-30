@@ -371,7 +371,7 @@ L("8.1","Parametric and vector curves","Understand motion, tangents, and paramet
 window.RESOURCES=[
  {title:"University course description (official archived calendar)",url:"https://ucalendar.uwaterloo.ca/2324/COURSE/course-MATH.html",note:"Historical course scope; search the page for MATH 138."},
  {title:"Waterloo Senate curriculum revision, May 2024",url:"https://uwaterloo.ca/secretariat/sites/default/files/uploads/documents/suc-2024-05-14-agenda-package-open.pdf#page=58",note:"Proposed Fall 2025 revision adds Taylor polynomials/theorem/Big-O and removes parametric curves from the core."},
- {title:"Stephen New · MATH 138 Fall 2024 outline",url:"https://www.math.uwaterloo.ca/~snew/math138-2024-F/Outline/MATH138-Outline-F24.pdf",note:"Historical eight-chapter scope. Do not assume the assessment scheme applies in Winter 2027."},
+ {title:"Stephen New · MATH 138 Fall 2024 course archive",url:"https://www.math.uwaterloo.ca/~snew/MATH138/index.html",note:"Historical course archive with lecture notes and assessments. Do not assume the assessment scheme applies in Winter 2027."},
  {title:"Stephen New · MATH 138 lecture notes and exercise index",url:"https://www.math.uwaterloo.ca/~snew/MATH138/Notes/index.html",note:"Go to the original site for notes, exercises and solutions."},
  {title:"Barbara Forrest · Waterloo Calculus 2 lecture index",url:"https://www.math.uwaterloo.ca/~baforres/UCM138/Lectures/BarbsM138Lectures.html",note:"Video and course-note links for personal learning, subject to the authors' terms."},
  {title:"OpenStax · Calculus Volume 2",url:"https://openstax.org/books/calculus-volume-2/pages/preface",note:"Open textbook with supplementary explanation and exercises."},
