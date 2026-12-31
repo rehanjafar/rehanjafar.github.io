@@ -1,7 +1,36 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#466365"><meta name="description" content="Independent Waterloo course study workspace with detailed lessons, interactive figures and practice."><title>Study workspace</title><link rel="stylesheet" href="../study/study.css?v=unified3"><script defer src="./figures.js?v=unified1"></script><script defer src="../study/study.js?v=unified3"></script></head>
-<body data-course="engl119"><a class="skip-link" href="#reading">Skip to course content</a>
-<header class="topbar"><a class="brand" href="#overview" aria-label="Course overview"><div><b>Study workspace</b><span id="course-label">ENGL 119</span></div></a><div class="top-crumb"><span id="chapter-label">Course</span><div class="top-progress"><span id="progress-text"></span><span class="progress-track"><i id="progress-fill"></i></span></div></div><nav class="top-actions" aria-label="Workspace controls"><a href="#review" class="top-link">Review</a><button id="theme-toggle" class="icon-btn" aria-label="Switch to dark mode" title="Theme">◐</button><button id="figure-toggle" aria-controls="figure-panel" aria-expanded="true" class="outline-btn">Hide figures</button><button id="menu-trigger" class="menu-btn" aria-expanded="false" aria-controls="course-menu" aria-label="Open course contents" title="Courses & contents"><span class="pancake" aria-hidden="true"><i></i><i></i><i></i></span><span class="menu-label">Contents</span></button></nav></header>
-<div class="workspace-grid"><main id="reading" aria-label="Course reading" tabindex="-1"><p class="loading">Loading course…</p></main><aside id="figure-panel" aria-label="Interactive figure panel" aria-hidden="false"><header class="figure-header"><div><span class="eyebrow">INTERACTIVE FIGURES</span><h2 id="figure-chapter">Choose a chapter</h2></div><button id="figure-close" class="icon-btn" aria-label="Collapse interactive figures">×</button></header><label for="figure-select" class="figure-choice">Figure<select id="figure-select"><option>Loading…</option></select></label><p id="figure-caption" class="figure-caption"></p><div id="figure-body"></div><div class="figure-foot"><span class="status-dot"></span> Your selected figure remains open as you scroll.</div></aside></div>
-<button id="figure-dock-toggle" class="figure-dock-toggle" hidden aria-label="Open interactive figures">↗ Interactive figures</button>
-<div id="menu-shade" hidden></div><aside id="course-menu" hidden aria-label="Course selector and table of contents"><div class="menu-head"><div><span class="eyebrow">FIVE COURSES</span><h2>Table of contents</h2></div><button id="menu-close" class="close-menu icon-btn" aria-label="Close contents">×</button></div><nav id="quick-switch" aria-label="Quick course switch"></nav><div id="course-list"></div><div class="menu-foot">Choose a course, open its dropdown, and jump directly to a section.</div></aside>
-<footer class="site-footer">Independent study material · Not affiliated with the University of Waterloo · <a href="#sources">Sources & references</a></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ENGL 119 study workspace</title>
+<meta name="description" content="Independent ENGL 119 lessons with interactive figures, worked examples and printable practice.">
+<meta name="theme-color" content="#fbfcf8">
+<script>try{if(JSON.parse(localStorage.getItem("study-workspace-ui-v2")||"{}").theme==="dark")document.documentElement.dataset.theme="dark"}catch{}</script>
+<link rel="preload" href="../study/fonts/stix-two-text-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../study/study.css">
+<script defer src="./figures.js"></script>
+<script defer src="../study/figures-next.js"></script>
+<script defer src="../study/study.js"></script>
+</head>
+<body data-course="engl119" class="no-pane">
+<a class="skip" href="#reading">Skip to the lesson</a>
+<header class="topbar">
+<a class="bar-course" href="#overview">ENGL 119</a><span class="bar-where" id="where"></span>
+<div class="bar-tools">
+<button class="bar-btn" id="pane-btn" aria-controls="pane" aria-expanded="true" title="Interactive figure"><svg viewBox="0 0 20 20" aria-hidden="true"><rect class="slab" x="12" y="3.5" width="5.5" height="13"/><rect x="2.5" y="3.5" width="15" height="13" rx="1.5"/><path d="M12 3.5v13"/></svg><span class="sr">Interactive figure pane</span></button>
+<button class="bar-btn" id="theme-btn" title="Light or dark"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><span class="sr">Dark mode</span></button>
+<button class="bar-btn" id="menu-btn" aria-controls="menu" aria-expanded="false" title="Courses and contents"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg><span class="sr">Courses and contents</span></button>
+</div>
+</header>
+<nav id="menu" aria-label="Courses and contents" hidden></nav>
+<div class="desk">
+<main id="reading" tabindex="-1"></main>
+<aside id="pane" aria-labelledby="fig-title" hidden>
+<div id="grip" role="separator" tabindex="0" aria-label="Resize figure pane" aria-orientation="vertical"></div>
+<div class="pane-head"><h2 id="fig-title"></h2><button class="bar-btn" id="pane-x" title="Close figure"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg><span class="sr">Close figure pane</span></button></div>
+<div id="stage"></div>
+</aside>
+</div>
+<footer class="foot">Independent study material. Not affiliated with the University of Waterloo. <a href="#sources">Sources</a></footer>
+</body>
+</html>
