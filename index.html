@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rehan Jafar — Software Engineering | Waterloo CS</title>
 <meta name="description" content="University of Waterloo Computer Science co-op student seeking Summer 2027 software engineering internships. Developer tools, desktop applications and scientific computing.">
-<link rel="stylesheet" href="/professional/professional.css">
+<link rel="stylesheet" href="/professional/professional.css?v=portfolio-20261231">
 <link rel="icon" href="/folio-media/mark.svg">
 </head>
 <body id="top">
@@ -14,7 +14,7 @@
 <div class="profile">
 <h1>Rehan Jafar</h1>
 <p class="degree">Computer Science, Co-op<br>University of Waterloo · Class of 2031</p>
-<p>I build developer tools and simulations. I’m looking for a <strong>Summer 2027 software engineering internship</strong>.</p>
+<p>My interests are scientific computing, developer tools and local-first software. I’m looking for a <strong>Summer 2027 software engineering internship</strong>.</p>
 <nav aria-label="Professional links"><a class="resume" href="/professional/resume.pdf">Résumé ↗</a><a href="https://github.com/rehanjafar">GitHub ↗</a><a href="https://www.linkedin.com/in/rehan-jafar">LinkedIn ↗</a></nav>
 <a class="mail" href="mailto:rjafar@uwaterloo.ca">rjafar@uwaterloo.ca</a>
 </div>
@@ -24,66 +24,68 @@
 <section id="work">
 <h2>Selected projects</h2>
 <article>
-<div><h3><a href="https://github.com/rehanjafar/motion-injection/releases/tag/v0.3.1">Ghost Transit</a></h3><small>Electron · JavaScript · Python</small>
-<p>I extended Ghost, an open-source iPhone location simulator, so developers can replay bus trips with timed stops and scheduled departures. I verified movement and restoration on an iPhone. Version 0.3.0 passed 159 automated tests.</p>
-<nav><a href="https://github.com/rehanjafar/motion-injection/releases/tag/v0.3.1">macOS release ↗</a><a href="https://github.com/rehanjafar/motion-injection">Source ↗</a><a href="https://github.com/rehanjafar/motion-injection#readme">Test notes ↗</a></nav></div>
-<a class="art" href="/professional/folio-media/transit.webp" aria-label="Enlarge Ghost Transit image"><img fetchpriority="high" src="/professional/folio-media/transit.webp" alt="Ghost Transit route editor and map"></a>
+<div><h3><a href="/professional/work/pedot-multiphysics/">PEDOT Multiphysics</a></h3><small>Python · NumPy · SciPy</small>
+<p>A computational research project exploring how electrical driving conditions affect stochastic conductive-polymer growth, morphology and bridging between electrodes. The field-coupled lattice solver combines drift, diffusion and irreversible attachment, recalculating the electric field as geometry changes.</p><p class="project-detail">Seeded ensembles, bridge summaries and checkpoint replay support comparisons between simulation runs. Numerical checks include a fixed-strip convergence benchmark. The public 3D gallery is illustrative extrusion; physical calibration and experimental validation remain outstanding.</p>
+<nav><a href="/professional/work/pedot-multiphysics/">Research notes ↗</a><a href="https://github.com/rehanjafar/pedot-multiphysics">Source ↗</a><a href="https://github.com/rehanjafar/pedot-multiphysics/blob/main/docs/VERIFICATION_RESULTS.md">Verification ↗</a></nav></div>
+<figure class="project-art"><a class="art" href="/professional/folio-media/growth-small.webp" aria-label="Enlarge PEDOT Multiphysics image"><img loading="lazy" src="/professional/folio-media/growth-small.webp" alt="Simulated deposits at steps 0, 120, 260 and 400, seed 42"></a><figcaption>Seeded simulation deposition sequence</figcaption></figure>
 </article>
 <article>
 <div><h3><a href="/professional/work/waterloo-safari-reader/">Waterloo LEARN Reader</a></h3><small>Python · JavaScript · FastMCP</small>
-<p>I built a Safari extension and local MCP server that let tools read course deadlines without receiving session cookies. Document extraction runs in isolation with a 4 MiB file limit.</p>
+<p>An experimental Safari extension and local MCP server that expose selected LEARN course information to tools without exporting browser session cookies. Requests use a restricted read allowlist through an authenticated loopback broker.</p><p class="project-detail">Version 0.3.0 verified pairing, reconnect and repeated reads on the original Mac. Documents are extracted in isolation with a 4 MiB input limit and bounded processing; Windows host validation remains outstanding.</p>
 <nav><a href="/professional/work/waterloo-safari-reader/">Case study ↗</a><a href="https://github.com/rehanjafar/waterloo-safari-mcp">Source ↗</a></nav></div>
-<a class="art" href="/folio-media/waterloo-safari-reader.svg" aria-label="Enlarge Waterloo LEARN Reader image"><img loading="lazy" src="/folio-media/waterloo-safari-reader.svg" alt="The browser retains the session; the broker returns selected course information."></a>
+<figure class="project-art"><a class="art" href="/professional/folio-media/learn-boundary.svg" aria-label="Enlarge Waterloo LEARN Reader image"><img loading="lazy" src="/professional/folio-media/learn-boundary.svg" alt="The browser retains the session; the broker returns selected course information."></a><figcaption>Read boundary · schematic</figcaption></figure>
 </article>
 <article>
-<div><h3><a href="/professional/work/pedot-multiphysics/">PEDOT Multiphysics</a></h3><small>Python · NumPy · SciPy</small>
-<p>I model how conductive polymer branches grow between electrodes. The solver recalculates the electric field as the branches grow. I checked grid convergence. The model remains uncalibrated.</p>
-<nav><a href="/professional/work/pedot-multiphysics/">Research notes ↗</a><a href="https://github.com/rehanjafar/pedot-multiphysics">Source ↗</a><a href="https://github.com/rehanjafar/pedot-multiphysics/blob/main/docs/VERIFICATION_RESULTS.md">Verification ↗</a></nav></div>
-<a class="art" href="/professional/folio-media/growth-small.webp" aria-label="Enlarge PEDOT Multiphysics image"><img loading="lazy" src="/professional/folio-media/growth-small.webp" alt="Simulated deposits at steps 0, 120, 260 and 400, seed 42"></a>
+<div><h3><a href="https://github.com/rehanjafar/motion-injection/releases/tag/v0.3.1">Ghost Transit</a></h3><small>Electron · JavaScript · Python</small>
+<p>A desktop route-testing extension of the open-source Ghost simulator. It supports mapped car, walking and bus journeys with configurable stop waits, speeds, pause/resume and scheduled departures.</p><p class="project-detail">Version 0.3.0 passed 159 automated tests; movement and restoration over USB were verified on one iPhone for v0.2.1. The v0.3.1 Apple Silicon release repairs local signing but is not notarized.</p>
+<nav><a href="https://github.com/rehanjafar/motion-injection/releases/tag/v0.3.1">macOS release ↗</a><a href="https://github.com/rehanjafar/motion-injection">Source ↗</a><a href="https://github.com/rehanjafar/motion-injection/blob/main/docs/transit-validation.md">Test notes ↗</a></nav></div>
+<figure class="project-art"><a class="art" href="/professional/folio-media/transit.webp" aria-label="Enlarge Ghost Transit image"><img fetchpriority="high" src="/professional/folio-media/transit.webp" alt="Ghost Transit route editor and map"></a><figcaption>Actual route editor capture</figcaption></figure>
 </article>
 </section>
 <section id="about"><h2>Research &amp; awards</h2>
-<h3>Space Settlement Contest · Grand Prize</h3>
-<p>I sized solar arrays and calculated thermal budgets for Project Saoirse, our 11-person team’s entry. We won the 2026 grand prize from 4,920 entries across 31 countries. I presented our work to 300+ people at the International Space Development Conference.</p>
-<nav><a href="https://settlement.nss.org/Contest/Results/2026/Project-Saoirse.pdf">Report ↗</a><a href="https://settlement.nss.org/Contest/Results/2026/">Results ↗</a></nav>
-<h3>Samsung Solve for Tomorrow</h3>
-<p>My independent polymer simulation placed third nationally and won Fan Favourite. Together the awards brought my school $15,000 in technology vouchers.</p>
-<a href="https://news.samsung.com/ca/samsung-canada-announces-winners-of-the-2025-2026-solve-for-tomorrow-contest">Announcement ↗</a>
+<h3>Samsung Solve for Tomorrow · Third Place &amp; Fan Favourite</h3>
+<small>2025–26 · Central Peel Secondary School</small>
+<p>My independent polymer growth simulation placed third nationally and won Fan Favourite in Samsung’s Solve for Tomorrow. The two awards totaled $15,000 in Samsung technology.</p>
+<nav><a href="https://news.samsung.com/ca/samsung-canada-announces-winners-of-the-2025-2026-solve-for-tomorrow-contest">Official announcement ↗</a><a href="/professional/work/pedot-multiphysics/">Related research notes ↗</a></nav>
+<h3>2026 Space Settlement Contest · Grand Prize</h3>
+<small>Project Saoirse · Central Peel Secondary School</small>
+<p>I worked on power and thermal design for the team that won the 2026 Space Settlement Contest Grand Prize, selected from 4,920 entries across 31 countries.</p>
+<nav><a href="https://settlement.nss.org/Contest/Results/2026/Project-Saoirse.pdf">Report ↗</a><a href="https://settlement.nss.org/Contest/Results/2026/">Official results ↗</a></nav>
 </section>
 <section id="lab"><h2>More engineering work</h2>
 <article>
 <div><h3><a href="/professional/work/wasp-workspaces/">Wasp Workspaces</a></h3><small>TypeScript · PostgreSQL · Prisma</small>
-<p>I added shared workspaces to a Wasp app. Queued jobs recheck access before reading data and publishing results, so a revoked membership takes effect mid-task.</p>
+<p>A reference application extending Open SaaS with role-scoped shared projects, files and invitations. Background jobs use durable request identifiers, bounded retries and lease ownership.</p><p class="project-detail">The worker checks membership before loading protected data and before publication under a shared workspace lock. Revocation cancels or prevents publication and refunds quota; a provider call already in progress may finish. Eight queue integration cases and a migration rehearsal are documented.</p>
 <nav><a href="/professional/work/wasp-workspaces/">Case study ↗</a><a href="https://github.com/rehanjafar/multi-tenancy-privileged-wasp">Source ↗</a></nav></div>
-<a class="art" href="/folio-media/wasp-workspaces.svg" aria-label="Enlarge Wasp Workspaces image"><img loading="lazy" src="/folio-media/wasp-workspaces.svg" alt="The worker rechecks membership at both data access and publication, not just at enqueue."></a>
+<figure class="project-art"><a class="art" href="/professional/folio-media/workspace-gates.svg" aria-label="Enlarge Wasp Workspaces image"><img loading="lazy" src="/professional/folio-media/workspace-gates.svg" alt="The worker rechecks membership at both data access and publication, not just at enqueue."></a><figcaption>Queue authorization · schematic</figcaption></figure>
 </article>
 <article>
 <div><h3><a href="/professional/work/local-engineer/">Local Engineer</a></h3><small>Python · Git · Ollama</small>
-<p>I built a local coding agent that runs against a pinned commit in a disposable checkout. It returns a patch for review and leaves the working tree untouched.</p>
+<p>A Python 3.11+ CLI for local coding workflows with Git and Ollama. Tasks run against a scoped snapshot pinned to a commit, in disposable staging rather than the user's working tree.</p><p class="project-detail">Patches are checked with git apply --check and returned for explicit review. Bounded repair, SHA-256 run manifests and a seven-task evaluation harness make changes traceable. The mock benchmark is synthetic, not a measured model-performance claim.</p>
 <nav><a href="/professional/work/local-engineer/">Case study ↗</a><a href="https://github.com/rehanjafar/local-engineer">Source ↗</a></nav></div>
-<a class="art" href="/folio-media/local-engineer.svg" aria-label="Enlarge Local Engineer image"><img loading="lazy" src="/folio-media/local-engineer.svg" alt="Illustrated job lifecycle. The review step sits outside the worker’s disposable checkout."></a>
+<figure class="project-art"><a class="art" href="/folio-media/local-engineer.svg" aria-label="Enlarge Local Engineer image"><img loading="lazy" src="/folio-media/local-engineer.svg" alt="Illustrated job lifecycle. The review step sits outside the worker’s disposable checkout."></a><figcaption>Review workflow · schematic</figcaption></figure>
 </article>
 <article>
 <div><h3><a href="/professional/work/iris/">Iris</a></h3><small>Figma · Team prototype</small>
-<p>Our team built a Figma plugin that assembles multi-page designs while you watch. The resulting layers stay editable.</p>
+<p>A team-built Figma plugin prototype that generates coordinated multi-page designs as native editable layers. Fourteen selectable templates each produce three matching pages.</p><p class="project-detail">A flat node document with stable identifiers supports differential updates and animated cursor actions. The public 57-second demo records the editable templates; optional AI-assisted editing and voice remain prototype features.</p>
 <nav><a href="/professional/work/iris/">Case study ↗</a><a href="https://github.com/Festyve/iris">Source ↗</a><a href="https://github.com/Festyve/iris/blob/main/docs/media/iris-templates-demo.mp4">Demo ↗</a></nav></div>
-<a class="art" href="/professional/folio-media/iris-demo.webp" aria-label="Enlarge Iris image"><img loading="lazy" src="/professional/folio-media/iris-demo.webp" alt="Frame from the team demo showing three editable layouts in Figma"></a>
+<figure class="project-art"><a class="art" href="/professional/folio-media/iris-demo.webp" aria-label="Enlarge Iris image"><img loading="lazy" src="/professional/folio-media/iris-demo.webp" alt="Frame from the team demo showing three editable layouts in Figma"></a><figcaption>Frame from the team’s real demo</figcaption></figure>
 </article>
 <article>
 <div><h3><a href="/professional/work/access-relay/">Access Relay</a></h3><small>JavaScript · Docker</small>
-<p>I built a route approval demo for a fictional venue. A new incident invalidates an earlier approval before the outdated route can be published.</p>
+<p>A fictional venue route-approval prototype that hides affected directions while a newly reported incident awaits verification. Coordinators review incident revisions before routes can be published.</p><p class="project-detail">A newer report invalidates an outdated approval, and volunteers cannot publish directly. The local rehearsal exercises the workflow; it does not establish accessibility of real venues.</p>
 <nav><a href="/professional/work/access-relay/">Case study ↗</a><a href="https://github.com/rehanjafar/access-relay">Source ↗</a></nav></div>
-<a class="art" href="/folio-media/access-relay.svg" aria-label="Enlarge Access Relay image"><img loading="lazy" src="/folio-media/access-relay.svg" alt="A fictional incident moves from reported to verified before a route is published."></a>
+<figure class="project-art"><a class="art" href="/professional/folio-media/access-route.svg" aria-label="Enlarge Access Relay image"><img loading="lazy" src="/professional/folio-media/access-route.svg" alt="A fictional incident moves from reported to verified before a route is published."></a><figcaption>Incident revision · schematic</figcaption></figure>
 </article>
 <article>
 <div><h3><a href="/professional/work/window-test/">Window Test</a></h3><small>JavaScript</small>
-<p>I compare two versions of a notice using scripted answers about deadlines and exceptions. This is a test fixture for evaluating copy, not a reader study.</p>
+<p>A deterministic comparison fixture for two versions of a fictional notice. Three scenarios ask about the required action, deadline and exceptions, comparing scripted responses and supporting quoted evidence with an answer key.</p><p class="project-detail">The built-in sample improves from 5 of 9 to 9 of 9 fields; this result applies only to that replay. Optional model-based evaluations use synthetic respondents, not human participants or a comprehension study.</p>
 <nav><a href="/professional/work/window-test/">Case study ↗</a><a href="https://github.com/rehanjafar/window-test">Source ↗</a></nav></div>
-<a class="art" href="/folio-media/window-test.svg" aria-label="Enlarge Window Test image"><img loading="lazy" src="/folio-media/window-test.svg" alt="The same scenarios and answer key are used to compare both drafts."></a>
+<figure class="project-art"><a class="art" href="/professional/folio-media/notice-comparison.svg" aria-label="Enlarge Window Test image"><img loading="lazy" src="/professional/folio-media/notice-comparison.svg" alt="The same scenarios and answer key are used to compare both drafts."></a><figcaption>Notice comparison · schematic</figcaption></figure>
 </article>
 </section>
 <footer id="contact"><h2>Currently</h2>
-<p>I’m working on visual speech recognition, local coding agents and permissions for background jobs.</p>
+<p>My current interests include computational modeling, local-first coding workflows, and interactive interfaces.</p>
 <nav><a href="mailto:rjafar@uwaterloo.ca">Email me ↗</a><a href="/professional/resume.pdf">Résumé ↗</a><a href="#top">Back to top ↑</a></nav>
 <nav class="side"><a href="/professional/work/after-the-rain/">Koi study</a><a href="/commits/">Commit Reef</a><a href="https://x.com/rehanjfr">X ↗</a></nav></footer>
 </main>

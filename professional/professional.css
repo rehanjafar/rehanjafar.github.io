@@ -58,3 +58,10 @@ dialog::backdrop{background:#101926bf}
 dialog img{max-height:70svh;object-fit:contain}
 dialog p{margin-bottom:0}
 dialog button{display:block;margin:0 0 14px auto;background:none;font:inherit;color:var(--blue);border:0;cursor:pointer}
+
+/* Detailed portfolio cards: retain the same understated editorial layout. */
+.project-detail{font-size:14px;line-height:1.66;color:#455061;margin-top:-5px}
+.project-art{min-width:0;align-self:start;margin-top:5px}
+.project-art .art{display:block}
+.project-art figcaption{display:block;font-size:11px;line-height:1.4;color:#58657a;margin:8px 0 0;overflow-wrap:anywhere}
+@media(max-width:600px){.project-art{max-width:400px}.project-detail{font-size:15px;line-height:1.6}}
