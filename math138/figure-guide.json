@@ -2,14 +2,14 @@
   "1": {
     "derivative": {
       "goal": "Distinguish the average slope of a secant from the local slope of a tangent.",
-      "try": "Select x², x₀=1. Predict the secant slope with h=0.5, then shrink h to 0.05. Select e^(x²), x₀=0.5.",
-      "observe": "For x² the slope is 2+h: 2.5 then 2.05; the tangent is 2. For e^(x²) at x₀=0.5 the derivative is e^0.25 ≈ 1.284.",
+      "try": "Choose x², x₀=1. Predict the secant slopes at h=0.5 and h=0.05; then choose e^(x²), still at x₀=1. Predict its tangent slope before reading the displayed value.",
+      "observe": "For x² the secant slopes are 2.5 then 2.05, tending to 2. For e^(x²) the tangent is 2e≈5.436564, not e≈2.718282.",
       "why": "A derivative is the limit of a difference quotient; the inner derivative 2x multiplies the outer exponential in the chain rule."
     },
     "riemann": {
       "goal": "Build signed area as a limit of actual rectangles.",
-      "try": "Select x², a=0, b=2; predict relative sizes of Right and Left for 8 rectangles. Switch to Midpoint and double the rectangle count.",
-      "observe": "Right = 3.1875, left = 2.1875, exact 8/3; midpoint = 2.65625. Increasing n refines all three estimates here.",
+      "try": "Choose x², a=0, b=2; predict Right/Left for eight rectangles, then Midpoint. Next choose x−1, a=0,b=2, two rectangles, and test the three sampling rules.",
+      "observe": "For x², Right=3.1875, Left=2.1875 and Midpoint=2.65625; exact=8/3. For x−1, Left=−1, Right=1 and Midpoint=0; the exact signed integral is 0 even though geometric area is 1.",
       "why": "Each term is height × width; changing sample points changes the finite sum, not the limiting integral."
     },
     "accum": {
@@ -41,7 +41,7 @@
     "trig": {
       "goal": "Use parity to choose a substitution factor.",
       "try": "Set sin exponent 3, cos exponent 2; predict the reserved factor. Then both exponents 2.",
-      "observe": "For 3,2 use u=cos x, area 2/15; for 2,2 use half-angle identities, area π/16.",
+      "observe": "For sin exponent 3, cos exponent 2 use u=cos x, giving exact area 2/15. For exponents 2,2 use half-angle identities: exact area π/16 over the first quadrant. The panel displays numerical estimates of these values.",
       "why": "An odd power supplies the derivative factor while paired powers turn into polynomials; even powers require identities."
     },
     "trigsub": {
@@ -66,7 +66,7 @@
   "3": {
     "quadrature": {
       "goal": "Compare three numerical estimates using the exact same grid.",
-      "try": "Choose x², upper endpoint 2, pairs=1. Toggle all overlays; then pairs=2.",
+      "try": "Choose x², upper endpoint 2, pairs=1. Select each overlay in turn (Midpoint, Trapezoid, Simpson); then set pairs=2.",
       "observe": "At n=2, M=2.5, T=3, Simpson=8/3. Midpoint and trapezoid errors become one quarter when n doubles.",
       "why": "Convexity governs midpoint/trapezoid bias; Simpson integrates a quadratic exactly."
     },
@@ -106,8 +106,8 @@
   "5": {
     "ode": {
       "goal": "Read both growth and decay directions, and reproduce two Euler steps.",
-      "try": "Set equation y′=y−2, y(0)=3, end time 1, steps 2. Then select y′=2−y with the same settings.",
-      "observe": "Growth Euler y(1)=4.25 vs exact 2+e≈4.718; decay Euler y(1)=2.25 vs exact 2+1/e≈2.368.",
+      "try": "Select y′=y−2, y(0)=3, end time 1, steps 2. Then select y′=2−y with the same settings. For separation (lesson 5.2), choose y′=y and y(0)=1 with the same end time and steps.",
+      "observe": "Growth-away Euler y(1)=4.25 vs 2+e≈4.718; decay-toward Euler y(1)=2.25 vs 2+1/e≈2.368. For y′=y with initial 1 the Euler steps are 1.5, 2.25; exact endpoint is e≈2.718.",
       "why": "A sign change in the rate flips stability; each Euler step uses the updated slope."
     },
     "linear-ode": {
@@ -145,22 +145,22 @@
     "ratio": {
       "goal": "Read the threshold for ratio/root tests and their inconclusive boundary.",
       "try": "Select kⁿ/n!, k=3; switch to n!/kⁿ. Then select nth-root family at k=1.",
-      "observe": "First ratios 3/(n+1)→0; second ratios grow without bound. Third root →1, inconclusive by this test.",
+      "observe": "For k=3 the successive ratios of kⁿ/n! tend to zero; those of n!/kⁿ grow without bound. In the root family k=1, term index 20 displays 20/21≈0.952381 but the limit is 1 (test inconclusive).",
       "why": "Test the limit, not the current value or a finite graph."
     }
   },
   "7": {
     "power": {
       "goal": "Identify radius and distinguish the two endpoints.",
-      "try": "Select harmonic coefficients, center 0; move x between −1,0.5,1,1.2.",
-      "observe": "At −1 conditional; at 0.5 absolute; at 1 harmonic divergence; outside at 1.2 divergence.",
+      "try": "Select harmonic coefficients, center 0; move x to −1,0.5,1,1.2. Shift center a to 1; classify x=0,1,2 before reading the panel.",
+      "observe": "At center 0: −1 conditional, 0.5 absolute, 1 divergent, 1.2 divergent. At center 1: x=0 conditional (left endpoint), x=1 absolute (center), x=2 divergent (right endpoint).",
       "why": "Test endpoints separately even though both are the same distance from the center."
     },
     "taylor": {
       "goal": "Distinguish actual approximation error from a guaranteed bound.",
-      "try": "Choose cos x, degree 2 then 3 at x=1. Then select degree 4.",
-      "observe": "Degree 2 and 3 both yield 1/2, but the degree-3 bound is 1/24. Degree 4 yields 13/24≈0.541667.",
-      "why": "A zero coefficient may permit a stronger remainder bound without changing the polynomial; a bound need not equal the actual error."
+      "try": "Choose cos x, order 2 then 3 at x=1; select order 4. For the binomial lesson choose √(1+x), x=0.6, orders 2 then 3; then x=1.2.",
+      "observe": "For cosine, order 2 and order 3 both give 1/2 but the order-3 bound is 1/24; order 4 gives 13/24. For the square root, P₂(0.6)=1.255 and P₃(0.6)=1.2685. At x=1.2 the binomial series is outside radius 1 although every finite polynomial is defined.",
+      "why": "Matching more derivatives can improve a bound even if the polynomial is unchanged. The square-root lab shows numerical error only, not a guaranteed Lagrange bound. Finite approximation is not proof of convergence."
     }
   },
   "8": {

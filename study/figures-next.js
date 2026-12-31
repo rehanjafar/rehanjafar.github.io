@@ -85,8 +85,34 @@ function riemann(host,{state,save,still}){
 
 /* ── MATH 136: a matrix you can hold ── */
 const PRE={identity:[1,0,0,1],rotate:[0,1,-1,0],shear:[1,0,1,1],scale:[2,0,0,.5],reflect:[0,1,1,0],flatten:[1,.5,2,1]};
+// The matrix boxes display canonical finite decimal entries. Evaluate those
+// decimals exactly (including exponent notation) so a small nonzero determinant
+// or a floating-product cancellation cannot be mislabeled as singular.
+function decimal(v){const[m,e="0"]=String(v).split("e"),[whole,fraction=""]=m.split(".");return{n:BigInt(whole+fraction),e:Number(e)-fraction.length}}
+function matrixExact(s){
+ const values=["p","q","r","t","x","y"].map(k=>decimal(s[k])),power=Math.min(...values.map(v=>v.e));
+ const [P,Q,R,T,X,Y]=values.map(v=>v.n*10n**BigInt(v.e-power));
+ return{det:P*T-Q*R,norm2:P*P+Q*Q+R*R+T*T,ax:P*X+R*Y,ay:Q*X+T*Y,power:2*power};
+}
+const absBig=n=>n<0n?-n:n;
+function exactDisplay(n,power){
+ if(n===0n)return "0";
+ const sign=n<0n?"−":"";
+ let digits=String(absBig(n));const zeros=digits.match(/0+$/)?.[0].length||0;
+ if(zeros){digits=digits.slice(0,-zeros);power+=zeros}
+ const at=digits.length+power,e=at-1;
+ if(digits.length<=9&&e>=-5&&e<=5){
+  return sign+(at<=0?"0."+"0".repeat(-at)+digits:at>=digits.length?digits+"0".repeat(at-digits.length):digits.slice(0,at)+"."+digits.slice(at));
+ }
+ // Keep a readable number without ever rounding a nonzero determinant to 0.
+ // The approximate marker distinguishes a shortened display from exact decimals.
+ const compact=digits.slice(0,7),sup="⁰¹²³⁴⁵⁶⁷⁸⁹";
+ return(digits.length>7?"≈ ":"")+sign+compact[0]+(compact.length>1?"."+compact.slice(1):"")+" × 10"+String(e).replace(/[-0-9]/g,c=>c==="-"?"⁻":sup[+c]);
+}
+const matrixValue=v=>minus(String(v));
 function matrix(host,{state,save,still}){
- const s={p:2.5,q:0,r:1,t:2,x:-1,y:1,...state}; // columns (p,q) and (r,t); input (x,y)
+ const s={p:2.5,q:0,r:1,t:2,x:-1,y:1}; // columns (p,q) and (r,t); input (x,y)
+ for(const k of Object.keys(s))if(Number.isFinite(state?.[k])&&Math.abs(state[k])<=9)s[k]=state[k];
  host.innerHTML=`<div class="view"></div><div class="knob-row" style="grid-template-columns:auto auto 1fr;margin-top:10px;gap:16px"><span class="lbl">A =</span><div class="matrix" style="grid-template-columns:4.4rem 4.4rem;gap:5px;padding:5px 11px">${[["p","row 1, column 1"],["r","row 1, column 2"],["q","row 2, column 1"],["t","row 2, column 2"]].map(([k,l])=>`<input type="number" step="0.1" data-k="${k}" aria-label="Entry ${l}">`).join("")}</div><dl style="margin:0"><dt class="lbl" style="font-size:.8125rem">Determinant</dt><dd data-r="det" style="font:600 1.3125rem/1.3 var(--read)"></dd></dl></div>
  <p class="tell" data-r="tell" aria-live="polite" style="margin-top:10px"></p><h4>Start from</h4><div class="acts" style="margin-top:4px">${[["identity","Identity"],["rotate","Quarter turn"],["shear","Shear"],["scale","Stretch"],["reflect","Reflection"],["flatten","Flatten"]].map(([k,t])=>`<button type="button" class="quiet" data-p="${k}">${t}</button>`).join("")}</div>`;
  const $=q=>host.querySelector(q),view=$(".view"),svg=el("svg",{class:"canvas",role:"group","aria-label":"Plane transformed by the matrix. Drag the arrow tips."},view);const defs=el("defs",{},svg);for(const[i,c]of[["ink","--ink"],["line","--line"],["move","--move"]]){const m=el("marker",{id:"mx-"+i,viewBox:"0 0 8 8",refX:7,refY:4,markerWidth:7,markerHeight:7,orient:"auto-start-reverse"},defs);el("path",{d:"M0 0L8 4L0 8Z",style:`fill:var(${c})`},m)}
@@ -97,12 +123,18 @@ function matrix(host,{state,save,still}){
  const hx=mk("Input vector x","x","y"),h1=mk("First column, image of e1","p","q"),h2=mk("Second column, image of e2","r","t");
  function base(){const H=W*.84;at(svg,{viewBox:`0 0 ${W} ${H}`,height:H});at(cr,{width:W,height:H});gG.replaceChildren();for(let i=-5;i<=5;i++){el("line",{class:i?"grid":"axis",x1:X(i),x2:X(i),y1:0,y2:H},gG);el("line",{class:i?"grid":"axis",x1:0,x2:W,y1:Y(i),y2:Y(i)},gG)}}
  const line=(l,x,y)=>at(l,{x1:X(0),y1:Y(0),x2:X(x),y2:Y(y),visibility:Math.hypot(x,y)<.05?"hidden":"visible"});
- function draw(keep){const{p,q,r,t,x,y}=s,det=p*t-q*r,mx=p*x+r*y,my=q*x+t*y;gT.replaceChildren();const st="stroke:var(--line);stroke-width:.9;opacity:.45";for(let i=-6;i<=6;i++){el("line",{x1:X(i*p-9*r),y1:Y(i*q-9*t),x2:X(i*p+9*r),y2:Y(i*q+9*t),style:st},gT);el("line",{x1:X(i*r-9*p),y1:Y(i*t-9*q),x2:X(i*r+9*p),y2:Y(i*t+9*q),style:st},gT)}
-  at(sq,{d:`M${X(0)} ${Y(0)}L${X(p)} ${Y(q)}L${X(p+r)} ${Y(q+t)}L${X(r)} ${Y(t)}Z`});line(c1,p,q);line(c2,r,t);line(vx,x,y);line(ax,mx,my);h1.put(X(p),Y(q));h2.put(X(r),Y(t));hx.put(X(x),Y(y));h1.say(`(${short(p)}, ${short(q)})`);h2.say(`(${short(r)}, ${short(t)})`);hx.say(`(${short(x)}, ${short(y)})`);
+ function draw(keep){const{p,q,r,t,x,y}=s,mx=p*x+r*y,my=q*x+t*y;gT.replaceChildren();const st="stroke:var(--line);stroke-width:.9;opacity:.45";for(let i=-6;i<=6;i++){el("line",{x1:X(i*p-9*r),y1:Y(i*q-9*t),x2:X(i*p+9*r),y2:Y(i*q+9*t),style:st},gT);el("line",{x1:X(i*r-9*p),y1:Y(i*t-9*q),x2:X(i*r+9*p),y2:Y(i*t+9*q),style:st},gT)}
+  at(sq,{d:`M${X(0)} ${Y(0)}L${X(p)} ${Y(q)}L${X(p+r)} ${Y(q+t)}L${X(r)} ${Y(t)}Z`});line(c1,p,q);line(c2,r,t);line(vx,x,y);line(ax,mx,my);h1.put(X(p),Y(q));h2.put(X(r),Y(t));hx.put(X(x),Y(y));h1.say(`(${matrixValue(p)}, ${matrixValue(q)})`);h2.say(`(${matrixValue(r)}, ${matrixValue(t)})`);hx.say(`(${matrixValue(x)}, ${matrixValue(y)})`);
   [[p,q],[r,t],[x,y],[mx,my]].forEach(([a,b],i)=>at(tx[i],{x:clamp(X(a)+12,4,W-34),y:clamp(Y(b)-10-(i===3?6:0),16,W*.84-6)}));
-  host.querySelectorAll("[data-k]").forEach(e=>{if(document.activeElement!==e)e.value=+s[e.dataset.k].toFixed(2)});$("[data-r=det]").textContent=short(det);
-  $("[data-r=tell]").innerHTML=`${Math.abs(det)<.005?"The plane is <b>flattened</b>: the columns are dependent, so different inputs share an output.":det<0?`The unit square now has area <b>${short(-det)}</b> and is flipped over.`:`The unit square now has area <b>${short(det)}</b>.`}<br><i>A</i><b>x</b> = ${short(x)}(${short(p)}, ${short(q)}) + ${short(y)}(${short(r)}, ${short(t)}) = <b>(${short(mx)}, ${short(my)})</b>`;if(keep)save(s)}
- let stop=()=>{};const api={set(o){stop();const f={...s};stop=tween(0,1,520,still,k=>{for(const i in o)s[i]=f[i]+(o[i]-f[i])*k;draw(k===1)})}};
+  host.querySelectorAll("[data-k]").forEach(e=>{if(document.activeElement!==e)e.value=String(s[e.dataset.k])});
+  const d=matrixExact(s),a=absBig(d.det),area=exactDisplay(a,d.power),nearSingular=a>0n&&100n*a<d.norm2;
+  $("[data-r=det]").textContent=exactDisplay(d.det,d.power);
+  // Exact zero alone determines dependence. The scale-invariant ratio of
+  // area to sum of squared entries indicates a *numerical* warning, not rank.
+  const status=d.det===0n?"The displayed decimal entries give <b>det A = 0</b>. The plane collapses to a line or point: the columns are dependent, and different inputs can share an output.":
+   `The image of the unit square has area <b>${area}</b>${d.det<0n?" and its orientation is reversed":""}. The columns are independent because det A ≠ 0.${nearSingular?" <b>Nearly singular numerically:</b> the area is less than 1% of the sum of squared entries. The plot can look flat, but the matrix is still invertible.":""}`;
+  $("[data-r=tell]").innerHTML=`${status}<br><i>A</i><b>x</b> = ${matrixValue(x)}(${matrixValue(p)}, ${matrixValue(q)}) + ${matrixValue(y)}(${matrixValue(r)}, ${matrixValue(t)}) = <b>(${exactDisplay(d.ax,d.power)}, ${exactDisplay(d.ay,d.power)})</b>`;if(keep)save(s)}
+ let stop=()=>{};const api={set(o){stop();const f={...s};stop=tween(0,1,520,still,k=>{for(const i in o)if(Object.hasOwn(f,i)&&Number.isFinite(o[i])&&Math.abs(o[i])<=9)s[i]=k===1?o[i]:f[i]+(o[i]-f[i])*k;draw(k===1)})}};
  host.addEventListener("input",e=>{const k=e.target.dataset.k,v=parseFloat(e.target.value);if(k&&Number.isFinite(v)&&Math.abs(v)<=9){s[k]=v;draw(true)}});host.addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(b){const[p,q,r,t]=PRE[b.dataset.p];api.set({p,q,r,t,...(s.x||s.y?{}:{x:-1,y:1})})}});
  onWidth(view,w=>{W=w;base();draw()});base();draw();return api}
 
@@ -143,9 +175,52 @@ function memory(host,{state,save}){const s={prog:"swap",i:0,...state};if(!PROG[s
  onWidth(mem,wires);draw();return{set(o){Object.assign(s,o);draw(true)}}}
 
 /* ── STAT 230: area under a normal curve ── */
-function phi(z){const x=Math.abs(z)/Math.SQRT2;if(x>6)return z>0?1:0;let s=x,t=x;for(let n=1;n<200;n++){t*=-x*x/n;const d=t/(2*n+1);s+=d;if(Math.abs(d)<1e-16)break}const e=2/Math.sqrt(Math.PI)*s;return z>=0?(1+e)/2:(1-e)/2}
-function normal(host,{state,save,still}){const s={m:0,sd:1,a:-1,b:1,tail:false,...state};
- host.innerHTML=`<div class="view"></div><dl class="reads"><div><dt data-r="prob-label">P(a &lt; X ≤ b)</dt><dd data-r="p"></dd></div><div><dt>z at a</dt><dd data-r="za"></dd></div><div><dt>z at b</dt><dd data-r="zb"></dd></div></dl><p class="tell" data-r="tell" aria-live="polite"></p>
+// Positive weights avoid cancellation in very small Gaussian tail and interval areas.
+// 16-point Gauss–Legendre quadrature, on short subintervals. The controls give |z| ≤ 24.
+const GN=[.09501250983763744,.2816035507792589,.4580167776572274,.6178762444026438,.755404408355003,.8656312023878318,.9445750230732326,.9894009349916499],
+      GW=[.1894506104550685,.1826034150449236,.16915651939500254,.14959598881657673,.12462897125553387,.09515851168249279,.06225352393864789,.027152459411754095];
+function normalQuad(f,a,b){const h=(b-a)/2,c=a+h;let total=0;for(let i=0;i<GN.length;i++){const d=h*GN[i];total+=GW[i]*(f(c-d)+f(c+d))}return h*total}
+const normalPDF=z=>Math.exp(-z*z/2)/Math.sqrt(2*Math.PI);
+function normalSF(z){
+ if(!Number.isFinite(z)||Math.abs(z)>24)return NaN;
+ if(z<0)return 1-normalSF(-z);
+ if(z===0)return .5;
+ // Q(z)=φ(z)/(1+z) ∫ exp[-z*u/(1+z)-u²/(2*(1+z)²)] du.
+ // With |z| ≤ 24 the omitted kernel integral from u=50 to infinity is < e^-50.
+ const w=1+z,f=u=>Math.exp(-z*u/w-u*u/(2*w*w)),cuts=[0,1,2,4,8,16,32,50];
+ let integral=0;for(let i=0;i<cuts.length-1;i++)integral+=normalQuad(f,cuts[i],cuts[i+1]);
+ return normalPDF(z)*integral/w;
+}
+const normalCDF=z=>normalSF(-z);
+function normalBetween(a,b){
+ // This interactive model is deliberately bounded by its documented controls:
+ // raw endpoints ±10, means ±2, standard deviations at least 0.5 ⇒ |z| ≤ 24.
+ // Reject invalid/out-of-range inputs rather than enter an unbounded loop.
+ if(!Number.isFinite(a)||!Number.isFinite(b)||Math.abs(a)>24||Math.abs(b)>24)return NaN;
+ if(b<=a)return 0;
+ // Integrate the interval directly instead of differencing nearly identical CDF values.
+ const pieces=Math.ceil(b-a);let area=0;
+ for(let i=0;i<pieces;i++)area+=normalQuad(normalPDF,a+(b-a)*i/pieces,a+(b-a)*(i+1)/pieces);
+ return Math.min(1,area); // only protects rounding above the exact upper bound
+}
+function normalRead(p,other=1-p){
+ if(p>0&&p<.00005)return p.toExponential(2);
+ if(other>0&&other<.00005&&p>.99995)return ">0.9999";
+ return p.toFixed(4);
+}
+function normalState(state){
+ // Only accept finite values inside the native control ranges. Work on a
+ // new object: invalid persisted preferences remain untouched until an action.
+ const s={m:0,sd:1,a:-1,b:1,tail:false};
+ for(const [k,lo,hi] of [["m",-2,2],["sd",.5,2],["a",-10,10],["b",-10,10]]){
+  const v=state?.[k];if(Number.isFinite(v)&&v>=lo&&v<=hi)s[k]=v;
+ }
+ if(typeof state?.tail==="boolean")s.tail=state.tail;
+ if(s.a>s.b){if(s.tail)s.b=s.a;else{s.a=-1;s.b=1}}
+ return s;
+}
+function normal(host,{state,save,still}){const s=normalState(state);
+ host.innerHTML=`<div class="view"></div><dl class="reads"><div><dt data-r="prob-label">P(a &lt; X ≤ b)</dt><dd data-r="p"></dd></div><div><dt>z at a (rounded)</dt><dd data-r="za"></dd></div><div><dt>z at b (rounded)</dt><dd data-r="zb"></dd></div></dl><p class="tell" data-r="tell" aria-live="polite"></p>
  <div class="knobs"><div class="knob-row"><label for="nm-m">Mean μ</label><input type="range" id="nm-m" min="-2" max="2" step="0.1"><output data-r="m"></output></div><div class="knob-row"><label for="nm-s">Std dev σ</label><input type="range" id="nm-s" min="0.5" max="2" step="0.05"><output data-r="sd"></output></div><div class="knob-row pair"><label for="nm-a">a =</label><input type="number" id="nm-a" step="0.1"><label for="nm-b">b =</label><input type="number" id="nm-b" step="0.1"></div></div>
  <h4>Intervals worth knowing</h4><div class="acts" style="margin-top:4px">${[1,2,3].map(k=>`<button type="button" class="quiet" data-k="${k}">μ ± ${k>1?k:""}σ</button>`).join("")}<button type="button" class="quiet" data-k="1.96">Middle 95%</button><button type="button" class="quiet" data-k="tail" aria-pressed="false">Right tail</button></div>`;
  const $=q=>host.querySelector(q),R=k=>$(`[data-r=${k}]`),view=$(".view"),svg=el("svg",{class:"canvas",role:"group","aria-label":"Normal density with a shaded interval. Drag a and b."},view),g=el("g",{},svg),area=el("path",{class:"slice"},svg),cv=el("path",{class:"curve"},svg),mid=el("line",{class:"grid",style:"stroke:var(--line);stroke-dasharray:3 4"},svg),tp=el("text",{class:"lab","text-anchor":"middle",style:"font-style:normal;pointer-events:none"},svg);
@@ -153,11 +228,11 @@ function normal(host,{state,save,still}){const s={m:0,sd:1,a:-1,b:1,tail:false,.
  const A=v=>{s.a=clamp(+v.toFixed(2),-10,s.tail?10:s.b);draw(true)},B=v=>{s.b=clamp(+v.toFixed(2),s.a,10);draw(true)};const ha=handle(svg,{label:"Lower bound a",move:x=>A(iv(x)),key:(d,u,m)=>A(s.a+(d||u)*.05*m),value:()=>s.a}),hb=handle(svg,{label:"Upper bound b",move:x=>B(iv(x)),key:(d,u,m)=>B(s.b+(d||u)*.05*m),value:()=>s.b});
  function base(){at(svg,{viewBox:`0 0 ${W} ${H}`,height:H});g.replaceChildren();for(let x=Math.ceil(lo);x<=hi;x++){el("line",{class:"grid",x1:X(x),x2:X(x),y1:8,y2:H-30},g);if(!(x%2)){const t=el("text",{x:X(x),y:H-6,"text-anchor":"middle"},g);t.textContent=minus(x)}}el("line",{class:"axis",x1:8,x2:W-8,y1:Y(0),y2:Y(0)},g)}
  function draw(keep){const nextLo=Math.floor(Math.min(-6,s.m-4*s.sd,s.a,s.tail?s.a:s.b)),nextHi=Math.ceil(Math.max(6,s.m+4*s.sd,s.a,s.tail?s.a:s.b));if(nextLo!==lo||nextHi!==hi){lo=nextLo;hi=nextHi;base()}const path=(a,b)=>{let d="";const n=160;for(let i=0;i<=n;i++){const x=a+(b-a)*i/n;d+=(i?"L":"M")+X(x).toFixed(1)+" "+Y(f(x)).toFixed(1)}return d};const right=s.tail?hi:s.b;cv.setAttribute("d",path(lo,hi));area.setAttribute("d",path(s.a,right)+`L${X(right)} ${Y(0)}L${X(s.a)} ${Y(0)}Z`);at(mid,{x1:X(s.m),x2:X(s.m),y1:Y(f(s.m)),y2:Y(0)});
-  const za=(s.a-s.m)/s.sd,zb=(s.b-s.m)/s.sd,p=(s.tail?1:phi(zb))-phi(za);R("prob-label").textContent=s.tail?"P(X > a)":"P(a < X ≤ b)";R("p").textContent=p.toFixed(4);R("za").textContent=num(za,2);R("zb").textContent=s.tail?"∞":num(zb,2);const c=clamp(s.m,s.a,right);at(tp,{x:X(c),y:Y(f(c)/2.6)});tp.textContent=right-s.a>1.3*(p>.2?1:9)?(p*100).toFixed(1)+"%":"";
-  R("tell").innerHTML=s.tail?`1 − Φ(${num(za,2)}) = ${p.toFixed(4)}. The shaded tail continues beyond the plot.`:`Φ(${num(zb,2)}) − Φ(${num(za,2)}) = ${phi(zb).toFixed(4)} − ${phi(za).toFixed(4)}. Outside the interval: <b>${(1-p).toFixed(4)}</b>.`;ha.put(X(s.a),Y(0));hb.put(X(s.b),Y(0));ha.say("a = "+short(s.a),-10,10);hb.say("b = "+short(s.b),-10,10);const upper=svg.querySelectorAll(".handle")[1];upper.style.display=s.tail?"none":"";upper.setAttribute("aria-hidden",String(s.tail));upper.setAttribute("tabindex",s.tail?"-1":"0");$("[data-k=tail]").setAttribute("aria-pressed",String(s.tail));$("#nm-b").disabled=s.tail;
+  const za=(s.a-s.m)/s.sd,zb=(s.b-s.m)/s.sd,p=s.tail?normalSF(za):normalBetween(za,zb),outside=s.tail?normalCDF(za):Math.min(1,normalCDF(za)+normalSF(zb));R("prob-label").textContent=s.tail?"P(X > a)":"P(a < X ≤ b)";R("p").textContent=normalRead(p,outside);R("za").textContent=num(za,2);R("zb").textContent=s.tail?"∞":num(zb,2);const c=clamp(s.m,s.a,right);at(tp,{x:X(c),y:Y(f(c)/2.6)});tp.textContent=right-s.a>1.3*(p>.2?1:9)?(p>0&&p<.0005?p.toExponential(2)+" probability":(p*100).toFixed(1)+"%"):"";
+  R("tell").innerHTML=s.tail?`1 − Φ(z_a) = ${normalRead(p,outside)}. The shown z-score is rounded; the shaded tail continues beyond the plot. Other tail: <b>${normalRead(outside,p)}</b>.`:`Φ(z_b) − Φ(z_a) = ${normalRead(p,outside)} (evaluated directly at the unrounded z-scores). Outside the interval: <b>${normalRead(outside,p)}</b>.`;ha.put(X(s.a),Y(0));hb.put(X(s.b),Y(0));ha.say("a = "+short(s.a),-10,10);hb.say("b = "+short(s.b),-10,10);const upper=svg.querySelectorAll(".handle")[1];upper.style.display=s.tail?"none":"";upper.setAttribute("aria-hidden",String(s.tail));upper.setAttribute("tabindex",s.tail?"-1":"0");$("[data-k=tail]").setAttribute("aria-pressed",String(s.tail));$("#nm-b").disabled=s.tail;
   $("#nm-m").value=s.m;$("#nm-s").value=s.sd;R("m").textContent=short(s.m);R("sd").textContent=short(s.sd);for(const k of"ab"){const e=$("#nm-"+k);if(document.activeElement!==e)e.value=(s.tail&&k==="b")?"":s[k]}if(keep)save(s)}
  $("#nm-m").oninput=e=>{s.m=+e.target.value;draw(true)};$("#nm-s").oninput=e=>{s.sd=+e.target.value;draw(true)};$("#nm-a").oninput=e=>{const v=parseFloat(e.target.value);if(v>=-10&&v<=(s.tail?10:s.b)){s.a=v;draw(true)}};$("#nm-b").oninput=e=>{const v=parseFloat(e.target.value);if(!s.tail&&v<=10&&v>=s.a){s.b=v;draw(true)}};for(const k of"ab")$("#nm-"+k).onchange=e=>e.target.value=s[k];
- let stop=()=>{};const api={set(o){stop();const z={...s};stop=tween(0,1,480,still,k=>{for(const i in o)s[i]=z[i]+(o[i]-z[i])*k;if(k===1)for(const i in o)s[i]=o[i];draw(k===1)})}};
+ let stop=()=>{};const api={set(o){stop();const z={...s},target=normalState({...s,...o});stop=tween(0,1,480,still,k=>{for(const i of ["m","sd","a","b"])s[i]=k===1?target[i]:clamp(z[i]+(target[i]-z[i])*k,i==="sd"?.5:i==="m"?-2:-10,i==="sd"||i==="m"?2:10);s.tail=target.tail;draw(k===1)})}};
  host.addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;const k=b.dataset.k,c=v=>clamp(+v.toFixed(2),-10,10);if(k==="tail"){s.tail=!s.tail;if(s.tail){s.a=c(s.m+1.5*s.sd);s.b=10}else{s.b=Math.max(s.a,c(s.m+3*s.sd))}draw(true)}else{s.tail=false;api.set({a:c(s.m-k*s.sd),b:c(s.m+k*s.sd)})}});
  onWidth(view,w=>{W=w;H=matchMedia("(max-width:859px)").matches?190:clamp(w*.62,210,300);base();draw()});base();draw();return api}
 

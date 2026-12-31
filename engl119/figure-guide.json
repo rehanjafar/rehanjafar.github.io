@@ -45,13 +45,13 @@
     "figure": {
       "goal": "Distinguish changes to visual scale from changes to the underlying measured values.",
       "try": "Set baseline to 200 ms and candidate to 180 ms. Predict the ratios, switch from Zero baseline to Cropped baseline, then change candidate to 220 ms and compare again.",
-      "observe": "At 200/180 the true ratio is 1.11× in both modes; cropped visible heights have a much larger ratio. The 20 ms difference remains. At 220 ms the result is an increase.",
+      "observe": "At 200/180 the true ratio is 1.11× in both modes; the cropped origin 170 ms produces visible heights in ratio 3:1. The 20 ms (10%) reduction remains. At 220 ms the result is a 20 ms (10%) increase.",
       "why": "Changing an axis changes apparent bar length without changing the data. The baseline and relative change must both be explicit."
     },
     "storyboard": {
       "goal": "Balance time spent communicating a result, its evidence and its limitations.",
-      "try": "Predict the existing plan's total time. Add 30 seconds to the evidence segment, check the new total, then reduce the opening by 30. Start and pause a rehearsal.",
-      "observe": "The planned seconds and countdown update; restoring the budget does not hide the newly allocated evidence time.",
+      "try": "With default segments (25,45,65,45 seconds), predict the 180 s total. Move 10 s from opening to evidence (15,45,75,45). If already edited, reset the plan to those values first. Start and pause a rehearsal.",
+      "observe": "The total remains 180 seconds, though evidence receives more time. Start and Pause control the countdown. A timer records duration, not whether someone understood the presentation.",
       "why": "An effective talk allocates its limited duration to reader needs; a timer measures rehearsal duration, not comprehension."
     }
   },
@@ -70,8 +70,8 @@
     },
     "editor": {
       "goal": "Pick a revision that improves clarity while preserving the claim's truth.",
-      "try": "In the first scenario compare universal claims with the option naming the synthetic workload and baseline. On the next scenario compare the direct actor and verb with the nominalized sentence.",
-      "observe": "Feedback explains the specific correction, such as the 100/70 ms measured scope or a direct verb, rather than scoring by brevity.",
+      "try": "Read the fictional runtime source card. Compare universal claims with the bounded median-runtime option. Next, decide why “checked for syntax errors” preserves the action, while “detected syntax errors” would invent a positive finding.",
+      "observe": "Feedback identifies the exact 100/70 ms evidence, the missing wider test, and why a check does not establish that an error was detected.",
       "why": "A precise revision changes expression without adding unsupported facts, and keeps important distinctions even when shortening."
     },
     "capstone": {

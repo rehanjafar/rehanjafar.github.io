@@ -2,7 +2,40 @@
 const fmt=n=>Number.isFinite(n)?(Math.abs(n)>1e8?n.toExponential(3):Number(n.toFixed(5)).toString()):"—";
 const choose=(n,k)=>{if(!Number.isInteger(n)||!Number.isInteger(k)||k<0||n<k)return 0;let r=1;for(let i=1;i<=Math.min(k,n-k);i++)r=r*(n-i+1)/i;return r};
 const fact=n=>{let r=1;for(let i=2;i<=n;i++)r*=i;return r};
-const phi=z=>{const a=Math.abs(z)/Math.sqrt(2),t=1/(1+.3275911*a),erf=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-a*a);return (1+Math.sign(z)*erf)/2};
+// Tail readouts use the same positive-weight Gaussian quadrature as the
+// standard-normal explorer, but retain log-probability for the legacy
+// sliders' wider |z| <= 80 range (where doubles may underflow).
+const GN=[.09501250983763744,.2816035507792589,.4580167776572274,.6178762444026438,.755404408355003,.8656312023878318,.9445750230732326,.9894009349916499],
+      GW=[.1894506104550685,.1826034150449236,.16915651939500254,.14959598881657673,.12462897125553387,.09515851168249279,.06225352393864789,.027152459411754095];
+function normalQuad(f,a,b){const h=(b-a)/2,c=a+h;let t=0;for(let i=0;i<GN.length;i++){const d=h*GN[i];t+=GW[i]*(f(c-d)+f(c+d))}return h*t}
+function logNormalSFPositive(z){
+ if(z===0)return -Math.LN2;
+ // Substitute u=(1+z)(t-z) in ∫_z^∞ φ(t)dt. Work in log space.
+ const w=1+z,f=u=>Math.exp(-z*u/w-u*u/(2*w*w)),cuts=[0,1,2,4,8,16,32,50];
+ let integral=0;for(let i=0;i<cuts.length-1;i++)integral+=normalQuad(f,cuts[i],cuts[i+1]);
+ return -z*z/2-Math.log(2*Math.PI)/2+Math.log(integral)-Math.log(w);
+}
+function logComplement(lp){
+ if(lp===-Infinity)return 0;if(lp===0)return -Infinity;
+ return lp < -Math.LN2 ? Math.log1p(-Math.exp(lp)) : Math.log(-Math.expm1(lp));
+}
+function normalTailLogs(z){
+ const lp=logNormalSFPositive(Math.abs(z)),lc=logComplement(lp);
+ return z<0?[lp,lc]:[lc,lp];
+}
+// Keep the legacy STAT_MATH.phi API available to other course tools.
+const phi=z=>z===Infinity?1:z===-Infinity?0:Math.exp(normalTailLogs(z)[0]);
+function exponentialTailLogs(x,mean){
+ if(x<=0)return [-Infinity,0];
+ const lp=-x/mean;return [logComplement(lp),lp];
+}
+const tinyLog=Math.log(.000005);
+function probabilityText(lp,other){
+ if(lp===-Infinity)return "0";if(other===-Infinity)return "1";
+ if(lp<tinyLog){const l10=lp/Math.LN10;let e=Math.floor(l10),m=10**(l10-e);if(Number(m.toPrecision(3))>=10){m=1;e++}return m.toPrecision(3)+"e"+e}
+ if(other<tinyLog)return ">0.99999";
+ return fmt(Math.exp(lp));
+}
 const randn=()=>Math.sqrt(-2*Math.log(Math.max(1e-15,Math.random())))*Math.cos(2*Math.PI*Math.random());
 const rows=(data)=>'<div class="readout">'+data.map(([a,b])=>'<div>'+a+'<strong>'+b+'</strong></div>').join('')+'</div>';
 const graph=(vals,{labels=[],highlight=()=>false,curve=false,baseline=null,series=null,area=false,description="Probability graph",xmin=0,xmax=vals.length-1}={})=>{
@@ -53,7 +86,7 @@ function distribution(root,kind){let cfg={
  exponential:[C("m","Scale θ (mean)",.5,10,.5,3),C("k","Threshold x",0,40,.5,4)],
  uniform:[C("a","Lower endpoint a",-10,10,.5,0),C("width","Interval width",.5,20,.5,6),C("k","Threshold x",-10,30,.5,3)]
  };
- function mount(type){configure(root,dtypes.find(d=>d[0]===type)[1]+" explorer","Move the parameters and cutoff. The highlighted region represents P(X ≤ cutoff). For unbounded distributions the visible graph truncates negligible tails; probabilities use the model.",cfg[type],(s,a)=>{if(a==='change'&&s.kind!==type){mount(s.kind);return ""}let mu,v,lo=0,hi,pmf,cdf,pdf,cut=s.k,cont=false;
+ function mount(type){configure(root,dtypes.find(d=>d[0]===type)[1]+" explorer","Move the parameters and cutoff. The highlighted region represents P(X ≤ cutoff). For unbounded distributions the visible graph truncates negligible tails; probabilities use the model.",cfg[type],(s,a)=>{if(a==='change'&&s.kind!==type){mount(s.kind);return ""}let mu,v,lo=0,hi,pmf,cdf,pdf,cut=s.k,cont=false,tailLogs=null;
  switch(type){
  case'binomial':mu=s.n*s.p;v=mu*(1-s.p);hi=s.n;pmf=x=>choose(s.n,x)*s.p**x*(1-s.p)**(s.n-x);break;
  case'hyper':{let N=s.N,R=Math.min(s.R,N),n=Math.min(s.n,N);lo=Math.max(0,n-N+R);hi=Math.min(R,n);mu=n*R/N;v=n*R/N*(1-R/N)*(N-n)/(N-1);pmf=x=>choose(R,x)*choose(N-R,n-x)/choose(N,n);break}
@@ -61,11 +94,11 @@ function distribution(root,kind){let cfg={
  case'nb':mu=s.r*(1-s.p)/s.p;v=s.r*(1-s.p)/s.p**2;hi=Math.max(15,Math.ceil(mu+8*Math.sqrt(v)),cut);pmf=x=>choose(x+s.r-1,s.r-1)*s.p**s.r*(1-s.p)**x;break;
  case'poisson':mu=v=s.m;hi=Math.max(15,Math.ceil(mu+9*Math.sqrt(v)),cut);pmf=x=>Math.exp(-mu)*mu**x/fact(x);break;
  case'du':lo=s.a;hi=s.a+s.width;mu=(lo+hi)/2;v=s.width*(s.width+2)/12;pmf=x=>1/(hi-lo+1);break;
- case'normal':cont=true;mu=s.m;v=s.sd**2;lo=Math.min(mu-4*s.sd,cut);hi=Math.max(mu+4*s.sd,cut);pdf=x=>Math.exp(-.5*((x-mu)/s.sd)**2)/(s.sd*Math.sqrt(2*Math.PI));cdf=x=>phi((x-mu)/s.sd);break;
- case'exponential':cont=true;mu=s.m;v=mu**2;hi=Math.max(mu*7,cut);pdf=x=>x<0?0:Math.exp(-x/mu)/mu;cdf=x=>x<0?0:1-Math.exp(-x/mu);break;
+ case'normal':cont=true;mu=s.m;v=s.sd**2;lo=Math.min(mu-4*s.sd,cut);hi=Math.max(mu+4*s.sd,cut);pdf=x=>Math.exp(-.5*((x-mu)/s.sd)**2)/(s.sd*Math.sqrt(2*Math.PI));tailLogs=normalTailLogs((cut-mu)/s.sd);break;
+ case'exponential':cont=true;mu=s.m;v=mu**2;hi=Math.max(mu*7,cut);pdf=x=>x<0?0:Math.exp(-x/mu)/mu;tailLogs=exponentialTailLogs(cut,mu);break;
  case'uniform':cont=true;mu=s.a+s.width/2;v=s.width**2/12;lo=Math.min(s.a,cut);hi=Math.max(s.a+s.width,cut);pdf=x=>x>=s.a&&x<=s.a+s.width?1/s.width:0;cdf=x=>Math.max(0,Math.min(1,(x-s.a)/s.width));break;
  }
- const xs=cont?Array.from({length:121},(_,i)=>lo+(hi-lo)*i/120):Array.from({length:hi-lo+1},(_,i)=>lo+i),vals=xs.map(cont?pdf:pmf);let F=cdf?cdf(cut):xs.reduce((a,x,i)=>a+(x<=cut?vals[i]:0),0);F=Math.max(0,Math.min(1,F));return graph(vals,{labels:xs.map(fmt),highlight:i=>xs[i]<=cut,curve:cont,area:cont,description:"Probability distribution with selected lower tail"})+rows([["Mean",fmt(mu)],["Variance",fmt(v)],["P(X ≤ "+fmt(cut)+")",fmt(F)],["P(X > "+fmt(cut)+")",fmt(1-F)]])+ (type==='hyper'&&(s.R>s.N||s.n>s.N)?'<p>r and n are capped at N to keep the model valid.</p>':'')},[],[{id:"kind",label:"Distribution",v:type,options:dtypes}])}mount(kind)}
+ const xs=cont?Array.from({length:121},(_,i)=>lo+(hi-lo)*i/120):Array.from({length:hi-lo+1},(_,i)=>lo+i),vals=xs.map(cont?pdf:pmf);let F=tailLogs?Math.exp(tailLogs[0]):cdf?cdf(cut):xs.reduce((a,x,i)=>a+(x<=cut?vals[i]:0),0);F=Math.max(0,Math.min(1,F));return graph(vals,{labels:xs.map(fmt),highlight:i=>xs[i]<=cut,curve:cont,area:cont,description:"Probability distribution with selected lower tail"})+rows([["Mean",fmt(mu)],["Variance",fmt(v)],["P(X ≤ "+fmt(cut)+")",tailLogs?probabilityText(tailLogs[0],tailLogs[1]):fmt(F)],["P(X > "+fmt(cut)+")",tailLogs?probabilityText(tailLogs[1],tailLogs[0]):fmt(1-F)]])+(tailLogs?'<p>Readouts are rounded to five decimal places (tiny positive tails use scientific notation). Very small areas may be invisible on the plot.</p>':"")+ (type==='hyper'&&(s.R>s.N||s.n>s.N)?'<p>r and n are capped at N to keep the model valid.</p>':'')},[],[{id:"kind",label:"Distribution",v:type,options:dtypes}])}mount(kind)}
 function joint(root){configure(root,"Joint probability table","Adjust four cell weights. Row and column sums are the marginal probabilities.",[C("a","Weight p(0,0)",0,10,1,1),C("b","Weight p(0,1)",0,10,1,3),C("c","Weight p(1,0)",0,10,1,2),C("d","Weight p(1,1)",0,10,1,4)],s=>{let t=s.a+s.b+s.c+s.d;if(!t)return'<p>Enter a nonzero weight.</p>';let[a,b,c,d]=[s.a,s.b,s.c,s.d].map(x=>x/t);return '<table class="table"><thead><tr><th>X \u005c Y</th><th>0</th><th>1</th><th>Total</th></tr></thead><tbody><tr><th>0</th><td>'+fmt(a)+'</td><td>'+fmt(b)+'</td><td>'+fmt(a+b)+'</td></tr><tr><th>1</th><td>'+fmt(c)+'</td><td>'+fmt(d)+'</td><td>'+fmt(c+d)+'</td></tr><tr><th>Total</th><td>'+fmt(a+c)+'</td><td>'+fmt(b+d)+'</td><td>1</td></tr></tbody></table>'+rows([["E[X]",fmt(c+d)],["E[Y]",fmt(b+d)],["P(X=1 | Y=1)",b+d?fmt(d/(b+d)):"undefined"],["Covariance",fmt(d-(c+d)*(b+d))],["Correlation",fmt((d-(c+d)*(b+d))/Math.sqrt((a+b)*(c+d)*(a+c)*(b+d)))],["Independent?",Math.abs(d-(c+d)*(b+d))<1e-10?"Yes":"No"]])})}
 function multi(root){configure(root,"Three-category trial","Outcome probabilities are normalized from weights. Each trial falls in one category. Explore marginal means and covariance.",[C("n","Trials n",1,30,1,10),C("a","Weight A",0,10,1,2),C("b","Weight B",0,10,1,3),C("c","Weight C",0,10,1,5)],s=>{let t=s.a+s.b+s.c;if(!t)return'<p>Enter a positive weight.</p>';let p=[s.a,s.b,s.c].map(x=>x/t);return graph(p.map(x=>x*s.n),{labels:["A","B","C"]})+rows([["E[A]",fmt(s.n*p[0])],["E[B]",fmt(s.n*p[1])],["E[C]",fmt(s.n*p[2])],["Cov(A,B)",fmt(-s.n*p[0]*p[1])]])})}
 function sum(root){configure(root,"Linear combination machine","Change coefficients, standard deviations and correlation. See the covariance term in the variance of W=aX+bY.",[C("a","Coefficient a",-4,4,.5,2),C("b","Coefficient b",-4,4,.5,-1),C("sx","SD of X",.5,6,.5,2),C("sy","SD of Y",.5,6,.5,3),C("r","Correlation ρ",-1,1,.1,.3)],s=>{let A=s.a**2*s.sx**2,B=s.b**2*s.sy**2,Cv=2*s.a*s.b*s.r*s.sx*s.sy,v=Math.max(0,A+B+Cv);return rows([["a²Var(X)",fmt(A)],["b²Var(Y)",fmt(B)],["2abCov",fmt(Cv)],["Var(W)",fmt(v)],["SD(W)",fmt(Math.sqrt(v))]])+'<div class="formula">'+fmt(A)+' + '+fmt(B)+' + ('+fmt(Cv)+') = '+fmt(v)+'</div>'})}

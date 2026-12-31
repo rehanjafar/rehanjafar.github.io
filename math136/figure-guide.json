@@ -2,8 +2,8 @@
   "0": {
     "proof": {
       "goal": "Distinguish a false implication from a false hypothesis.",
-      "try": "Before clicking, predict the result with P checked and Q unchecked; then check Q.",
-      "observe": "P true/Q false gives false; P true/Q true gives true. The contrapositive agrees in both rows.",
+      "try": "Use the P and Q checkboxes. Predict P true/Q false, then P false/Q false and P true/Q true. Before answering the first integer claim in the carousel, search for a counterexample.",
+      "observe": "Only P true/Q false marks the implication false. The contrapositive agrees in every row. The ordinary integer claims do not require later vector-space definitions.",
       "why": "Only a true hypothesis and false conclusion disproves the implication."
     }
   },
@@ -52,7 +52,7 @@
       "goal": "See how a matrix determines its output.",
       "try": "Set A₁₁=1, A₁₂=1, A₂₁=0, A₂₂=1, input (0,1). Predict Ax, then set A₂₂=0.",
       "observe": "Ax changes from (1,1) to (1,0); determinant changes from 1 to 0.",
-      "why": "The chosen input selects column two. If the columns lie on one line, the map cannot reach every output."
+      "why": "The chosen input selects column two. When both columns lie in the same one-dimensional subspace through zero, the map cannot reach all of ℝ²."
     }
   },
   "4": {
@@ -66,7 +66,7 @@
       "goal": "Reconstruct a vector from coordinates and detect failure of a basis.",
       "try": "Set columns (1,0) and (1,1), coordinates c₁=2,c₂=3. Predict the standard vector and then make column two (2,0).",
       "observe": "The first standard vector is (5,3) and recovered coordinates are (2,3). Once both columns are parallel, recovery is no longer unique.",
-      "why": "A basis both spans and is independent; a nonzero determinant makes coordinates unique."
+      "why": "A basis both spans and is independent, which guarantees a unique representation. In ℝ² a nonzero determinant is an equivalent test (developed in Chapter 5)."
     },
     "row": {
       "goal": "Relate pivots to the dimensions of kernel and image.",
@@ -78,8 +78,8 @@
   "5": {
     "row": {
       "goal": "Follow reversible row operations and distinguish the determinant effect of swaps and scaling.",
-      "try": "Choose Unique, step Next until the pivot entries become 1; predict the next row replacement, then reveal it.",
-      "observe": "The left coefficient block reaches I; the right column gives the unique solution.",
+      "try": "Choose Unique. Hit Next to follow each reversible operation, or RREF to reveal the result. Predict the exact solution. Notice the lab has one constants column, so it solves a system rather than computing a complete inverse.",
+      "observe": "The coefficient block reaches I. The right column is (5/3,2/3,0), which the floating-point display rounds to (1.6667,.6667,0).",
       "why": "Each row operation is reversible; applying the sequence to an identity block rather than a right side would produce an inverse."
     },
     "det": {
@@ -93,7 +93,7 @@
     "eigen": {
       "goal": "Observe how eigenvalues independently govern iteration in an eigenbasis.",
       "try": "Set A=diag(0.5,2), input (2,1), then move iteration k from 0 to 2. Predict the output before moving the slider.",
-      "observe": "The exact Aᵏx value advances (2,1), (1,2), (0.5,4).",
+      "observe": "The Aᵏx readout advances (2,1), (1,2), (0.5,4). Long plotted trajectory arrows are visually rescaled to fit; use the readout for actual coordinates.",
       "why": "The coordinate directions are eigenvectors; each is scaled by its eigenvalue at each step."
     }
   }

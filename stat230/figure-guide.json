@@ -99,7 +99,7 @@
     "joint": {
       "goal": "Marginalize, condition and test independence on a 2×2 joint PMF.",
       "try": "Set all four weights to 1. Next set weights (0,0)=3, (1,1)=3 and leave the off-diagonal weights at 1.",
-      "observe": "Uniform cells: covariance=0, conditional P(X=1|Y=1)=.5. Diagonal emphasis: marginals stay .5, conditional becomes .75, covariance=.125 and correlation=.5.",
+      "observe": "Uniform cells: covariance=0, conditional P(X=1|Y=1)=.5. Diagonal emphasis: marginals stay .5, conditional becomes .75, covariance=.125 and correlation=.5. To test total expectation with unequal group sizes, set weights [[3,1],[1,1]]: column weights are 4/6 and 2/6, conditional means .25 and .50, so E[X]=1/3, not 3/8.",
       "why": "Normalize the joint table then add along each row/column. Conditioning uses only the observed column; equal marginals do not guarantee independence."
     },
     "multinomial": {
@@ -142,20 +142,20 @@
     },
     "dist:exponential": {
       "goal": "Read exponential waiting tails using the mean-scale convention.",
-      "try": "Set mean scale θ=4 and threshold x=4. Then move threshold to 8.",
-      "observe": "P(X>4)=e⁻¹≈.36788 and P(X>8)=e⁻²≈.13534; their ratio equals e⁻¹. Mean is 4 and variance=16.",
+      "try": "Set mean scale θ=4 and threshold x=4. Then move threshold to 8. For an extreme but valid wait model, change θ=.5 and x=40; then set x=0.",
+      "observe": "P(X>4)=e⁻¹≈.36788 and P(X>8)=e⁻²≈.13534; their ratio equals e⁻¹. Mean is 4 and variance=16. At θ=.5 and x=40 the survival is exp(−80)≈1.80e−35, a positive tail despite its invisible shaded area. At x=0, survival is exactly 1 and the lower-tail probability is exactly 0.",
       "why": "For a positive mean scale and nonnegative waiting times, survival is exp(−t/θ). The equal survival ratio demonstrates memorylessness."
     },
     "dist:normal": {
       "goal": "Use threshold, mean and SD to standardize a one-sided probability.",
-      "try": "Set mean μ=0, SD σ=2, threshold x=2. Then increase SD to 4.",
-      "observe": "Initially z=1, lower tail≈.84134; at σ=4 z=.5 and lower tail≈.69146. Both thresholds are 2 raw units above the mean.",
+      "try": "Set mean μ=0, SD σ=2, threshold x=2. Then increase SD to 4. Finally set mean 0, SD 1, threshold x=8, then x=−8.",
+      "observe": "Initially z=1, lower tail≈.84134; at σ=4 z=.5 and lower tail≈.69146. Both thresholds are 2 raw units above the mean. At x=8 with SD 1, P(X>8) is about 6.22e−16, not zero. At x=−8 the equally small positive probability is in the lower tail. The large complementary probability reads >0.99999.",
       "why": "Normal variance is σ² but z=(x−μ)/σ. Widening the distribution moves a fixed raw point closer in standard units."
     },
     "next:normal": {
       "goal": "Connect two movable raw thresholds to z-scores and the central probability.",
-      "try": "Set mean 0, SD 1. Press μ ± σ and then Middle 95%; try the Right tail button with a=1.96.",
-      "observe": "Central ±1σ probability ≈.6827; central ±1.96σ ≈.9500. A right tail above z=1.96 has probability ≈.0250.",
+      "try": "Set mean 0, SD 1. Press μ ± σ and then Middle 95%; press Right tail, which moves a to 1.5σ above the mean, THEN type a=1.96 in the number field. Finally set a=8.",
+      "observe": "Central ±1σ probability ≈.6827; central ±1.96σ ≈.9500. A right tail above z=1.96 has probability ≈.0250. Above z=8 the probability remains positive (about 6.22×10⁻¹⁶); it is shown in scientific notation rather than rounded to zero.",
       "why": "Area between thresholds is Φ(z_b)−Φ(z_a). A right tail is 1−Φ(z_a) and extends past any plotted finite edge."
     },
     "clt": {
