@@ -1,0 +1,168 @@
+{
+  "1": {
+    "coin": {
+      "goal": "Distinguish a modeled probability from a finite-sample frequency.",
+      "try": "Set P(heads)=.60. Predict Heads after 100 tosses, then press Toss 100; repeat Toss 1,000 several times.",
+      "observe": "The expected count for 100 independent tosses is 60, not guaranteed. Observed frequency moves randomly but typically becomes steadier near .60 as trial count increases. Reset and set p=1 for a deterministic contrast.",
+      "why": "Each independent Bernoulli trial has the same p; the long-run frequency estimates p. Finite random samples differ, and the trace is not a promise of monotonic convergence."
+    },
+    "sets": {
+      "goal": "Construct a normalized sample space out of four disjoint cells.",
+      "try": "Set A only=3, A and B=2, B only=4, Neither=1; then double each weight.",
+      "observe": "Probabilities remain .30,.20,.40,.10 because the total weight doubles as well. The union is .90, not 1.10.",
+      "why": "Weights count relative mass; dividing by the total enforces the probability axioms. The diagram labels probabilities, not areas."
+    },
+    "count": {
+      "goal": "Separate order and replacement using one small enumerable case.",
+      "try": "Set available objects=4 and selected positions=2. Imagine letters A,B,C,D, and list the ordered picks starting with A.",
+      "observe": "Ordered/no replacement=12; unordered/no replacement=6; ordered/with replacement=16; unordered/with replacement=10. At r=5 without replacement both counts are zero.",
+      "why": "Without repetition AB and BA represent one unordered set, so divide permutations by 2!. With repetition AA has only one ordering, so dividing n² by 2! would fail."
+    }
+  },
+  "2": {
+    "sets": {
+      "goal": "See why event overlap, disjointness and independence describe different properties.",
+      "try": "Set A only=1, both=1, B only=1, neither=1. Then change only both to 0.",
+      "observe": "Initially P(A)=P(B)=.5, both=.25 and their product=.25, so independent. Afterwards both=0 but each marginal=1/3, product=1/9; disjoint and dependent.",
+      "why": "Four equal cells create independent events. Removing their intersection changes the normalized probability space. Positive-probability disjoint events cannot be independent."
+    },
+    "coin": {
+      "goal": "Explore equal Bernoulli trial assumptions, not event independence itself.",
+      "try": "Set P(heads)=.25. Toss 100, then Toss 1,000. Before running, predict the effect on the expected frequency, not on the exact count.",
+      "observe": "Model frequency stays .25; expected heads are 25 after 100 tosses and 275 after 1,100. Observed counts need not match.",
+      "why": "The simulator generates independent trials by construction. A convergence plot cannot empirically establish independence of arbitrary events; use the four-region lab for that comparison."
+    },
+    "bayes": {
+      "goal": "Learn the denominator when reversing conditional probability.",
+      "try": "Set prior=.02, sensitivity=.95 and false-positive=.04. Predict flagged counts among 10,000, then move only false-positive to .00.",
+      "observe": "At .04: 190 expected true flags, 392 false flags, 582 total flags. Posterior ≈.32646, despite .95 sensitivity. At .00 every flag is a true defect (posterior=1).",
+      "why": "P(defective given flag) divides the true-flag mass by all flags, not all tested devices. Counts are model expectations; conditioning requires positive flag mass."
+    }
+  },
+  "3": {
+    "discrete": {
+      "goal": "Connect point masses to the staircase CDF and moments.",
+      "try": "Set weights at −1,0,+1 to 2,1,3. Move CDF cutoff from −.25 to 0 to .75 to 1.",
+      "observe": "CDF is 1/3 at −.25, .5 at 0 and .75, then 1 at 1. E[X]=1/6, Var(X)=29/36≈.80556. Filled jump endpoint belongs to the right-continuous CDF.",
+      "why": "CDF sums all mass at or below x; it is flat between discrete support points. A jump equals the matching PMF mass. Mean is a weighted average, not an observed support point."
+    },
+    "transform": {
+      "goal": "Collect probabilities from multiple original outcomes after squaring.",
+      "try": "Use weights 2,1,3 for X=−1,0,+1. Then swap the outer weights to 3,1,2.",
+      "observe": "Y=X² has P(Y=0)=1/6 and P(Y=1)=5/6 in both cases; E[Y]=5/6, variance=5/36≈.13889.",
+      "why": "The map sends both −1 and +1 to the same y value, so add their masses. Swapping weights between preimages cannot change Y's distribution."
+    },
+    "mgf": {
+      "goal": "Understand why t=0 connects the moment generator to ordinary moments.",
+      "try": "Use weights 2,1,3 and move MGF input t to 0, then .5.",
+      "observe": "M(0)=1; M′(0)=1/6; M″(0)=5/6; variance=29/36. At .5, M(t)≈1.19320. Derivative readouts do not change with t.",
+      "why": "M(t) sums p(x)e^(tx) over three finite support values. Its derivatives at zero reproduce moments; evaluating t away from zero is not evaluating the mean."
+    },
+    "dist:du": {
+      "goal": "Read a uniform count across equally likely integers.",
+      "try": "Set lower integer a=2, b−a=4 and cutoff k=4.",
+      "observe": "Support is 2,3,4,5,6, each with probability 1/5. P(X≤4)=.60, mean=4 and variance=2.",
+      "why": "There are b−a+1 integer values, including both endpoints. The width is 4, but the number of values is 5; continuous uniform formulas differ."
+    },
+    "dist:binomial": {
+      "goal": "Compute a tail from fixed independent identical Bernoulli trials.",
+      "try": "Set n=4, p=.50, cutoff k=2. Then move cutoff to 3.",
+      "observe": "At k=2, lower tail is 11/16=.6875 and upper tail is 5/16=.3125. At k=3, upper tail falls to 1/16.",
+      "why": "Each ordered success/failure sequence has product probability, and choose(n,x) counts arrangements. Chart highlights X≤k, not X≥k."
+    },
+    "dist:hyper": {
+      "goal": "See how finite-population depletion changes support and variance.",
+      "try": "Set N=10,r=4,n=2,k=1. Then increase n to 10 (sampling the whole population).",
+      "observe": "Initially P(X>1)=C(4,2)/C(10,2)=2/15, mean=.8. At n=10 exactly four successes are certain, so variance=0.",
+      "why": "Sampling uniformly without replacement gives the hypergeometric model. Taking the whole population removes uncertainty; it is not independent binomial sampling."
+    },
+    "dist:geo": {
+      "goal": "Use the failures-before-first-success convention.",
+      "try": "Set p=.25 and cutoff=2, then change cutoff to 0.",
+      "observe": "Mean failures=3, variance=12, P(X≤2)=1−.75³=.578125. At k=0, P(X≤0)=.25 (immediate success).",
+      "why": "Independent equal-p Bernoulli trials stop at the first success. Count failures, not the final successful trial."
+    },
+    "dist:nb": {
+      "goal": "Understand failures before a specified kth success.",
+      "try": "Set p=.50, target successes=2 and cutoff=2. Compare with target successes=1.",
+      "observe": "Two successes: P(F≤2)=.6875, mean failures=2 and variance=4. One success: P(F≤2)=.875, mean failures=1.",
+      "why": "The final trial succeeds; with two required successes the run is longer. Both models count failures before stopping, with independent equal-p trials."
+    },
+    "dist:poisson": {
+      "goal": "Relate expected count to interval length.",
+      "try": "Imagine a homogeneous process at 2 arrivals/hour. Set mean count μ=2 and cutoff=0 for 1 hour; then μ=1 for half an hour.",
+      "observe": "P(no arrivals) rises from exp(−2)≈.13534 to exp(−1)≈.36788. Mean and variance both change from 2 to 1.",
+      "why": "Under a homogeneous Poisson process, μ=rate×duration, not just the rate regardless of window. Count support is unbounded, despite plotted truncation."
+    }
+  },
+  "4": {
+    "joint": {
+      "goal": "Marginalize, condition and test independence on a 2×2 joint PMF.",
+      "try": "Set all four weights to 1. Next set weights (0,0)=3, (1,1)=3 and leave the off-diagonal weights at 1.",
+      "observe": "Uniform cells: covariance=0, conditional P(X=1|Y=1)=.5. Diagonal emphasis: marginals stay .5, conditional becomes .75, covariance=.125 and correlation=.5.",
+      "why": "Normalize the joint table then add along each row/column. Conditioning uses only the observed column; equal marginals do not guarantee independence."
+    },
+    "multinomial": {
+      "goal": "Explain the negative covariance among category counts.",
+      "try": "Set trials=10, A=2, B=3, C=5; then double trials to 20.",
+      "observe": "Expected counts 2,3,5 become 4,6,10. Cov(A,B) goes from −.6 to −1.2.",
+      "why": "Independent repeated draws yield exactly one category per trial. Categories compete, and counts sum to n; expected count is n p and cross covariance is −n p_A p_B."
+    },
+    "sum": {
+      "goal": "Observe how covariance modifies a linear combination's variance.",
+      "try": "Set a=2,b=−1, SD(X)=2, SD(Y)=3, correlation=0, then increase correlation to .5.",
+      "observe": "At 0, Var(W)=16+9=25. At .5, the cross term is −12 and Var(W)=13. SD is √13, not 13.",
+      "why": "Coefficients square the individual variance terms; the sign of ab determines how positive correlation affects the cross term. Correlation alone is not a Gaussian assumption."
+    },
+    "bounds": {
+      "goal": "Choose a sample size from a conservative Chebyshev guarantee.",
+      "try": "Set population SD=4, tolerance d=1, n=25; then increase n to 100.",
+      "observe": "Upper bound decreases from .64 to .16, and guaranteed probability within tolerance increases from .36 to .84. A bound ≤.05 requires n≥320, even beyond the slider's range.",
+      "why": "For IID observations with finite variance, Var(mean)=σ²/n. Chebyshev limits tail probability, not the exact observed fraction."
+    }
+  },
+  "5": {
+    "density": {
+      "goal": "Connect a continuous density to accumulated probability area.",
+      "try": "Set power k=1 and cutoff=.50, then cutoff=.75.",
+      "observe": "f(x)=2x on (0,1). CDF moves from .25 to .5625; mean stays 2/3 and variance 1/18. Density height at .75 is 1.5, which is not probability.",
+      "why": "Integrating density collects mass. The CDF is the integral from 0 to x; changing cutoff does not alter the distribution itself."
+    },
+    "transformC": {
+      "goal": "See how a nonlinear map changes density and CDF.",
+      "try": "Set k=0, exponent r=2, cutoff=.25, then move r=1.",
+      "observe": "For Y=X² with X uniform (0,1), F_Y(.25)=.5 and mean=1/3. For r=1, cutoff probability=.25 and mean=.5.",
+      "why": "The CDF is P(X≤y^(1/r)); density has an inverse-Jacobian effect. A singular-looking density near zero can still integrate to one."
+    },
+    "dist:uniform": {
+      "goal": "Translate probability into interval length.",
+      "try": "Set lower endpoint=2, interval width=8 and threshold=4; then threshold=6.",
+      "observe": "F(4)=2/8=.25 and F(6)=4/8=.5; mean stays 6, variance=64/12≈5.33333.",
+      "why": "Continuous uniform has constant density over its support. The probability depends on length, not the number of integer positions."
+    },
+    "dist:exponential": {
+      "goal": "Read exponential waiting tails using the mean-scale convention.",
+      "try": "Set mean scale θ=4 and threshold x=4. Then move threshold to 8.",
+      "observe": "P(X>4)=e⁻¹≈.36788 and P(X>8)=e⁻²≈.13534; their ratio equals e⁻¹. Mean is 4 and variance=16.",
+      "why": "For a positive mean scale and nonnegative waiting times, survival is exp(−t/θ). The equal survival ratio demonstrates memorylessness."
+    },
+    "dist:normal": {
+      "goal": "Use threshold, mean and SD to standardize a one-sided probability.",
+      "try": "Set mean μ=0, SD σ=2, threshold x=2. Then increase SD to 4.",
+      "observe": "Initially z=1, lower tail≈.84134; at σ=4 z=.5 and lower tail≈.69146. Both thresholds are 2 raw units above the mean.",
+      "why": "Normal variance is σ² but z=(x−μ)/σ. Widening the distribution moves a fixed raw point closer in standard units."
+    },
+    "next:normal": {
+      "goal": "Connect two movable raw thresholds to z-scores and the central probability.",
+      "try": "Set mean 0, SD 1. Press μ ± σ and then Middle 95%; try the Right tail button with a=1.96.",
+      "observe": "Central ±1σ probability ≈.6827; central ±1.96σ ≈.9500. A right tail above z=1.96 has probability ≈.0250.",
+      "why": "Area between thresholds is Φ(z_b)−Φ(z_a). A right tail is 1−Φ(z_a) and extends past any plotted finite edge."
+    },
+    "clt": {
+      "goal": "Distinguish the raw population from the simulated sampling distribution of standardized means.",
+      "try": "Choose Exponential (skewed), observations per mean=1, Simulate 2,000, then set n=30 and Simulate 2,000 again.",
+      "observe": "n=1 retains strong right skew; at n=30, standardized means generally look closer to the plotted normal reference. Estimated mean/SD should be roughly 0/1 but vary across runs.",
+      "why": "Each mean uses IID draws with finite positive variance. CLT describes standardized sums/means, not the underlying observations, and the finite simulation is approximate."
+    }
+  }
+}

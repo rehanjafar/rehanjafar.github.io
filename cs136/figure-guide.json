@@ -1,0 +1,140 @@
+{
+  "01": {
+    "trace": {
+      "goal": "Predict a function result and identify which operand actually runs.",
+      "try": "Set Value of x to 1, then Step until the result. Repeat for 6 and 7.",
+      "observe": "1 returns false with the right operand skipped; 6 returns true; 7 returns false after both comparisons.",
+      "why": "C copies arguments; && evaluates the left first and skips the right if the left is false."
+    },
+    "arithmetic": {
+      "goal": "Compare integer and floating-point division while holding the same values.",
+      "try": "Set Numerator to -7 and Divisor to 3. Step through all stages; repeat with Numerator 7.",
+      "observe": "Integer -7/3 is -2, remainder -1; double division is about -2.3333, but casting after division is -2.0000.",
+      "why": "Integer division truncates toward zero. Casting before division changes the arithmetic itself."
+    },
+    "input": {
+      "goal": "Distinguish successful conversion, sentinel consumption and failed conversion.",
+      "try": "Select 4 9 -1 7. Step through each test and body, then select 2 3 invalid and press End.",
+      "observe": "Normal count is 2; -1 is consumed, 7 unread. Invalid stream count is 2; invalid token stays unread and x is still 3.",
+      "why": "scanf returns 1 only for successful conversion. The condition short-circuits on failed conversion, and a consumed negative sentinel fails the second operand."
+    },
+    "loop": {
+      "goal": "Relate an accumulator’s stored value to the loop invariant.",
+      "try": "Set Upper bound n to 3, Step to each test, then End. Repeat with n=0.",
+      "observe": "Totals at successive tests are 0, 1, 3, 6. At i=4 the guard is false; n=0 returns 0 without a body execution.",
+      "why": "Before each test, total equals the sum through i-1; the guard and increasing i determine termination."
+    }
+  },
+  "02": {
+    "recursion": {
+      "goal": "Predict stack depth and return values separately.",
+      "try": "Set n to 3, Step until the base, then continue to End. Repeat with n=0.",
+      "observe": "The deepest state has four frames, triangular(0) returns 0, and the return values unwind 0,1,3,6.",
+      "why": "Each call has its own local n; pending additions wait for the smaller call’s result."
+    },
+    "pointer": {
+      "goal": "Distinguish reassignment of a pointer from writing into a pointee.",
+      "try": "Set x=4 and y=9, then Step three times to the end.",
+      "observe": "After *p += 1, x is 5. After p=&y, q still points to x. The final write changes y to 12; *q remains 5.",
+      "why": "Pointer values are copied; changing one pointer does not change other pointers with the same old value."
+    },
+    "next:memory": {
+      "goal": "Follow live objects, copied pointer values, and allocation ownership without using invalid pointers.",
+      "try": "Choose Swap through pointers and Run next line until return. Choose Allocate, share, free, step to free and clear h. Then choose Allocation fails and step to its guarded return.",
+      "observe": "Swap ends with x=9,y=4. Successful allocation survives box’s return; after free both aliases are invalid, clearing h only gives h a valid null value. Failure branch creates no heap object or borrow.",
+      "why": "An object’s lifetime, not a stored numeric address, determines valid access. These are conceptual memory cells, not real machine addresses or execution."
+    },
+    "arrays": {
+      "goal": "Trace exact reverse code: save, overwrite, restore, then change indices.",
+      "try": "Select Number of elements 5, Step through the first exchange; press End. Repeat with n=0 and n=4.",
+      "observe": "Starting [8,2,9,4,6] becomes [6,2,9,4,8] after one full exchange and [6,4,9,2,8] at the end; index 2 is unchanged. Empty never accesses a cell.",
+      "why": "Each iteration saves a[i] before overwriting it; i<n/2 ensures valid mirrored indices and exactly floor(n/2) exchanges."
+    },
+    "string": {
+      "goal": "Predict logical string length versus character-buffer storage.",
+      "try": "Select C, Step to the terminator, then try empty string and waterloo.",
+      "observe": "C returns length 1 with two slots including terminator; empty returns 0; waterloo returns 8.",
+      "why": "The first null character terminates the string and occupies storage but is excluded from strlen."
+    }
+  },
+  "03": {
+    "complexity": {
+      "goal": "Compare growth rates with actual mathematical counts.",
+      "try": "Move Input size as power of two from 5 (n=32) to 6 (n=64).",
+      "observe": "log₂ n increases 5→6; n doubles 32→64; n² quadruples 1024→4096; n log₂ n increases 160→384.",
+      "why": "These are modeled operation counts, not measured time. Different growth classes respond differently to the same enlarged input."
+    },
+    "binary": {
+      "goal": "Predict which half contains a possible match.",
+      "try": "Set Search key to 23 and Step; repeat with 8.",
+      "observe": "23 is found at index 5 after midpoints 3,5. For 8 the range shrinks to [3,3), so return -1.",
+      "why": "Sorted order justifies exclusion at every midpoint. Empty candidate interval means absence."
+    },
+    "sort": {
+      "goal": "Compare comparisons and writes on the same list, not merely its sorted output.",
+      "try": "Choose Insertion and Already sorted, press End. Then choose Selection and press End. Try Bubble on reverse order.",
+      "observe": "Insertion: 5 comparisons, 5 array writes; selection: 15 comparisons, 0 writes on sorted input; reverse bubble: 15 comparisons, 30 writes.",
+      "why": "The insertion guard adapts to existing order; selection still scans the entire remaining suffix. Counts follow this particular implementation."
+    },
+    "merge": {
+      "goal": "Trace two sorted input heads and a growing output.",
+      "try": "Choose right sequence 2,4,8, Step to End, then choose 1,6,10 and an empty right sequence.",
+      "observe": "First result [1,2,4,6,8,9]. The second produces [1,1,6,6,9,10] with left head taken first on equal keys. Empty right simply copies [1,6,9].",
+      "why": "A merged prefix is sorted because the smaller available head is chosen; once one input is exhausted, copy the remaining sorted run."
+    }
+  },
+  "04": {
+    "heap": {
+      "goal": "Predict which appends allocate and prove failure preserves the old state.",
+      "try": "Reset, Append value 7, Borrow pointer, Fail next growth, change Value to 9 and Append; then Append again; finally Free.",
+      "observe": "First allocation len=1 cap=1, borrow valid. Forced failure leaves len=1 cap=1 and alias valid; retry grows to cap=2 with [7,9] and invalidates alias; Free leaves no allocation.",
+      "why": "Growth must commit pointer/capacity only after success, and all old aliases are invalid after successful realloc or free."
+    },
+    "list": {
+      "goal": "Trace head links and search cost as nodes are added and removed.",
+      "try": "Reset, set Value 5, Prepend. Find 6. Remove first, then remove until empty and attempt another removal.",
+      "observe": "Prepend makes 5→8→3→6; Find 6 examines four nodes; final list is NULL and extra removal changes nothing.",
+      "why": "Traversal follows links; head removal must advance the caller’s head before reclaiming the owned victim."
+    }
+  },
+  "05": {
+    "adt": {
+      "goal": "Trace a public function from declaration through definition and link.",
+      "try": "Use Step from main.c and bag.h to bag.c and finally main.o/bag.o.",
+      "observe": "Client knows struct bag * but not members; implementation defines bag_add; linker resolves the definition.",
+      "why": "Opaque types separate interface guarantees from private representation; a header declaration alone cannot provide executable behavior."
+    },
+    "queue": {
+      "goal": "Compare FIFO and LIFO and predict when physical indices wrap.",
+      "try": "Choose Queue, Reset, enqueue 4 and 8, then Dequeue. Reset, choose Stack, push 4 and 8, then Pop. Return to Queue; enqueue eight items, dequeue one, enqueue one more.",
+      "observe": "Queue removes 4; stack removes 8. Full ring after one dequeue and enqueue has head=1 and new value in physical slot 0.",
+      "why": "FIFO follows logical front, not physical index zero. LIFO removes the most recent item; a circular queue reuses freed physical slots."
+    },
+    "tree": {
+      "goal": "Predict search path and height for a distinct-key BST.",
+      "try": "Reset; enter 7,3,11,9,15 and Insert each, then Search 9. Try duplicate 9.",
+      "observe": "Path to 9 is 7→11→9, height is 2 edges, duplicate does not increase node count.",
+      "why": "BST search excludes an entire subtree at each comparison because order is a global subtree invariant."
+    },
+    "hash": {
+      "goal": "Predict hash collisions and distinguish bucket identity from key identity.",
+      "try": "Reset, Insert key 12, then 7 then 4; Find key 12; Find key 17.",
+      "observe": "12 and 7 share bucket 2; 4 occupies bucket 4. Find 12 takes two comparisons, absent 17 takes two; load factor is 0.60.",
+      "why": "Hash chooses a bucket; key equality resolves collisions. Chaining preserves distinct keys, not just hash values."
+    }
+  },
+  "06": {
+    "arrays": {
+      "goal": "Find an array boundary defect before executing invalid C.",
+      "try": "Set Number of elements 0; Step to End. Set 1 and repeat; then 5.",
+      "observe": "Neither 0 nor 1 performs an exchange; five elements perform two exchanges without ever accessing index n.",
+      "why": "Guard correctness is proved with boundary tests; a plausible value from an out-of-bounds access is not valid evidence."
+    },
+    "list": {
+      "goal": "Use a small data structure to practice invariant-oriented regression tests.",
+      "try": "Reset; Remove first three times; attempt one extra removal; Prepend 7 and Find 7.",
+      "observe": "Head becomes NULL, extra removal unchanged, then one-node list is restored and search succeeds in one comparison.",
+      "why": "An empty representation is still valid and reusable; every mutation must preserve length, head, and reachability invariants."
+    }
+  }
+}

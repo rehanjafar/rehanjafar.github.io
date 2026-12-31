@@ -21,8 +21,8 @@ addEventListener("pagehide",()=>store("study-workspace-ui-v2",prefs));
 
 /* ── data ── */
 const get=async(u,f)=>{try{const r=await fetch(u,{cache:"no-cache"});if(!r.ok)throw Error(u+" "+r.status);return await r.json()}catch(e){if(f===undefined)throw e;return f}};
-let course,catalog,manifest,glossary,formulas,threads,enrich;
-try{[course,catalog,manifest,glossary,formulas,threads,enrich]=await Promise.all([get("./course.json"),get("../study/catalog.json"),get("./papers-manifest.json",null),get("../study/glossary.json",{}),get("../study/formulas.json",{}),get("../study/threads.json",{}),id==="math138"?get("./enrich.json",{}):{}])}
+let course,catalog,manifest,glossary,formulas,threads,enrich,figureGuide;
+try{[course,catalog,manifest,glossary,formulas,threads,enrich,figureGuide]=await Promise.all([get("./course.json"),get("../study/catalog.json"),get("./papers-manifest.json",null),get("../study/glossary.json",{}),get("../study/formulas.json",{}),get("../study/threads.json",{}),id==="math138"?get("./enrich.json",{}):{},get("./figure-guide.json",{})])}
 catch(e){reading.innerHTML='<div class="col opener"><h1>The course did not load</h1><p class="standfirst">Refresh the page to try again. Your progress has not changed.</p></div>';console.error(e);return}
 const lessons=[],questions=[];
 course.chapters.forEach((c,ci)=>{c.id=String(c.id);c.no=String(parseInt(c.id,10));c.thread=threads[id]?.[c.id]||{};
@@ -172,8 +172,26 @@ document.addEventListener("click",e=>{const t=e.target.closest(".term");if(!t){i
  const host=def.offsetParent||body,h=host.getBoundingClientRect(),r=t.getBoundingClientRect(),max=reading.getBoundingClientRect().right-12;def.style.left=Math.max(16,Math.min(r.left,max-def.offsetWidth))-h.left+"px";def.style.top=r.bottom-h.top+7+"px"});
 
 /* ── figure pane ── */
-const cache=new Map();let activeFig=null,paneChapter=null;
+const cache=new Map();let activeFig=null,paneChapter=null,figAnim=null;
 const NEXT=(window.NextFigures||{})[id]||{};
+const coach=document.createElement("details");coach.className="figure-coach";coach.hidden=true;
+coach.setAttribute("aria-label","Explore the current figure");
+pane.insertBefore(coach,stage);
+let coachOpen=!narrow.matches,coachItem=null;
+function renderCoach(c,key){
+ const item=c.id+"|"+key;if(item===coachItem)return;coachItem=item;
+ const g=figureGuide?.[c.id]?.[key];
+ if(!g||!["goal","try","observe","why"].every(x=>typeof g[x]==="string"&&g[x].trim())){
+  coach.hidden=true;coach.replaceChildren();return;
+ }
+ const alternatives=figuresOf(c).filter(f=>f.key!==key);
+ coach.innerHTML=`<summary><span class="coach-kicker">Explore</span><span class="coach-goal">${inline(g.goal)}</span></summary><div class="coach-body"><p><strong>Try:</strong> ${inline(g.try)}</p><details class="coach-answer"><summary>Check your prediction</summary><div><p><strong>Observe:</strong> ${inline(g.observe)}</p><p><strong>Why:</strong> ${inline(g.why)}</p></div></details>${alternatives.length?`<details class="coach-other"><summary>Other figures (${alternatives.length})</summary><div class="coach-choices">${alternatives.map(f=>`<button type="button" data-coach-figure="${esc(f.key)}">${esc(f.title)}</button>`).join("")}</div></details>`:""}</div>`;
+ coach.open=coachOpen;coach.hidden=false;
+}
+coach.addEventListener("click",e=>{const b=e.target.closest("[data-coach-figure]");if(b&&paneChapter&&coach.contains(b)){const key=b.dataset.coachFigure;if(figuresOf(paneChapter).some(f=>f.key===key)){drive(key);coach.querySelector("summary")?.focus({preventScroll:true})}}});
+coach.addEventListener("toggle",e=>{if(e.target===coach&&!coach.hidden)coachOpen=coach.open});
+narrow.addEventListener("change",()=>{coachOpen=!narrow.matches;if(!coach.hidden)coach.open=coachOpen});
+
 function figuresOf(c){if(c._figs)return c._figs;const own=c.figures.map(f=>NEXT[f.key]?{...f,...NEXT[f.key]}:f),keys=new Set(own.map(f=>f.key));return c._figs=[...Object.entries(NEXT).filter(([k,f])=>!keys.has(k)&&f.chapters.includes(c.id)).map(([key,f])=>({key,...f})),...own]}
 // Older figures name colours they no longer use, and print six-digit axis ticks. Correct both as they redraw.
 const WORDS=id==="math138"?[[/\bGreen\b/g,"Solid"],[/\bgreen\b/g,"solid"],[/\bGold\b/g,"Dashed"],[/\bgold\b/g,"dashed"]]:[[/\bGold\b/g,"Coral"],[/\bgold\b/g,"coral"]];
@@ -181,6 +199,8 @@ function tidy(host){const w=document.createTreeWalker(host,NodeFilter.SHOW_TEXT)
   if(/gold|green/i.test(t)){const r=WORDS.reduce((a,[x,y])=>a.replace(x,y),t);if(r!==t)n.data=r}}}
 const ctl=h=>id==="engl119"?[]:$$("input[type=range],input[type=number],input[type=checkbox],input[type=radio],select",h);
 function attach(c,key){const f=figuresOf(c).find(f=>f.key===key);if(!f)return;const item=c.id+"|"+key,sk=id+":"+item;let host=cache.get(item);
+ if(activeFig&&activeFig===host&&host.parentElement===stage)return host;
+ figAnim?.cancel();figAnim=null;
  if(activeFig&&activeFig!==host){activeFig._pause?.();activeFig.remove();if(id==="engl119"&&activeFig.dataset.key==="storyboard")cache.delete(activeFig.dataset.item)}
  if(host)stage.replaceChildren(host);
  else{host=document.createElement("div");host.dataset.key=key;host.dataset.item=item;stage.replaceChildren(host);
@@ -190,14 +210,52 @@ function attach(c,key){const f=figuresOf(c).find(f=>f.key===key);if(!f)return;co
     const els=ctl(host),was=prefs.figInputs[sk]||{};els.forEach((el,i)=>{const v=was[i];if(!v)return;if("checked"in v)el.checked=!!v.checked;else if(typeof v.value==="string")el.value=v.value;el.dispatchEvent(new Event("input",{bubbles:true}));el.dispatchEvent(new Event("change",{bubbles:true}))});
     const rec=()=>{prefs.figInputs[sk]=Object.fromEntries(els.map((el,i)=>[i,/checkbox|radio/.test(el.type)?{checked:el.checked}:{value:el.value}]));savePrefs()};host.addEventListener("input",rec);host.addEventListener("change",rec)}
    cache.set(item,host)}catch(e){host.innerHTML='<p class="pane-none">This figure could not start. The diagrams in the lesson still work.</p>';console.error(e)}}
- activeFig=host;figTitle.textContent=f.title;stage.scrollTop=0;if(!still.matches)host.animate([{opacity:0},{opacity:1}],{duration:180,easing:"ease-out"})}
+ activeFig=host;figTitle.textContent=f.title;renderCoach(c,key);stage.scrollTop=0;
+ // A mounted figure stays readable throughout the transition. Never fade from blank.
+ if(!still.matches){figAnim=host.animate([{opacity:.92},{opacity:1}],{duration:120,easing:"ease-out"});const animation=figAnim;animation.onfinish=()=>{if(figAnim===animation)figAnim=null}}
+ return host}
+still.addEventListener("change",()=>{if(still.matches){figAnim?.cancel();figAnim=null}});
 // The pane follows the page. Each lesson, heading or practice question that has its own figure carries data-auto;
 // the last one above the reading line decides. A figure opened from the prose stays until the next one is due.
-let due=null,followTimer=0;
-const setChapter=c=>{paneChapter=c;due=null};
-function follow(){if(holdAnchor!==null||current?.kind!=="chapter")return;const line=innerHeight*.23,marks=$$("[data-auto]",reading);let at=marks[0];for(const m of marks)if(m.getBoundingClientRect().top<=line)at=m;const key=at?.dataset.auto;if(!key||key===due)return;due=key;if(activeFig?.dataset.item!==paneChapter.id+"|"+key)attach(paneChapter,key)}
-addEventListener("scroll",()=>{clearTimeout(followTimer);followTimer=setTimeout(follow,90)},{passive:true});
-function drive(key,set){if(!paneChapter)return;const was=pane.hidden;if(was)setPane(true);if(activeFig?.dataset.key!==key)attach(paneChapter,key);if(set)setTimeout(()=>activeFig?._api?.set?.(set),was?200:0)}
+let due=null,followFrame=0,followMarks=[],pendingFigure=false;
+function cancelFollow(){if(followFrame)cancelAnimationFrame(followFrame);followFrame=0}
+const setChapter=c=>{
+ cancelFollow();paneChapter=c;due=null;pendingFigure=false;
+ // Reacquire marks only when the chapter DOM is painted. Their geometry is read
+ // live, so wrapping, disclosure, font loading and pane resizing cannot stale it.
+ followMarks=c?$$("[data-auto]",reading).filter(m=>m.dataset.auto):[];
+ if(activeFig&&(!c||!activeFig.dataset.item.startsWith(c.id+"|"))){figAnim?.cancel();figAnim=null;activeFig._pause?.();if(id==="engl119"&&activeFig.dataset.key==="storyboard")cache.delete(activeFig.dataset.item);activeFig.remove();activeFig=null;figTitle.textContent=""}
+};
+function readingFigure(){
+ const marks=followMarks;if(!marks.length)return null;
+ // Marks occur in normal document flow; only O(log n) live rect reads are needed.
+ const line=innerHeight*.23;let lo=0,hi=marks.length;
+ while(lo<hi){const mid=(lo+hi)>>>1;if(marks[mid].getBoundingClientRect().top<=line)lo=mid+1;else hi=mid}
+ return marks[Math.max(0,lo-1)]?.dataset.auto||null
+}
+function follow(){
+ if(holdAnchor!==null||current?.kind!=="chapter"||!paneChapter)return;
+ const key=readingFigure();if(!key)return;
+ if(key!==due){due=key;pendingFigure=true}
+ if(!pendingFigure||pane.hidden||body.classList.contains("no-pane"))return;
+ pendingFigure=false;if(activeFig?.dataset.item!==paneChapter.id+"|"+key)attach(paneChapter,key)
+}
+function requestFollow(){
+ if(followFrame||current?.kind!=="chapter")return;
+ followFrame=requestAnimationFrame(()=>{followFrame=0;follow()})
+}
+addEventListener("scroll",requestFollow,{passive:true});
+addEventListener("resize",requestFollow,{passive:true});
+// Explicit figure links override automatic selection until the next reading boundary.
+function drive(key,set){
+ if(!paneChapter)return;
+ if(pane.hidden||body.classList.contains("no-pane"))setPane(true);
+ due=readingFigure();pendingFigure=false;
+ const host=attach(paneChapter,key);
+ // Mounting is synchronous; target this exact host, not whichever figure happens
+ // to be active after the pane animation (a rapid scroll/route could replace it).
+ if(host&&set)host._api?.set?.(set)
+}
 // Keep whatever line the reader is on exactly where it is while the layout changes around it.
 let holdFrame=0,holdTimer=0,holdAnchor=null;
 function holding(fn){
@@ -208,12 +266,12 @@ function holding(fn){
  const finish=()=>{restore();root.style.overflowAnchor=holdAnchor||"";holdAnchor=null;follow()};
  restore();holdFrame=requestAnimationFrame(restore);holdTimer=setTimeout(finish,320);
 }
-const releaseHold=()=>{if(holdAnchor!==null){cancelAnimationFrame(holdFrame);clearTimeout(holdTimer);root.style.overflowAnchor=holdAnchor||"";holdAnchor=null}};
+const releaseHold=()=>{if(holdAnchor!==null){cancelAnimationFrame(holdFrame);clearTimeout(holdTimer);root.style.overflowAnchor=holdAnchor||"";holdAnchor=null;requestFollow()}};
 addEventListener("wheel",releaseHold,{passive:true});addEventListener("touchstart",releaseHold,{passive:true}); 
 let paneAnim=null;
 function setPane(open,quick,keep){if(!open&&pane.contains(document.activeElement))$("#pane-btn").focus({preventScroll:true});if(!narrow.matches&&!keep){prefs.figures=open;savePrefs()}
  $("#pane-btn").setAttribute("aria-expanded",open);paneAnim?.cancel();paneAnim=null;const go=!quick&&!still.matches,col=$(".col",reading),from=col?.getBoundingClientRect().left,rect=pane.getBoundingClientRect(),axis=narrow.matches?"Y":"X";
- const apply=()=>{body.classList.toggle("no-pane",!open);pane.hidden=!open};
+ const apply=()=>{body.classList.toggle("no-pane",!open);pane.hidden=!open;if(open)requestFollow()};
  if(!go){if(keep)apply();else holding(apply);return}
  if(open){holding(apply);paneAnim=pane.animate([{transform:`translate${axis}(100%)`},{transform:"none"}],{duration:280,easing:EASE})}
  else{holding(()=>{body.classList.add("no-pane");if(!narrow.matches)pane.style.cssText=`position:fixed;right:0;top:${rect.top}px;width:${rect.width}px;height:${rect.height}px`});

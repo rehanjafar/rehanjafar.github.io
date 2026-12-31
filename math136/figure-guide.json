@@ -1,0 +1,100 @@
+{
+  "0": {
+    "proof": {
+      "goal": "Distinguish a false implication from a false hypothesis.",
+      "try": "Before clicking, predict the result with P checked and Q unchecked; then check Q.",
+      "observe": "P true/Q false gives false; P true/Q true gives true. The contrapositive agrees in both rows.",
+      "why": "Only a true hypothesis and false conclusion disproves the implication."
+    }
+  },
+  "1": {
+    "vector": {
+      "goal": "Predict an orthogonal projection and recognize independent directions.",
+      "try": "Set u=(2,1), v=(1,0), coefficients a=b=1. Predict the endpoint of u+v and the projection before moving v to (2,1).",
+      "observe": "Initially the sum is (3,1), projection (2,0), residual (0,1). When v=u the residual is zero and independence becomes “no”.",
+      "why": "Projection isolates the parallel component. Collinear vectors have a nontrivial dependence relation."
+    },
+    "proof": {
+      "goal": "Distinguish a dependence witness from a count of vectors.",
+      "try": "Press Next claim until “If two vectors are dependent, both must be zero.” Predict True or False, then choose.",
+      "observe": "False: (1,0) and (2,0) are both nonzero but dependent.",
+      "why": "Twice the first minus the second is a nontrivial combination giving zero."
+    },
+    "cross": {
+      "goal": "Check perpendicularity and oriented area.",
+      "try": "Set u=(1,0,0), v=(0,1,0). Predict u×v; then set v=(2,0,0).",
+      "observe": "First result (0,0,1), area 1; both dot products zero. Second result zero, area 0.",
+      "why": "Perpendicular directions produce nonzero area; parallel directions span no parallelogram area."
+    }
+  },
+  "2": {
+    "row": {
+      "goal": "Read RREF as independent constraints, not just a new array.",
+      "try": "Choose the Infinite preset. Predict rank and free variables; press RREF. Then choose Inconsistent and press RREF.",
+      "observe": "Infinite has rank 2 and one free variable. Inconsistent has a zero coefficient row with nonzero constant.",
+      "why": "Reversible row operations preserve solutions; a contradictory row rules out all solutions."
+    },
+    "two-lines": {
+      "goal": "Connect algebraic consistency to line intersections.",
+      "try": "Set (a₁,b₁,c₁)=(1,1,3), (a₂,b₂,c₂)=(1,−1,1). Predict the intersection; then set second equation to (2,2,6), then (2,2,5).",
+      "observe": "Unique at (2,1), then infinitely many, then none.",
+      "why": "Independent line equations cross once; proportional coefficients either describe the same line or contradictory constants."
+    }
+  },
+  "3": {
+    "next:matrix": {
+      "goal": "Read columns as images of the standard basis.",
+      "try": "Choose Identity, then Quarter turn. Predict where e₁ goes. Drag the input vector x toward (1,0) or use arrow keys.",
+      "observe": "At a quarter turn e₁ points up; Ax for input (1,0) is (0,1). Choose Flatten and see the area collapse.",
+      "why": "Matrix multiplication is a linear combination of columns; dependent columns lose one output direction."
+    },
+    "transform": {
+      "goal": "See how a matrix determines its output.",
+      "try": "Set A₁₁=1, A₁₂=1, A₂₁=0, A₂₂=1, input (0,1). Predict Ax, then set A₂₂=0.",
+      "observe": "Ax changes from (1,1) to (1,0); determinant changes from 1 to 0.",
+      "why": "The chosen input selects column two. If the columns lie on one line, the map cannot reach every output."
+    }
+  },
+  "4": {
+    "proof": {
+      "goal": "Test a necessary condition for a subspace against a counterexample.",
+      "try": "Find “Every set containing the zero vector is a subspace.” Predict its truth, then answer.",
+      "observe": "False: {(0,0),(1,0)} excludes twice (1,0).",
+      "why": "Containing zero is necessary but scalar and addition closure are also required."
+    },
+    "basis": {
+      "goal": "Reconstruct a vector from coordinates and detect failure of a basis.",
+      "try": "Set columns (1,0) and (1,1), coordinates c₁=2,c₂=3. Predict the standard vector and then make column two (2,0).",
+      "observe": "The first standard vector is (5,3) and recovered coordinates are (2,3). Once both columns are parallel, recovery is no longer unique.",
+      "why": "A basis both spans and is independent; a nonzero determinant makes coordinates unique."
+    },
+    "row": {
+      "goal": "Relate pivots to the dimensions of kernel and image.",
+      "try": "Choose Homogeneous, predict the number of free variables, then press RREF.",
+      "observe": "Rank 2, nullity 1, all constants zero.",
+      "why": "The two pivot coordinates are determined by the remaining free coordinate; rank plus nullity equals three."
+    }
+  },
+  "5": {
+    "row": {
+      "goal": "Follow reversible row operations and distinguish the determinant effect of swaps and scaling.",
+      "try": "Choose Unique, step Next until the pivot entries become 1; predict the next row replacement, then reveal it.",
+      "observe": "The left coefficient block reaches I; the right column gives the unique solution.",
+      "why": "Each row operation is reversible; applying the sequence to an identity block rather than a right side would produce an inverse."
+    },
+    "det": {
+      "goal": "Connect determinant sign and absolute magnitude to geometric area.",
+      "try": "Set A=diag(2,1); predict area. Change A₁₁ to −2, then 0.",
+      "observe": "Area scales by 2, stays 2 with determinant −2, then collapses to zero.",
+      "why": "The determinant records orientation and area scaling; zero indicates loss of a direction."
+    }
+  },
+  "6": {
+    "eigen": {
+      "goal": "Observe how eigenvalues independently govern iteration in an eigenbasis.",
+      "try": "Set A=diag(0.5,2), input (2,1), then move iteration k from 0 to 2. Predict the output before moving the slider.",
+      "observe": "The exact Aᵏx value advances (2,1), (1,2), (0.5,4).",
+      "why": "The coordinate directions are eigenvectors; each is scaled by its eigenvalue at each step."
+    }
+  }
+}

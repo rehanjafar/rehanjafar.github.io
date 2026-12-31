@@ -1,0 +1,84 @@
+{
+  "01": {
+    "audience": {
+      "goal": "Separate a reader's decision from the facts that remain true for all readers.",
+      "try": "Read the fictional evidence card. Predict the developer's next action and the manager's next action. Switch between those readers and then the first-year student.",
+      "observe": "The reader task and wording change. The 200 and 120 ms observations and untested stale-result behavior remain visible.",
+      "why": "A genre or audience changes emphasis, vocabulary and requested action, not the reported observations or limitations."
+    },
+    "writing": {
+      "goal": "Build a paragraph around one defensible claim, not a target word count.",
+      "try": "Write a claim, evidence sentence and interpretation. Predict what happens to the reader's understanding if you remove the evidence. Try that edit, then restore it and narrow the qualifier.",
+      "observe": "The draft changes and the descriptive word and sentence-ending counts update. The self-review prompts still require evidence and an explanation.",
+      "why": "Length is not clarity: a shorter paragraph can be weaker if it loses an essential observation."
+    }
+  },
+  "02": {
+    "source": {
+      "goal": "Draw a precise boundary between what a source establishes and what it cannot establish.",
+      "try": "Read the eight-person fictional study. Predict which claim is supported, then choose it and compare with the 75% wrong-turn claim. Record one practice source with a locator, supported claim and scope.",
+      "observe": "Each claim choice has different feedback. The first matches 6/8 participants; the second lacks a comparison. The saved-in-session ledger displays separate claim and scope fields.",
+      "why": "A claim is only credible for the measured outcome and context; a citation cannot make an unsupported inference true."
+    },
+    "argument": {
+      "goal": "Build an argument in which an explicit reason connects evidence to a bounded claim.",
+      "try": "Enter a claim and an observation but leave reasoning blank. Predict what will appear in the outline. Add a sentence explaining why that observation matters, then add one scope limitation.",
+      "observe": "The corresponding gap changes from Not yet supplied to your own reasoning, and the boundary field remains visibly distinct.",
+      "why": "Evidence can exist without justifying a conclusion; a warrant and boundary expose assumptions a reader can challenge."
+    }
+  },
+  "03": {
+    "procedure": {
+      "goal": "Make prerequisites, actions, expected observations and verification explicit.",
+      "try": "Move a step above its prerequisite and look at the order. Undo by moving the prerequisite back up; manually verify a step only when its expected observation occurs. Edit the verified step.",
+      "observe": "The cards reorder and the manually verified count falls when a verified action or expected observation is changed.",
+      "why": "Reproducibility depends on the actual order and conditions. A changed step requires renewed verification, even if the earlier test passed."
+    },
+    "audience": {
+      "goal": "Translate the same evidence into a professional decision, technical next step or educational explanation.",
+      "try": "Compare Technical teammate with Decision-maker. Predict which message asks for an implementation check and which asks for a release decision, then switch readers and explicitly locate both requests.",
+      "observe": "Distinct reader tasks appear above the messages while the measured times and uncertain stale-result behavior stay fixed.",
+      "why": "A clear memo leads with its recipient's decision; technical detail belongs where it enables an action."
+    }
+  },
+  "04": {
+    "figure": {
+      "goal": "Distinguish changes to visual scale from changes to the underlying measured values.",
+      "try": "Set baseline to 200 ms and candidate to 180 ms. Predict the ratios, switch from Zero baseline to Cropped baseline, then change candidate to 220 ms and compare again.",
+      "observe": "At 200/180 the true ratio is 1.11× in both modes; cropped visible heights have a much larger ratio. The 20 ms difference remains. At 220 ms the result is an increase.",
+      "why": "Changing an axis changes apparent bar length without changing the data. The baseline and relative change must both be explicit."
+    },
+    "storyboard": {
+      "goal": "Balance time spent communicating a result, its evidence and its limitations.",
+      "try": "Predict the existing plan's total time. Add 30 seconds to the evidence segment, check the new total, then reduce the opening by 30. Start and pause a rehearsal.",
+      "observe": "The planned seconds and countdown update; restoring the budget does not hide the newly allocated evidence time.",
+      "why": "An effective talk allocates its limited duration to reader needs; a timer measures rehearsal duration, not comprehension."
+    }
+  },
+  "05": {
+    "peer": {
+      "goal": "Distinguish actionable critique from praise or judgment of an author.",
+      "try": "Choose a vague response to the chart scenario, then retry with feedback identifying the missing units and conditions. Advance to the paragraph/reuse scenarios.",
+      "observe": "Feedback explains the effect of each stronger response on reader comprehension or attribution; it is not a rewrite of the author's work.",
+      "why": "Concrete locations, effects and criteria give the author evidence to revise independently."
+    },
+    "next:revise": {
+      "goal": "Revise structure before sentences and prove factual accuracy against the source card.",
+      "try": "Study the 100 and 70 ms source card. Predict which claim is unsupported, choose Structure, Sentences and Proof in order, and compare the marked changes. Revise the independent 80/60 ms sample yourself.",
+      "observe": "Structure removes an unsupported verdict and adds scope. Sentences replaces ambiguous speed with measured runtime, and Proof checks arithmetic. The second source's own checklist resets if its draft changes.",
+      "why": "Revision is not just shortening: it corrects evidence boundaries before sentence clarity, then verifies actual numbers and limitations."
+    },
+    "editor": {
+      "goal": "Pick a revision that improves clarity while preserving the claim's truth.",
+      "try": "In the first scenario compare universal claims with the option naming the synthetic workload and baseline. On the next scenario compare the direct actor and verb with the nominalized sentence.",
+      "observe": "Feedback explains the specific correction, such as the 100/70 ms measured scope or a direct verb, rather than scoring by brevity.",
+      "why": "A precise revision changes expression without adding unsupported facts, and keeps important distinctions even when shortening."
+    },
+    "capstone": {
+      "goal": "Plan and revise a portfolio from verifiable artifacts rather than a cosmetic self-score.",
+      "try": "Enter a narrow fictional topic and audience, mark a deliverable only after doing it, then rate one criterion and note concrete evidence. Lower the rating if that evidence is missing.",
+      "observe": "The checklist count and self-rating total change independently. A high self-rating cannot create an absent deliverable.",
+      "why": "Portfolio quality depends on independently checkable process, artifact outcomes and revision evidence, not the number of selected boxes."
+    }
+  }
+}

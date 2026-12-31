@@ -31,7 +31,24 @@ F(rows([["x",x],["2 <= x",x>=2],["x <= 6","not evaluated yet"]],1),"The left ope
 F(rows([["left",x>=2],["right",x>=2?x<=6:"skipped"],["return",x>=2&&x<=6]],2),x>=2?"Both checks determine the final result.":"Short-circuit: false && anything is false.",String(x>=2&&x<=6))
 ])}
 function arithmetic(root){stepper(root,"Integer arithmetic","Compare integer division and floating-point division for positive and negative numerators.",[{key:"a",label:"Numerator",min:-15,max:15,value:7},{key:"b",label:"Divisor",min:1,max:8,value:3}],({a,b})=>[F(rows([["a",a],["b",b]]),"Both operands have integer type."),F(rows([["a / b",Math.trunc(a/b)],["a % b",a%b]]),"Truncate the quotient toward zero. Remainder has the numerator’s sign unless zero."),F(rows([["(double)a / b",(a/b).toFixed(4)],["(double)(a/b)",Math.trunc(a/b).toFixed(4)]]),"Casting before division preserves the fraction; after division cannot recover it.")])}
-function input(root){stepper(root,"Input stream","Change the stream, inspect consumed values and the sentinel.",[{key:"stream",label:"Stream",value:"normal",options:[["normal","4 9 -1 7"],["invalid","2 3 invalid"],["empty","EOF"]]}],({stream})=>{let a=stream==="normal"?[4,9,-1,7]:stream==="invalid"?[2,3,"invalid"]:[],n=0,fs=[F(cells(a),"Start before the first input token.","count = 0")];for(let i=0;i<a.length;i++){if(!Number.isInteger(a[i])||a[i]<0){fs.push(F(cells(a,[i],Array.from({length:i},(_,j)=>j)),Number.isInteger(a[i])?"Negative sentinel consumed. Stop without counting.":"Conversion fails. Stop without using x.",`count = ${n}`));return fs}n++;fs.push(F(cells(a,[i],Array.from({length:i},(_,j)=>j)),`scanf writes ${a[i]} into x and returns 1; count increments.`,`count = ${n}`))}fs.push(F(cells(a),"EOF: no more successful reads.",`count = ${n}`));return fs})}
+function input(root){stepper(root,"Input stream","Follow scanf, the short-circuit guard, printf and increment one statement at a time. The fixed token streams are simulations, not terminal input.",[{key:"stream",label:"Stream",value:"normal",options:[["normal","4 9 -1 7"],["invalid","2 3 invalid"],["empty","EOF"]]}],({stream})=>{
+ const tokens=stream==="normal"?[4,9,-1,7]:stream==="invalid"?[2,3,"invalid"]:[],fs=[];let pos=0,x=0,count=0,printed=[];
+ const add=(line,status,guard,active,desc)=>fs.push(F(rows([["Statement",line],["x",x],["count",count],["scanf result",status],["x >= 0",guard]])+'<small>INPUT · consumed cells marked read; unread cells dimmed</small>'+'<div class="cells">'+tokens.map((v,i)=>cell(v,i<pos?"read":"unread",active.includes(i)?"hot":i<pos?"ok":"dim")).join("")+'</div>'+'<small>STDOUT</small><div class="frame">'+esc(printed.join(" | ")||"(nothing yet)")+'</div>',desc,"Consumed "+pos+" of "+tokens.length+" tokens"));
+ add("int x = 0, count = 0","not called","not evaluated",[],"Initialization: both stored integers are zero.");
+ while(true){
+  if(pos===tokens.length){add('scanf("%d", &x) == 1',"EOF","skipped",[],"End of stream; x is unchanged and && skips its right operand.");break}
+  const at=pos,v=tokens[at];if(!Number.isInteger(v)){add('scanf("%d", &x) == 1',"0","skipped",[at],"Matching failure: invalid token is NOT consumed; x retains its old value and the right operand is skipped.");break}
+  x=v;pos++;
+  add('scanf("%d", &x) == 1',"1","not yet",[at],"Successful conversion consumes one token and writes the destination x.");
+  add("x >= 0","1",String(x>=0),[at],x<0?"Negative sentinel consumed. The loop body does not run.":"Both operands are true, so the body will execute.");
+  if(x<0)break;
+  printed.push("accepted "+x);
+  add('printf("accepted %d\\n", x)',"1","true",[at],"printf has an output side effect; count is still unchanged.");
+  ++count;add("++count","1","true",[at],"Increment count once for this accepted input, then return to the loop test.");
+ }
+ printed.push("count: "+count);add('printf("count: %d\\n", count)',"—","—",[],"After the loop, print the final count. Unread tokens remain unread.");
+ return fs
+})}
 function loop(root){stepper(root,"Accumulator trace","Step through i and total. Check the invariant before each iteration.",[{key:"n",label:"Upper bound n",min:0,max:12,value:5}],({n})=>{let t=0,fs=[F(rows([["i",1],["total",0],["n",n]]),"Initialization: the empty sum is zero.")];for(let i=1;i<=n;i++){t+=i;fs.push(F(rows([["i (next)",i+1],["total",t],["n",n]],1),`Add ${i}, then increment i. The total equals the sum through ${i}.`,`total = ${t}`))}fs.push(F(rows([["i",n+1],["total",t],["i <= n","false"]],2),"The loop exits and returns total.",`return ${t}`));return fs})}
 function recursion(root){stepper(root,"Call stack","See each triangular(n) frame while calls grow and unwind.",[{key:"n",label:"n",min:0,max:8,value:4}],({n})=>{let s=[],fs=[];for(let i=n;i>=0;i--){s.push(`triangular(${i})`);fs.push(F([...s].reverse().map((t,j)=>frame(t,j===0)).join(""),i===0?"Base frame returns 0.":`Frame for ${i} waits for ${i-1}.`,`stack depth ${s.length}`))}let r=0;for(let i=0;i<=n;i++){s.pop();r+=i;fs.push(F(s.length?[...s].reverse().map((t,j)=>frame(t,j===0)).join(""):frame("main · resumes",true),`triangular(${i}) returns ${r}.`,`stack depth ${s.length}`))}return fs})}
 function pointer(root){stepper(root,"Address & alias tracer","Choose an initial x and y. p and q both begin pointing at x. Model addresses are illustrative.",[{key:"x",label:"x",min:0,max:12,value:4},{key:"y",label:"y",min:0,max:12,value:9}],({x,y})=>[
@@ -40,7 +57,21 @@ function pointer(root){stepper(root,"Address & alias tracer","Choose an initial 
  F(rows([["x @0x100",x+1],["y @0x104",y],["p","0x104 → y"],["q","0x100 → x"]],2),"p=&y. Only p changes. q still stores x's address."),
  F(rows([["x @0x100",x+1],["y @0x104",y+3],["p","0x104 → y"],["q","0x100 → x"]],1),"*p += 3. y changes; x does not.",`*q = ${x+1}`)
 ])}
-function arrays(root){stepper(root,"Index & reverse","Invert an array one pair at a time; highlighted cells are the last pair swapped.",[{key:"len",label:"Number of elements",min:0,max:9,value:5}],({len})=>{let a=Array.from({length:len},(_,i)=>(i*7+3)%17),fs=[F(cells(a),"Array indices run from zero through n−1. No access when empty.")];for(let i=0;i<len/2-0.5;i++){let j=len-1-i;[a[i],a[j]]=[a[j],a[i]];fs.push(F(cells(a,[i,j]),`Swap indices ${i} and ${j} using a temporary.`))}fs.push(F(cells(a,[],a.map((_,i)=>i)),"All required pairs swapped. Middle element, if any, remains in place.",`n = ${len}`));return fs})}
+function arrays(root){stepper(root,"Reverse, statement by statement","Trace the exact reverse function from this lesson. Cells contain values, not byte addresses. Select a length to test the loop boundary.",[{key:"len",label:"Number of elements",min:0,max:9,value:5}],({len})=>{
+ const source=[8,2,9,4,6,7,1,5,3],a=source.slice(0,len),fs=[];let i=0,j="not set",tmp="not set",swaps=0;
+ const add=(line,hot,desc)=>fs.push(F(rows([["Statement",line],["n",len],["i",i],["j",j],["tmp",tmp]])+'<small>ARRAY · legal indices 0 through '+(len?len-1:"none")+'</small>'+cells(a,hot)+'<small>One-past index '+len+': never dereferenced</small>',desc,"Completed exchanges: "+swaps));
+ add("int i = 0",[],"Start with the first i. The array is the lesson's exact example when n=5.");
+ for(;i<Math.floor(len/2);){
+  j="not set";tmp="not set";add("i < n / 2",[],"Guard is true; integer n/2 equals "+Math.floor(len/2)+".");
+  j=len-1-i;add("int j = n - 1 - i",[i,j],"Both indices are within [0,n). They identify mirrored positions.");
+  tmp=a[i];add("int tmp = a[i]",[i],"Copy the old left value into a separate temporary before overwriting it.");
+  a[i]=a[j];add("a[i] = a[j]",[i,j],"The left cell now holds the right value. The old left value is still available in tmp.");
+  a[j]=tmp;++swaps;add("a[j] = tmp",[j],"Finish this exchange by restoring the saved value on the right.");
+  j="out of scope";tmp="out of scope";add("end of loop body",[],"The local names j and tmp leave their block; the next loop update increments i.");
+  i++;add("++i",[],"Advance the loop counter before retesting the guard.");
+ }
+ add("i < n / 2  → false",[],len<2?"No exchange is needed, so no element was accessed.":"Finished; every mirrored pair has been exchanged. An odd-length middle element is unchanged.");return fs
+})}
 function string(root){stepper(root,"String scanner","Trace pointer movement to the one and only terminator in these examples.",[{key:"str",label:"String",value:"stone",options:[["stone","stone"],["C","C"],["","empty string"],["waterloo","waterloo"]]}],({str})=>{const a=[...str,"\\0"];return a.map((v,i)=>F(cells(a,[i]),v==="\\0"?`Stop: terminator. Return length ${i}.`:`s[${i}] = '${v}'; increment index.`,`n = ${i}`))})}
 function complexity(root){
  root.innerHTML=`<div class="lab-title"><span>Interactive lab</span><strong>Growth rate comparator</strong></div><p class="lab-description">Change input size to compare mathematical operation counts, not measured runtime. Vertical scale is logarithmic to keep all curves visible.</p><label class="control">n = <span id="comp-n">32</span><input type="range" min="1" max="10" value="5" aria-label="Input size as power of two"></label><div class="lab-stage"></div><p class="lab-caption">Notice how doubling n changes each count.</p>`;
@@ -76,7 +107,7 @@ function adt(root){stepper(root,"Module boundary","Trace an API call through dec
 window.mountLab=(kind,root)=>{const map={trace,arithmetic,input,loop,recursion,pointer,arrays,string,complexity,binary,sort,merge,heap,list,queue,tree,hash,adt};(map[kind]||trace)(root)};
 })();
 
-/* Unified course adapter. The audited simulation implementation above is unchanged. */
+/* Unified course adapter for these bounded, deterministic illustrations. */
 (function(){
 'use strict';
 const mount=window.mountLab;

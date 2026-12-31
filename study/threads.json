@@ -1,34 +1,525 @@
 {
-"_":"builds: earlier chapters this one leans on, and what for. figs: the interactive figure for each lesson, in order. Use {\"0\":a,\"2\":b} to change from a to b at the lesson's third heading.",
-"math136":{"0":{"figs":["proof","proof"]},
-"1":{"builds":[["0","definitions and quantifiers, for the independence proofs"]],"figs":["vector","vector",{"0":"vector","3":"proof"},"vector","cross","vector"]},
-"2":{"builds":[["1","planes and spans, which are what a system’s solutions look like"]],"figs":["row","row","two-lines","row"]},
-"3":{"builds":[["1","vectors as the inputs and outputs"],["2","row reduction, to find a kernel"]],"figs":["next:matrix",{"0":"next:matrix","2":"transform"},"next:matrix"]},
-"4":{"builds":[["1","span and independence, now in general"],["2","pivots, which count dimension"],["3","kernel and image, the main examples of subspaces"]],"figs":["proof","proof","basis","basis","row"]},
-"5":{"builds":[["2","row operations"],["3","maps, since an inverse undoes one"]],"figs":["row","det","det"]},
-"6":{"builds":[["3","matrices as maps"],["4","bases, because diagonalizing is a change of basis"],["5","determinants, for the characteristic polynomial"]],"figs":["eigen","eigen","eigen","eigen"]}},
-"math138":{"1":{"figs":["taylor","riemann","accum","accum","substitution"]},
-"2":{"builds":[["1","the Fundamental Theorem and substitution"]],"figs":["by-parts","trig","trigsub","partial","strategy"]},
-"3":{"builds":[["1","Riemann sums, which quadrature refines"],["2","antiderivatives, before taking a limit of the endpoint"]],"figs":["quadrature","improper","singularity"]},
-"4":{"builds":[["1","the integral as a limit of slices"],["2","the techniques to evaluate the result"]],"figs":["area","volume","arc"]},
-"5":{"builds":[["1","the FTC, which links a rate to its total"],["2","partial fractions, for the logistic model"]],"figs":["ode","models","linear-ode","models"]},
-"6":{"builds":[["3","improper integrals, the engine of the integral test"]],"figs":["sequences","series","series","comparison","series","ratio"]},
-"7":{"builds":[["6","the ratio test, which finds the radius of convergence"],["1","the FTC, to integrate term by term"]],"figs":["power","power","taylor","taylor","taylor"]},
-"8":{"builds":[["4","arc length, now for curves that are not graphs"]],"figs":["parametric"]}},
-"cs136":{"01":{"figs":["trace","arithmetic","input","loop"]},
-"02":{"builds":[["01","functions, state and loop invariants"]],"figs":["recursion","next:memory",{"0":"next:memory","2":"pointer"},"arrays","string","pointer"]},
-"03":{"builds":[["01","loops, whose steps you count"],["02","arrays and recursion"]],"figs":["complexity","binary","sort","merge"]},
-"04":{"builds":[["02","pointers, lifetime and structs"],["03","amortized cost of growing an array"]],"figs":["heap","heap","list"]},
-"05":{"builds":[["04","linked structures on the heap"],["03","costs, to choose between implementations"]],"figs":["adt","queue","tree","hash"]},
-"06":{"builds":[["04","ownership and memory errors"],["05","interfaces and modules"]],"figs":["arrays","list"]}},
-"stat230":{"1":{"figs":["coin","sets","count"]},
-"2":{"builds":[["1","sample spaces, axioms and counting"]],"figs":["sets","sets","coin","bayes"]},
-"3":{"builds":[["1","counting, inside the binomial and hypergeometric"],["2","independence, behind repeated trials"]],"figs":["discrete","transform","discrete","mgf",{"0":"dist:du","1":"dist:binomial"},"dist:hyper",{"0":"dist:geo","2":"dist:nb"},"dist:poisson"]},
-"4":{"builds":[["2","conditional probability"],["3","expectation and variance of one variable"]],"figs":["joint","multinomial","joint","sum","bounds","joint"]},
-"5":{"builds":[["3","PMFs and CDFs, with sums becoming integrals"],["4","sums of independent variables, for the central limit theorem"]],"figs":["density","transformC","density",{"0":"dist:uniform","1":"dist:exponential"},{"0":"next:normal","2":"dist:normal"},"clt"]}},
-"engl119":{"01":{"figs":["audience","writing","writing"]},
-"02":{"builds":[["01","audience and purpose, to decide what counts as evidence"]],"figs":["source","source","source","argument"]},
-"03":{"builds":[["01","genre and plain language"],["02","sources and claims, for reports and proposals"]],"figs":["audience","procedure","audience","audience","audience"]},
-"04":{"builds":[["02","evidence, now shown rather than told"],["03","structure of technical documents"]],"figs":["figure","storyboard","storyboard","figure"]},
-"05":{"builds":[["01","paragraph and sentence craft"],["03","the documents you will revise"]],"figs":["peer",{"0":"next:revise","2":"editor"},"capstone"]}}
+  "_": "builds: earlier chapters this one leans on, and what for. figs: the interactive figure for each lesson, in order. Use {\"0\":a,\"2\":b} to change from a to b at the lesson's third heading.",
+  "math136": {
+    "0": {
+      "figs": [
+        "proof",
+        "proof"
+      ]
+    },
+    "1": {
+      "builds": [
+        [
+          "0",
+          "definitions and quantifiers, for the independence proofs"
+        ]
+      ],
+      "figs": [
+        "vector",
+        "vector",
+        {
+          "0": "vector",
+          "3": "proof"
+        },
+        "vector",
+        "cross",
+        "vector"
+      ]
+    },
+    "2": {
+      "builds": [
+        [
+          "1",
+          "planes and spans, which are what a system’s solutions look like"
+        ]
+      ],
+      "figs": [
+        "row",
+        "row",
+        "two-lines",
+        "row"
+      ]
+    },
+    "3": {
+      "builds": [
+        [
+          "1",
+          "vectors as the inputs and outputs"
+        ],
+        [
+          "2",
+          "row reduction, to find a kernel"
+        ]
+      ],
+      "figs": [
+        "next:matrix",
+        {
+          "0": "next:matrix",
+          "2": "transform"
+        },
+        "next:matrix"
+      ]
+    },
+    "4": {
+      "builds": [
+        [
+          "1",
+          "span and independence, now in general"
+        ],
+        [
+          "2",
+          "pivots, which count dimension"
+        ],
+        [
+          "3",
+          "kernel and image, the main examples of subspaces"
+        ]
+      ],
+      "figs": [
+        "proof",
+        "proof",
+        "basis",
+        "basis",
+        "row"
+      ]
+    },
+    "5": {
+      "builds": [
+        [
+          "2",
+          "row operations"
+        ],
+        [
+          "3",
+          "maps, since an inverse undoes one"
+        ]
+      ],
+      "figs": [
+        "row",
+        "det",
+        "det"
+      ]
+    },
+    "6": {
+      "builds": [
+        [
+          "3",
+          "matrices as maps"
+        ],
+        [
+          "4",
+          "bases, because diagonalizing is a change of basis"
+        ],
+        [
+          "5",
+          "determinants, for the characteristic polynomial"
+        ]
+      ],
+      "figs": [
+        "eigen",
+        "eigen",
+        "eigen",
+        "eigen"
+      ]
+    }
+  },
+  "math138": {
+    "1": {
+      "figs": [
+        "derivative",
+        "riemann",
+        "accum",
+        "accum",
+        "substitution"
+      ]
+    },
+    "2": {
+      "builds": [
+        [
+          "1",
+          "the Fundamental Theorem and substitution"
+        ]
+      ],
+      "figs": [
+        "by-parts",
+        "trig",
+        "trigsub",
+        "partial",
+        "strategy"
+      ]
+    },
+    "3": {
+      "builds": [
+        [
+          "1",
+          "Riemann sums, which quadrature refines"
+        ],
+        [
+          "2",
+          "antiderivatives, before taking a limit of the endpoint"
+        ]
+      ],
+      "figs": [
+        "quadrature",
+        "improper",
+        "singularity"
+      ]
+    },
+    "4": {
+      "builds": [
+        [
+          "1",
+          "the integral as a limit of slices"
+        ],
+        [
+          "2",
+          "the techniques to evaluate the result"
+        ]
+      ],
+      "figs": [
+        "area",
+        "volume",
+        "arc"
+      ]
+    },
+    "5": {
+      "builds": [
+        [
+          "1",
+          "the FTC, which links a rate to its total"
+        ],
+        [
+          "2",
+          "partial fractions, for the logistic model"
+        ]
+      ],
+      "figs": [
+        "ode",
+        "models",
+        "linear-ode",
+        "models"
+      ]
+    },
+    "6": {
+      "builds": [
+        [
+          "3",
+          "improper integrals, the engine of the integral test"
+        ]
+      ],
+      "figs": [
+        "sequences",
+        "series",
+        "series",
+        "comparison",
+        "series",
+        "ratio"
+      ]
+    },
+    "7": {
+      "builds": [
+        [
+          "6",
+          "the ratio test, which finds the radius of convergence"
+        ],
+        [
+          "1",
+          "the FTC, to integrate term by term"
+        ]
+      ],
+      "figs": [
+        "power",
+        "power",
+        "taylor",
+        "taylor",
+        "taylor"
+      ]
+    },
+    "8": {
+      "builds": [
+        [
+          "4",
+          "arc length, now for curves that are not graphs"
+        ]
+      ],
+      "figs": [
+        "parametric"
+      ]
+    }
+  },
+  "cs136": {
+    "01": {
+      "figs": [
+        "trace",
+        "arithmetic",
+        "input",
+        "loop"
+      ]
+    },
+    "02": {
+      "builds": [
+        [
+          "01",
+          "functions, state and loop invariants"
+        ]
+      ],
+      "figs": [
+        "recursion",
+        "next:memory",
+        {
+          "0": "next:memory",
+          "2": "pointer"
+        },
+        "arrays",
+        "string",
+        "pointer"
+      ]
+    },
+    "03": {
+      "builds": [
+        [
+          "01",
+          "loops, whose steps you count"
+        ],
+        [
+          "02",
+          "arrays and recursion"
+        ]
+      ],
+      "figs": [
+        "complexity",
+        "binary",
+        "sort",
+        "merge"
+      ]
+    },
+    "04": {
+      "builds": [
+        [
+          "02",
+          "pointers, lifetime and structs"
+        ],
+        [
+          "03",
+          "amortized cost of growing an array"
+        ]
+      ],
+      "figs": [
+        "heap",
+        "heap",
+        "list"
+      ]
+    },
+    "05": {
+      "builds": [
+        [
+          "04",
+          "linked structures on the heap"
+        ],
+        [
+          "03",
+          "costs, to choose between implementations"
+        ]
+      ],
+      "figs": [
+        "adt",
+        "queue",
+        "tree",
+        "hash"
+      ]
+    },
+    "06": {
+      "builds": [
+        [
+          "04",
+          "ownership and memory errors"
+        ],
+        [
+          "05",
+          "interfaces and modules"
+        ]
+      ],
+      "figs": [
+        "arrays",
+        "list"
+      ]
+    }
+  },
+  "stat230": {
+    "1": {
+      "figs": [
+        "coin",
+        "sets",
+        "count"
+      ]
+    },
+    "2": {
+      "builds": [
+        [
+          "1",
+          "sample spaces, axioms and counting"
+        ]
+      ],
+      "figs": [
+        "sets",
+        "sets",
+        "coin",
+        "bayes"
+      ]
+    },
+    "3": {
+      "builds": [
+        [
+          "1",
+          "counting, inside the binomial and hypergeometric"
+        ],
+        [
+          "2",
+          "independence, behind repeated trials"
+        ]
+      ],
+      "figs": [
+        "discrete",
+        "transform",
+        "discrete",
+        "mgf",
+        {
+          "0": "dist:du",
+          "1": "dist:binomial"
+        },
+        "dist:hyper",
+        {
+          "0": "dist:geo",
+          "2": "dist:nb"
+        },
+        "dist:poisson"
+      ]
+    },
+    "4": {
+      "builds": [
+        [
+          "2",
+          "conditional probability"
+        ],
+        [
+          "3",
+          "expectation and variance of one variable"
+        ]
+      ],
+      "figs": [
+        "joint",
+        "multinomial",
+        "joint",
+        "sum",
+        "bounds",
+        "joint"
+      ]
+    },
+    "5": {
+      "builds": [
+        [
+          "3",
+          "PMFs and CDFs, with sums becoming integrals"
+        ],
+        [
+          "4",
+          "sums of independent variables, for the central limit theorem"
+        ]
+      ],
+      "figs": [
+        "density",
+        "transformC",
+        "density",
+        {
+          "0": "dist:uniform",
+          "1": "dist:exponential"
+        },
+        {
+          "0": "next:normal",
+          "2": "dist:normal"
+        },
+        "clt"
+      ]
+    }
+  },
+  "engl119": {
+    "01": {
+      "figs": [
+        "audience",
+        "writing",
+        "writing"
+      ]
+    },
+    "02": {
+      "builds": [
+        [
+          "01",
+          "audience and purpose, to decide what counts as evidence"
+        ]
+      ],
+      "figs": [
+        "source",
+        "source",
+        "source",
+        "argument"
+      ]
+    },
+    "03": {
+      "builds": [
+        [
+          "01",
+          "genre and plain language"
+        ],
+        [
+          "02",
+          "sources and claims, for reports and proposals"
+        ]
+      ],
+      "figs": [
+        "audience",
+        "procedure",
+        "audience",
+        "audience",
+        "audience"
+      ]
+    },
+    "04": {
+      "builds": [
+        [
+          "02",
+          "evidence, now shown rather than told"
+        ],
+        [
+          "03",
+          "structure of technical documents"
+        ]
+      ],
+      "figs": [
+        "figure",
+        "storyboard",
+        "storyboard",
+        "figure"
+      ]
+    },
+    "05": {
+      "builds": [
+        [
+          "01",
+          "paragraph and sentence craft"
+        ],
+        [
+          "03",
+          "the documents you will revise"
+        ]
+      ],
+      "figs": [
+        "peer",
+        {
+          "0": "next:revise",
+          "2": "editor"
+        },
+        "capstone"
+      ]
+    }
+  }
 }

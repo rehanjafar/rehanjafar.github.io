@@ -1,0 +1,174 @@
+{
+  "1": {
+    "derivative": {
+      "goal": "Distinguish the average slope of a secant from the local slope of a tangent.",
+      "try": "Select x², x₀=1. Predict the secant slope with h=0.5, then shrink h to 0.05. Select e^(x²), x₀=0.5.",
+      "observe": "For x² the slope is 2+h: 2.5 then 2.05; the tangent is 2. For e^(x²) at x₀=0.5 the derivative is e^0.25 ≈ 1.284.",
+      "why": "A derivative is the limit of a difference quotient; the inner derivative 2x multiplies the outer exponential in the chain rule."
+    },
+    "riemann": {
+      "goal": "Build signed area as a limit of actual rectangles.",
+      "try": "Select x², a=0, b=2; predict relative sizes of Right and Left for 8 rectangles. Switch to Midpoint and double the rectangle count.",
+      "observe": "Right = 3.1875, left = 2.1875, exact 8/3; midpoint = 2.65625. Increasing n refines all three estimates here.",
+      "why": "Each term is height × width; changing sample points changes the finite sum, not the limiting integral."
+    },
+    "accum": {
+      "goal": "Connect signed accumulated area with its derivative.",
+      "try": "Choose x−1. Set upper endpoint 1, then 2; predict signs of A and A′ at each.",
+      "observe": "A(1)=−0.5, A′(1)=0; A(2)=0, A′(2)=1. Negative and positive contributions cancel at 2.",
+      "why": "The integrand is the slope of accumulated area, not the accumulated area itself (FTC)."
+    },
+    "substitution": {
+      "goal": "See a coordinate change preserve the integral.",
+      "try": "Set upper x bound 2, k=2, compare original x and substituted u. Predict transformed upper bound.",
+      "observe": "u runs 1 to 5, and both integrals are 124/3 ≈41.3333.",
+      "why": "du=2x dx absorbs the inner derivative; the shape and widths change while signed area stays invariant."
+    },
+    "taylor": {
+      "goal": "Optional local-linear preview: compare a function and its tangent at zero.",
+      "try": "Choose eˣ, degree 1, x=0.1 then x=1.",
+      "observe": "1+x gives 1.1 vs e^0.1≈1.105; at 1 it gives 2 vs e≈2.718.",
+      "why": "A tangent predicts locally, not globally. Higher Taylor degrees belong to Chapter 7."
+    }
+  },
+  "2": {
+    "by-parts": {
+      "goal": "Understand boundary term minus residual integral.",
+      "try": "Choose k=2, upper bound 1. Predict the boundary term uv before reading the arithmetic.",
+      "observe": "Boundary e²/2, residual (e²−1)/4; difference (e²+1)/4≈2.09726.",
+      "why": "Integrating the product-rule identity exchanges one integral for an easier one."
+    },
+    "trig": {
+      "goal": "Use parity to choose a substitution factor.",
+      "try": "Set sin exponent 3, cos exponent 2; predict the reserved factor. Then both exponents 2.",
+      "observe": "For 3,2 use u=cos x, area 2/15; for 2,2 use half-angle identities, area π/16.",
+      "why": "An odd power supplies the derivative factor while paired powers turn into polynomials; even powers require identities."
+    },
+    "trigsub": {
+      "goal": "Relate the radical to an actual right triangle.",
+      "try": "Select √(a²−x²), a=3, angle 0.5 rad; then switch to √(a²+x²) and √(x²−a²).",
+      "observe": "First x≈1.4383, radical≈2.6327; in the second the radical is the hypotenuse; in the third x is the hypotenuse.",
+      "why": "The Pythagorean identity simplifies a radical only with a consistent triangle and branch."
+    },
+    "partial": {
+      "goal": "Witness partial fraction recombination.",
+      "try": "Set a=1 and difference 2. Predict A and B; decrease difference to 1.",
+      "observe": "A=1/2,B=−1/2 initially; then A=1,B=−1 while the sum remains the original rational function.",
+      "why": "Matching numerators gives A=1/(b−a), B=−A and replaces a rational integral by logs."
+    },
+    "strategy": {
+      "goal": "Choose the simplest first integration technique.",
+      "try": "Before selecting each Expression option, predict the method: x cos(x²), x ln x, and e^(−x²).",
+      "observe": "Substitution, parts, and numerical/power series respectively.",
+      "why": "A method follows structure; failure to find an elementary primitive is not proof that a definite integral is impossible."
+    }
+  },
+  "3": {
+    "quadrature": {
+      "goal": "Compare three numerical estimates using the exact same grid.",
+      "try": "Choose x², upper endpoint 2, pairs=1. Toggle all overlays; then pairs=2.",
+      "observe": "At n=2, M=2.5, T=3, Simpson=8/3. Midpoint and trapezoid errors become one quarter when n doubles.",
+      "why": "Convexity governs midpoint/trapezoid bias; Simpson integrates a quadratic exactly."
+    },
+    "improper": {
+      "goal": "Distinguish a finite cutoff from convergence at infinity.",
+      "try": "Set p=2, B=20 then 100; repeat with p=1.",
+      "observe": "p=2 truncated 0.95 then 0.99 and limit 1; p=1 gives ln 20 then ln 100, unbounded.",
+      "why": "The integral is defined by taking B to infinity; a picture with finite area at finite B does not establish convergence."
+    },
+    "singularity": {
+      "goal": "Test convergence when a function blows up at zero.",
+      "try": "Set p=0.5, cutoff k=2 then 4; repeat with p=1.",
+      "observe": "ε=0.01 then 0.0001 gives 1.8 then 1.98, tending to 2. With p=1 values grow as k ln 10.",
+      "why": "Near-zero threshold p<1 differs from the tail at infinity. A capped vertical axis can hide the spike but not the computed area."
+    }
+  },
+  "4": {
+    "area": {
+      "goal": "Separate signed and total geometric area at a crossing.",
+      "try": "Move upper endpoint from 1 to 2; predict whether signed difference stays positive.",
+      "observe": "At 1 both values 1/6. At 2 signed = −2/3 but total = 1.",
+      "why": "Past the crossing, the upper curve switches; absolute height avoids cancellation."
+    },
+    "volume": {
+      "goal": "Understand what the washer radii measure.",
+      "try": "Set m=1, b=2, inner radius fraction 0, then 0.5; slide slice without changing these.",
+      "observe": "Volume drops from 8π/3 to 2π. Moving the slice changes local area but not total volume.",
+      "why": "Washer area is π(R²−r²), not π(R−r)²; integrate over all cross sections."
+    },
+    "arc": {
+      "goal": "See how chord lengths approximate a curved path.",
+      "try": "Set upper endpoint 2, segments=1 then 10 then 80.",
+      "observe": "One chord has length √20≈4.472; refined path approaches ≈4.647.",
+      "why": "Length accumulates chord lengths, not heights; the integrand is √(1+(y′)²)."
+    }
+  },
+  "5": {
+    "ode": {
+      "goal": "Read both growth and decay directions, and reproduce two Euler steps.",
+      "try": "Set equation y′=y−2, y(0)=3, end time 1, steps 2. Then select y′=2−y with the same settings.",
+      "observe": "Growth Euler y(1)=4.25 vs exact 2+e≈4.718; decay Euler y(1)=2.25 vs exact 2+1/e≈2.368.",
+      "why": "A sign change in the rate flips stability; each Euler step uses the updated slope."
+    },
+    "linear-ode": {
+      "goal": "See the effect of forcing and equilibrium on a linear ODE.",
+      "try": "Choose a=2,b=6,y(0)=1; predict equilibrium. Then change y(0) to 5.",
+      "observe": "Both solutions tend to 3; one rises, one falls.",
+      "why": "The transient (y₀−b/a)e^(−ax) decays, leaving the forced equilibrium."
+    },
+    "models": {
+      "goal": "Compare different meanings of growth rate and equilibrium.",
+      "try": "Select Newton cooling, initial 65, r=0.5; compare logistic at initial 20 then exponential growth.",
+      "observe": "Cooling approaches 25 with excess halved about every 1.386 time units. Logistic approaches 100, while exponential has no finite cap.",
+      "why": "Model assumptions determine the equation; proportional excess differs from proportional population."
+    }
+  },
+  "6": {
+    "sequences": {
+      "goal": "Distinguish boundedness from convergence of terms.",
+      "try": "Choose (−1)ⁿ; increase term count 20→80. Then choose (−1)ⁿ/n and recurrence.",
+      "observe": "First never settles; second approaches zero; recurrence increases toward 2.",
+      "why": "Bounded alone is insufficient, while bounded monotone sequences converge."
+    },
+    "series": {
+      "goal": "Compare terms and partial sums, including a finite remainder bound.",
+      "try": "Select positive p-series, p=1 then 2, N=50 then 100. Switch to alternating p=1.",
+      "observe": "Harmonic sums keep growing. For p=2 tail bound falls 0.02→0.01. Alternating harmonic converges conditionally with error ≤1/101 at N=100.",
+      "why": "A term limit of zero does not settle convergence; monotone integral bounds and signed cancellation give separate tests."
+    },
+    "comparison": {
+      "goal": "See limit comparison as a ratio, not equality of sums.",
+      "try": "Set c=7, term index 5 then 150; predict whether ratio approaches a positive finite value.",
+      "observe": "Ratio approaches 2; changing c does not change the limit.",
+      "why": "The sequence is comparable to 1/n² up to positive factors for large n; the sums need not equal each other."
+    },
+    "ratio": {
+      "goal": "Read the threshold for ratio/root tests and their inconclusive boundary.",
+      "try": "Select kⁿ/n!, k=3; switch to n!/kⁿ. Then select nth-root family at k=1.",
+      "observe": "First ratios 3/(n+1)→0; second ratios grow without bound. Third root →1, inconclusive by this test.",
+      "why": "Test the limit, not the current value or a finite graph."
+    }
+  },
+  "7": {
+    "power": {
+      "goal": "Identify radius and distinguish the two endpoints.",
+      "try": "Select harmonic coefficients, center 0; move x between −1,0.5,1,1.2.",
+      "observe": "At −1 conditional; at 0.5 absolute; at 1 harmonic divergence; outside at 1.2 divergence.",
+      "why": "Test endpoints separately even though both are the same distance from the center."
+    },
+    "taylor": {
+      "goal": "Distinguish actual approximation error from a guaranteed bound.",
+      "try": "Choose cos x, degree 2 then 3 at x=1. Then select degree 4.",
+      "observe": "Degree 2 and 3 both yield 1/2, but the degree-3 bound is 1/24. Degree 4 yields 13/24≈0.541667.",
+      "why": "A zero coefficient may permit a stronger remainder bound without changing the polynomial; a bound need not equal the actual error."
+    }
+  },
+  "8": {
+    "parametric": {
+      "goal": "Relate position, tangent and speed along an ellipse.",
+      "try": "Set a=b=3; move t from 0 to about π/2. Then set b=2 and repeat.",
+      "observe": "Circle speed stays 3; ellipse speed changes from 2 at t=0 toward 3 at π/2.",
+      "why": "The parameter controls position and local velocity; geometric slope is dy/dx only when dx/dt≠0."
+    }
+  }
+}
